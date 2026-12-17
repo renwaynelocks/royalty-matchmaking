@@ -86,6 +86,8 @@ button.chip{min-height:36px}
 .note{border-left:2px solid var(--g);background:#211b12;border-radius:0 12px 12px 0;padding:10px 12px;font-size:13px;color:#dccaa6;line-height:1.5}
 .toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f0d89f;color:#1a1206;font-weight:800;font-size:14px;border-radius:14px;padding:12px 16px;width:max-content;max-width:calc(100% - 32px);box-shadow:0 12px 30px #000a;transition:.25s;z-index:40;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.layer:has(.sheet)~.toast{bottom:auto;top:max(18px,env(safe-area-inset-top));transform:translate(-50%,-20px)}.layer:has(.sheet)~.toast.on{transform:translate(-50%,0)}
+@media(min-width:601px) and (max-width:979px){.ob{width:100%;max-width:560px;margin-left:auto;margin-right:auto;justify-content:center}.ob>.stack[style*="margin-top:auto"]{margin-top:26px!important}.ob .fan{transform:scale(1.15);margin:40px 0 40px}.wcard{max-width:460px;width:100%;margin-left:auto;margin-right:auto}}
 /* discover */
 .deck{position:relative;height:clamp(360px,58vh,520px);margin-top:14px}
 .pcard{position:absolute;inset:0;border-radius:26px;overflow:hidden;border:1px solid #57472d;box-shadow:0 18px 40px #0008;touch-action:pan-y;user-select:none;background:#1a1510;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
@@ -170,7 +172,7 @@ button.chip{min-height:36px}
 /* dates & wallet */
 .table{position:relative;height:150px;border-radius:16px;overflow:hidden;margin-bottom:14px;background:linear-gradient(180deg,#2a2016,#120f0b)}
 .table svg{position:absolute;inset:0;width:100%;height:100%}
-.cd{font:600 46px/1 var(--serif);color:var(--g2);text-align:center;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.cd{font:600 46px/1 var(--serif);color:var(--g2);text-align:center;letter-spacing:.02em;font-variant-numeric:lining-nums tabular-nums}
 .route{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px}
 .route .ln{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--g) 0 6px,transparent 6px 11px)}
 .route .pt{width:10px;height:10px;border-radius:50%;background:var(--g);flex:none}
@@ -420,7 +422,7 @@ label.tgc{position:relative;cursor:pointer;display:inline-flex;align-items:cente
 @media print{@page{size:landscape;margin:0}body *{visibility:hidden}#deck6,#deck6 *{visibility:visible}#deck6{position:absolute;inset:0;display:block;background:#090806;-webkit-print-color-adjust:exact;print-color-adjust:exact}#deck6 .dbar,#deck6 .dnav{display:none}#deck6 .dstage{display:block;padding:0}#deck6 .sl{display:flex!important;width:100%;height:100vh;aspect-ratio:auto;border-radius:0;border:0;break-after:page}#deck6 .op{width:100%;border:0}}
 @media(prefers-reduced-motion:reduce){.fid{animation:none}.notif{transition:none}}
 
-/* V0.6.1 calendar */
+/* V0.6.2 calendar */
 .cal{border:1px solid var(--ln2);border-radius:18px;padding:10px 10px 12px;background:var(--p1)}
 .calh b{font:600 20px var(--serif)}.calh .ib:disabled{opacity:.3}
 .cgw,.cgd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
@@ -802,7 +804,7 @@ function couples(){const m=S.matches.find(x=>x.st==='together'),p=m?P[m.id]:null
  <div class="cpl mt">${p?`<div class="pair">${av('me')}${av(m.id)}</div>`:''}<div class="cd" style="font-size:54px">${days}</div><p class="sm ctr">day${days>1?'s':''} since you checked in${d?` at ${esc(rest(d.rid).n)}`:''}</p></div>
  <div class="card mt"><div class="row sp"><h3>Membership</h3><span class="pill ok">Paused · $0</span></div><p class="sm mt1">Discovery is off. We don’t win when you keep swiping. We win when you stop.</p></div>
  <h3 class="mt2">Date-night perks</h3><div class="stack mt1">${PERKS.map(([rid,x])=>{const r=rest(rid);return r?`<div class="card row"><span class="gold">${ic('spark')}</span><span class="g" style="flex:1"><b>${esc(r.n)}</b><span class="sm" style="display:block">${x}</span></span></div>`:''}).join('')}</div>
- <button class="btn mt" data-a="date-night">Have the concierge plan date night</button>
+ ${(()=>{const u=m&&S.dates.find(x=>x.mid===m.id&&x.dn&&x.st==='set');return u?`<div class="card mt row"><span class="gold">${ic('cal')}</span><span class="g" style="flex:1"><b>Date night booked</b><span class="sm" style="display:block">${dl(u.time)} · sealed until ${R().reveal} min before</span></span></div><button class="btn mt" data-a="date-night">See your date night</button>`:`<button class="btn mt" data-a="date-night">Have the concierge plan date night</button>`})()}
  <button class="btn s mt1" data-a="member-toggle">Reactivate membership</button>`}
 function discover(){
  if(suspended())return `<h1>Account paused</h1><div class="empty">${ic('ban','style="width:44px;height:44px;color:var(--red)"')}<h3>${R().strikes} ghosting strikes</h3><p class="sm">Discovery is paused. If something went wrong, appeal a strike and a real person will review it.</p><button class="btn" data-a="appeal">${openAppeal()?'Appeal under review':'Appeal a strike'}</button><button class="btn s" data-a="crm-tab:safety">Founder: review appeals</button></div>`;
@@ -871,14 +873,14 @@ function tableArt(lit){
 function dates(){
  const dk=dark(),list=S.dates.filter(d=>d.st!=='cancelled'&&isPlay(d.mid)===dk).slice().sort((a,b)=>a.time-b.time);
  return `<span class="k">Beyond the screen</span><h1>Your dates</h1><p class="mu mt1">The concierge handles the details. You just show up.</p>
- ${list.length?`<div class="stack mt">${list.map(d=>{const m=M(d.mid),p=P[d.mid],r=rest(d.rid),rv=now()>=d.time-R().reveal*MIN,eta=9+hash(d.id)%13,w=d.kind==='drinks'?'Drinks':'Dinner';
+ ${list.length?`<div class="stack mt">${list.map(d=>{const m=M(d.mid),p=P[d.mid],r=rest(d.rid),rv=now()>=d.time-R().reveal*MIN,eta=9+hash(d.id)%13,w=d.dn?'Date night':d.kind==='drinks'?'Drinks':'Dinner';
  const safe=`<button class="btn s mt1" data-a="safe:${d.id}">${ic('shield','style="width:18px;height:18px"')}Safety tools</button>`,chg=d.st==='set'?`<div class="row mt1"><button class="btn s" data-a="chg:${d.id}">${ic('cal','style="width:18px;height:18px"')}Change plans</button>${rv&&d.opened?`<button class="btn s" data-a="late:${d.id}">${ic('ff','style="width:18px;height:18px"')}Running late</button>`:''}</div>`:'';
  if(d.st==='noshow')return `<div class="card"><div class="row sp"><span class="k">${w} with ${p.n}</span><span class="pill r">No-show</span></div><h2 class="mt1">${d.who==='me'?'You missed this one':p.n+' didn’t show'}</h2><p class="sm">${dl(d.time)} · ${esc(r.n)}</p><div class="note mt">${d.who==='me'?`Your $${d.amt} went to ${p.n} and a strike was added. If something came up, you can appeal from your wallet.`:`Their $${d.amt} is yours as carried credit for your next date, and they received a strike. We’re sorry you were left waiting.`}</div></div>`;
  const fit=d.fit?`<div class="chips mt1 jc"><span class="chip hi">${d.fit}% fit</span>${(d.tags||[]).slice(0,3).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`:'';
  if(d.st==='checked')return `<div class="card">${tableArt(1)}<div class="row sp"><span class="k">${w} with ${p.n}</span><span class="pill ok">Checked in</span></div><h2 class="mt1">${esc(r.n)}</h2><p class="sm">${dl(d.time)} · arrived ${tm(d.at)} · ${d.onTime?'on time':'late'}</p>
  <div class="note mt">${money(d.redeemed)} credit applied to your bill${d.perk?`, plus ${esc(d.perk.toLowerCase())}`:''}. ${esc(r.n)} received a confirmed visit.</div>${d.alert?`<div class="note mt" style="border-color:var(--red)">Safety alert sent to ${esc(S.me.contact||'your trusted contact')} at ${tm(d.alertAt||now())}.</div>`:d.safe?`<p class="sm mt1">${ic('check','style="width:14px;height:14px;vertical-align:-2px;color:var(--grn)"')} You confirmed you were safe at ${tm(d.safe)}.</p>`:''}
- ${d.fb?`<p class="sm mt">${d.fb==='again'?`You’d like to see ${p.n} again. The concierge will suggest a second date.`:d.fb==='together'?'You’re together. Your membership is paused.':'Not a match. Closed kindly, no penalty.'}</p>`:`<button class="btn mt" data-a="fb:${d.id}">How did it go?</button>`}${safe}</div>`;
- if(!rv)return `<div class="card">${tableArt(0)}<div class="row sp"><span class="k">${w} with ${p.n}</span><span class="pill">${d.rs?'Rescheduled':'Confirmed'}</span></div><h2 class="mt1">Your mystery ${d.kind==='drinks'?'lounge':'table'}</h2><p class="sm">${dl(d.time)} · ${m.mine+m.theirs?money(m.mine+m.theirs)+' credit reserved':'Second date · partner perk waiting'}</p>${fit}
+ ${d.dn?`<p class="sm mt">Enjoy your night, you two.</p>`:d.fb?`<p class="sm mt">${d.fb==='again'?`You’d like to see ${p.n} again. The concierge will suggest a second date.`:d.fb==='together'?'You’re together. Your membership is paused.':'Not a match. Closed kindly, no penalty.'}</p>`:`<button class="btn mt" data-a="fb:${d.id}">How did it go?</button>`}${safe}</div>`;
+ if(!rv)return `<div class="card">${tableArt(0)}<div class="row sp"><span class="k">${w} with ${p.n}</span><span class="pill">${d.rs?'Rescheduled':'Confirmed'}</span></div><h2 class="mt1">Your mystery ${d.kind==='drinks'?'lounge':'table'}</h2><p class="sm">${dl(d.time)} · ${d.dn?'Couples perk waiting at the table':m.mine+m.theirs?money(m.mine+m.theirs)+' credit reserved':'Second date · partner perk waiting'}</p>${fit}
  <p class="sm ctr mt">Your invitation arrives in</p><div class="cd" data-cd="${d.time-R().reveal*MIN}">${hms(d.time-R().reveal*MIN-now())}</div>
  <p class="sm ctr mt1">Chosen by the concierge. Dress: ${d.kind==='drinks'?'evening':'smart casual'}.</p><button class="btn s mt" data-a="ffwd:${d.id}">${ic('ff','style="width:18px;height:18px"')}Demo: skip to the reveal</button>${chg}${safe}</div>`;
  if(!d.opened)return `<div class="card ctr"><span class="k">${w} with ${p.n}</span><h2 class="mt1">Your invitation has arrived</h2><p class="sm">${dl(d.time)}</p>
@@ -932,7 +934,7 @@ function profile(){
  <div class="tog"><span style="color:var(--g)">${ic('bell')}</span><span class="g" style="flex:1"><b>Notifications</b><span class="sm" style="display:block">Replies, invitations and safety check-ins</span></span><button class="btn sm s" data-a="notes-demo">Preview</button></div>
  <div class="tog"><span style="color:var(--g)">${ic('mic')}</span><span class="g" style="flex:1"><b>Voice typing</b><span class="sm" style="display:block">${DICT?'Tap the mic in any chat':'Available in Chrome and the Claude desktop app'}</span></span></div></div>
  <div class="stack mt"><button class="btn s only-narrow" data-a="crm-open">${ic('console','style="width:18px;height:18px"')}Open founder console</button><button class="btn d" data-a="reset">${ic('reset','style="width:18px;height:18px"')}Reset demo</button></div>
- <p class="sm ctr mt">Royalty Matchmaking · prototype V0.6.1</p>`}
+ <p class="sm ctr mt">Royalty Matchmaking · prototype V0.6.2</p>`}
 
 /* ---------- sheets ---------- */
 function sheet(){
@@ -1005,7 +1007,7 @@ function sheet(){
  <button class="btn mt" data-a="scan:${id}">${ic('camera')}Scan ${p.n}’s code</button></div>`}
  if(t==='scan'){const d=D(id),p=P[d.mid];b=`<div class="ctr"><span class="k">Scanning</span><h2 class="mt1">Point at ${p.n}’s phone</h2><div class="vf mt"><div class="qr" style="width:130px;height:130px;margin:0;padding:0">${qrSvg(ciText(d)+"\n"+p.n)}</div></div><p class="sm mt">Simulated camera · nothing is recorded</p></div>`}
  if(t==='checked'){const d=D(id),p=P[d.mid];b=`<div class="ctr" id="burst" style="position:relative"><span class="k">Checked in</span><div class="pair">${av('me')}${av(d.mid)}</div><h1>You both made it.</h1><p class="mu mt1">${tm(d.at)} at ${esc(rest(d.rid).n)} · ${d.onTime?'right on time':'a little late'}</p>
- <div class="coin"><strong>${money(d.redeemed)}</strong><span>OFF YOUR BILL</span></div><p>Show this screen to your server. Enjoy your evening.</p><p class="sm mt1">Server code <b class="gold">${d.code||''}</b>${d.perk?` · ${esc(d.perk)}`:''}</p><button class="btn mt" data-a="close">Enjoy dinner</button></div>`}
+ <div class="coin">${d.redeemed?`<strong>${money(d.redeemed)}</strong><span>OFF YOUR BILL</span>`:`<strong>${ic('spark','style="width:46px;height:46px"')}</strong><span>${d.dn?'DATE NIGHT PERK':'PARTNER PERK'}</span>`}</div><p>Show this screen to your server. Enjoy your evening.</p><p class="sm mt1">Server code <b class="gold">${d.code||''}</b>${d.perk?` · ${esc(d.perk)}`:''}</p><button class="btn mt" data-a="close">Enjoy dinner</button></div>`}
  if(t==='fb'&&D(id).felt!=null){const d=D(id),p=P[d.mid];b=`${close}<span class="k">After the date</span><h1 class="mt1">How was ${p.n}?</h1><p class="mu mt1">Only you see this. There’s no wrong answer.</p>
  <div class="stack mt"><button class="btn" data-a="fbset:${id}:again">I’d love a second date</button><button class="btn s" data-a="fbset:${id}:together">We’re together, pause my membership</button><button class="btn s" data-a="fbset:${id}:no">Not a match (close kindly)</button></div>`}
  if(t==='edit'){const m=S.me;b=`${close}<span class="k">Your profile</span><h1 class="mt1">Edit details</h1><form id="f-edit" class="stack mt">
@@ -1137,7 +1139,7 @@ function closeMatch(id,why,extra){const m=M(id),p=P[id];if(!m)return;m.st='close
  log(why==='report'?`Safety report filed against ${p.n}`:`${S.me.name} ${why==='end'?'ended a connection with':'blocked'} ${p.n} (exempt)`,'safety');
  S.sheet=null;S.chat=null;render();toast(why==='report'?'Report received · no strike':why==='block'?'Blocked · no strike':'Ended kindly · no strike')}
 function checkin(id){const d=D(id),m=M(d.mid),r=rest(d.rid);d.st='checked';d.at=now();d.onTime=d.at<=d.time+10*MIN;d.bank=S.bank||0;S.bank=0;d.redeemed=m.mine+m.theirs+d.bank;d.perk=r.perk||'';d.code='RYL-'+(hash(d.id)%9000+1000);
- if(m.mine+d.bank)led(`Dinner at ${r.n}`,-(m.mine+d.bank));m.mine=0;m.theirs=0;m.st='dated';r.leads++;
+ if(m.mine+d.bank)led(`Dinner at ${r.n}`,-(m.mine+d.bank));m.mine=0;m.theirs=0;if(!d.dn)m.st='dated';r.leads++;
  m.msgs.push({f:'sys',x:`Checked in together at <b>${esc(r.n)}</b>`,t:now()});
  log(`${S.me.name} and ${P[d.mid].n} checked in at ${r.n} · lead fee ${money(R().lead)}`,'date');S.sheet={t:'checked',id};render()}
 function readPhoto(file,cb){if(!file||!file.type.startsWith('image/'))return;const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const s=320,c=document.createElement('canvas'),k=Math.max(s/img.width,s/img.height);c.width=c.height=s;c.getContext('2d').drawImage(img,(s-img.width*k)/2,(s-img.height*k)/2,img.width*k,img.height*k);cb(c.toDataURL('image/jpeg',.82))};img.src=fr.result};fr.readAsDataURL(file)}
@@ -1199,7 +1201,7 @@ function act(a,el){
  case'ok-help':{const d=D(id);if(!d)break;const c=S.me.contact||'your trusted contact';d.alert=x||'help';d.alertAt=now();S.alerts.unshift({id:d.mid,did:id,t:now(),k:x==='missed'?'missed':'help',v:rest(d.rid).n,done:false});log(x==='missed'?`Missed safety check: ${S.me.name} at ${rest(d.rid).n}`:`${S.me.name} asked for help at ${rest(d.rid).n}`,'safety');
   if(x==='missed'){S.sheet=null;render();toast(`No answer. ${tc(1)} was sent your venue`)}else{S.sheet={t:'ok',id,st:'help'};render()}break}
  case'al-done':S.alerts[+id].done=true;log('Console: safety alert resolved','safety');render();break;
- case'date-night':log(`${S.me.name} asked the concierge for a date night`,'date');toast('The concierge will text you both a surprise table');break;
+ case'date-night':{const m=S.matches.find(x=>x.st==='together');if(!m)break;const up=S.dates.find(d=>d.mid===m.id&&d.dn&&d.st==='set');if(up){S.tab='dates';render();break}WING={id:null};open('plan',m.id,{step:'mood',tags:[]})}break;break;
  case'rtag':S.rtag=id||'';renderCrm();save();break;
  case'r-untag':{const r=rest(id);if(r){r.tags=r.tags.filter(t=>t!==x);log(`Console: removed ${x} from ${r.n}`,'rest');render()}break}
  case'r-mode':{const r=rest(id);if(r){r.play=((r.play||0)+1)%3;log(`Console: ${r.n} now serves ${['Dinner','After Dark','Both'][r.play]}`,'rest');render()}break}
@@ -1479,9 +1481,9 @@ function noshow(id,who,keep){const d=D(id);if(!d||d.st!=='set')return;const m=M(
  m.msgs.push({f:'sys',x:who==='me'?`You missed the date at ${esc(r.n)}. Your $${d.amt} moved to ${p.n}.`:`${p.n} didn’t show up at ${esc(r.n)}. Their $${d.amt} is yours.`,t:now()});
  S.sheet={t:'ghost',id:d.mid,who,ns:1,v:r.n,late:keep?1:0};render()}
 function mkDate(z,time,area){const id=z.id,m=M(id),p=P[id],c=z.rk[z.ci||0],dk=isPlay(id),did='d'+Date.now().toString(36);
- S.dates.push({id:did,mid:id,time,area:area||S.me.area,rid:c.r.id,st:'set',fit:c.fit,tags:c.got.length?c.got:c.r.tags.slice(0,3),picks:(z.tags||[]).slice(),kind:dk?'drinks':'dinner'});
- m.msgs.push({f:'sys',x:`<b>${dk?'Drinks':m.second?'Second date':'Dinner'} confirmed</b> · ${dl(time)}. Venue revealed ${R().reveal} min before.`,t:now()});m.last=now();
- log(`${dk?'Drinks':'Date'} planned: ${S.me.name} and ${p.n}, ${dl(time)} · ${c.fit}% fit (venue hidden)`,'date');S.sheet=null;S.tab='dates';S.chat=null;render();toast(`${p.n} accepted. It’s a date`)}
+ const dn=m.st==='together'?1:0;S.dates.push({id:did,mid:id,time,area:area||S.me.area,rid:c.r.id,st:'set',fit:c.fit,tags:c.got.length?c.got:c.r.tags.slice(0,3),picks:(z.tags||[]).slice(),kind:dk?'drinks':'dinner',dn});
+ m.msgs.push({f:'sys',x:`<b>${dn?'Date night':dk?'Drinks':m.second?'Second date':'Dinner'} confirmed</b> · ${dl(time)}. Venue revealed ${R().reveal} min before.`,t:now()});m.last=now();
+ log(`${dk?'Drinks':'Date'} planned: ${S.me.name} and ${p.n}, ${dl(time)} · ${c.fit}% fit (venue hidden)`,'date');S.sheet=null;S.tab='dates';S.chat=null;render();toast(dn?`Date night booked. Sealed until ${R().reveal} minutes before`:`${p.n} accepted. It’s a date`)}
 const times=(dk,from)=>{const base=new Date(from||now());return dk?[0,1,2,3].map(dd=>{const x=new Date(base);x.setDate(x.getDate()+dd);x.setHours(21,30,0,0);return x.getTime()}).filter(t=>t>now()+HR).slice(0,3):[1,2,3].map(dd=>{const x=new Date(base);x.setDate(x.getDate()+dd);x.setHours(19+(dd===3?1:0),dd===2?30:0,0,0);return x.getTime()})};
 
 /* ---------- V0.5: values, date changes, safety, appeals, partners ---------- */
@@ -1684,7 +1686,7 @@ function act6(k,id,x){switch(k){
  case'deck-print':window.print();return 1;
  }return 0}
 
-/* ---------- V0.6.1: calendar date picker with shared availability ---------- */
+/* ---------- V0.6.2: calendar date picker with shared availability ---------- */
 const SLOTS=dk=>dk?[20,20.5,21,21.5,22,22.5]:[17.5,18,18.5,19,19.5,20,20.5,21];
 const dayStart=t=>{const x=new Date(t);x.setHours(0,0,0,0);return x.getTime()};
 const atH=(day,h)=>{const x=new Date(day);x.setHours(Math.floor(h),Math.round(h%1*60),0,0);return x.getTime()};
