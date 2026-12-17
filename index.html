@@ -419,6 +419,30 @@ label.tgc{position:relative;cursor:pointer;display:inline-flex;align-items:cente
 @media(max-width:700px){.dk .sl{aspect-ratio:auto;min-height:100%;justify-content:flex-start}.dstage{align-items:flex-start}.dk .g4,.dk .g3,.dk .g2,.dk .flow,.dk .op .flow{grid-template-columns:1fr}.dk h2{font-size:30px}.dk p,.dk .flow li,.dk .chk2,.dk .dots2{font-size:15px}.ddots{display:none}}
 @media print{@page{size:landscape;margin:0}body *{visibility:hidden}#deck6,#deck6 *{visibility:visible}#deck6{position:absolute;inset:0;display:block;background:#090806;-webkit-print-color-adjust:exact;print-color-adjust:exact}#deck6 .dbar,#deck6 .dnav{display:none}#deck6 .dstage{display:block;padding:0}#deck6 .sl{display:flex!important;width:100%;height:100vh;aspect-ratio:auto;border-radius:0;border:0;break-after:page}#deck6 .op{width:100%;border:0}}
 @media(prefers-reduced-motion:reduce){.fid{animation:none}.notif{transition:none}}
+
+/* V0.6.1 calendar */
+.cal{border:1px solid var(--ln2);border-radius:18px;padding:10px 10px 12px;background:var(--p1)}
+.calh b{font:600 20px var(--serif)}.calh .ib:disabled{opacity:.3}
+.cgw,.cgd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cgw{margin:8px 0 4px;font-size:12px;font-weight:700;color:var(--mu2,#8a7f6a)}
+.cd2{position:relative;height:44px;border-radius:12px;border:1px solid transparent;background:none;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:15px}
+.cd2 b{font-weight:600}.cd2:disabled{opacity:.28}
+.cd2.td{border-color:var(--ln2)}
+.cd2.on{background:var(--g);color:#1a1206}.cd2.on i{background:#1a1206}
+.cd2 i{width:5px;height:5px;border-radius:50%;background:var(--g)}
+.cd2 em{font-style:normal;font-size:10px;font-weight:800;line-height:14px;min-width:14px;padding:0 3px;border-radius:7px;background:var(--g2,#f0d89f);color:#1a1206}
+.cd2.on em{background:#1a1206;color:var(--g2,#f0d89f)}
+.calk{display:flex;align-items:center;gap:8px}.calk i{width:6px;height:6px;border-radius:50%;background:var(--g)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{position:relative;min-height:46px;border-radius:12px;border:1px solid var(--ln2);background:var(--p1);color:inherit;font-weight:700;font-size:14px}
+.slot.hf{border-color:rgba(214,178,94,.55)}
+.slot i{position:absolute;top:6px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--g)}
+.slot.on{background:var(--g);border-color:var(--g);color:#1a1206}.slot.on i{background:#1a1206}
+.slot:disabled{opacity:.3}
+.sug{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--ln2);border-radius:16px;padding:14px;background:var(--p1);color:inherit;text-align:left}
+.sug:has(input:checked){border-color:var(--g);background:linear-gradient(160deg,rgba(214,178,94,.14),rgba(214,178,94,.02))}
+.sug input{accent-color:var(--g);width:20px;height:20px;flex:none}
+@media(max-width:360px){.slots{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -908,7 +932,7 @@ function profile(){
  <div class="tog"><span style="color:var(--g)">${ic('bell')}</span><span class="g" style="flex:1"><b>Notifications</b><span class="sm" style="display:block">Replies, invitations and safety check-ins</span></span><button class="btn sm s" data-a="notes-demo">Preview</button></div>
  <div class="tog"><span style="color:var(--g)">${ic('mic')}</span><span class="g" style="flex:1"><b>Voice typing</b><span class="sm" style="display:block">${DICT?'Tap the mic in any chat':'Available in Chrome and the Claude desktop app'}</span></span></div></div>
  <div class="stack mt"><button class="btn s only-narrow" data-a="crm-open">${ic('console','style="width:18px;height:18px"')}Open founder console</button><button class="btn d" data-a="reset">${ic('reset','style="width:18px;height:18px"')}Reset demo</button></div>
- <p class="sm ctr mt">Royalty Matchmaking · prototype V0.6</p>`}
+ <p class="sm ctr mt">Royalty Matchmaking · prototype V0.6.1</p>`}
 
 /* ---------- sheets ---------- */
 function sheet(){
@@ -934,12 +958,7 @@ function sheet(){
    <div class="mt">${(z.signals||[]).map((s,i)=>`<div class="chk ${i<(z.n||0)?'on':''}"><span class="dotc">${i<(z.n||0)?ic('check','style="width:15px;height:15px;stroke-width:3"'):''}</span>${esc(s)}</div>`).join('')}</div>
    ${c?`<div class="fit mt pop"><div class="ring" style="--p:${c.fit}"><b>${c.fit}%</b><span>fit</span></div><div class="g"><b>${esc(c.r.c)} · ${esc(c.r.area)}</b><div class="chips mt1">${(c.got.length?c.got:c.r.tags.slice(0,3)).map(x=>`<span class="chip hi">${esc(x)}</span>`).join('')}</div><p class="sm mt1">The name stays sealed until ${R().reveal} min before</p></div></div>
    <button class="btn mt" data-a="plan-next">Choose a time</button>${z.rk.length>1?`<button class="btn s mt1" data-a="plan-alt">Show me another option</button>`:''}`:''}`}
-  if(step===1){const opts=times(dk);
-   b=`${close}<span class="k">Make it a date</span><h1 class="mt1">When works?</h1><p class="mu mt1">${p.n} confirms the time. The ${dk?'lounge':'venue'} is the concierge’s call.</p>
-   <form id="f-plan" class="stack mt"><div class="stack" role="radiogroup">${opts.map((o,i)=>`<label class="tog" style="border:1px solid var(--ln2);border-radius:14px;padding:12px"><input type="radio" name="time" id="pt-${i}" value="${o}" ${i===0?'checked':''}><span style="flex:1"><b>${dl(o)}</b></span></label>`).join('')}</div>
-   <label class="f">Where you’ll start from (private)<input id="plan-area" name="area" maxlength="40" value="${esc(S.me.area)}" required></label>
-   <label class="tog"><input type="checkbox" id="plan-consent" name="consent" required><span class="sm" style="flex:1">${dk?'I agree to meet in public first and check in with a QR code so we both know the other arrived.':'I agree to check in with a QR code at the restaurant so we both know the other arrived.'}</span></label>
-   <button class="btn">Send to ${p.n}</button></form>`}
+  /* step 1 and 'sug' are drawn by sheet7 (calendar) */
   if(step===2)b=`<div class="ctr"><div class="pair">${av('me')}${av(id)}</div><h1>Waiting for ${p.n}…</h1><div class="typing" style="justify-content:center"><i></i><i></i><i></i></div></div>`;
  }
  if(t==='spark'){const m=M(id),p=P[id],s=spark(m),nd=need(m);b=`${close}<span class="k">${ic('flame','style="width:16px;height:16px;vertical-align:-3px"')} Spark</span><h1 class="mt1">${s.v}% with ${p.n}</h1>${s.ai?`<p class="sm mt1">Depth judged live by Claude <span class="aib">AI</span>. Copy-paste and one-word replies don’t count.</p>`:`<p class="sm mt1">Repeated, copy-paste and one-word messages don’t count.</p>`}<p class="mu mt1">Spark measures a real conversation, not swipes. At ${nd}% the concierge unlocks ${isPlay(id)?'drinks':'dinner'}. The founder sets that number in the console.</p>
@@ -999,7 +1018,7 @@ function sheet(){
  <button class="btn">Save</button></form>`}
  if(t==='together'){const p=P[id];b=`<div class="ctr" id="burst" style="position:relative"><span class="k">A royal success</span><div class="pair">${av('me')}${av(id)}</div><h1>Congratulations.</h1><p class="mu mt1">You and ${p.n} are off the market. Your membership is paused at no charge.</p><p class="mt">This is the whole point. We don’t win when you keep swiping.</p><button class="btn mt" data-a="close">Thank you</button></div>`}
  if(t==='reset')b=`${close}<h1>Reset the demo?</h1><p class="mu mt1">Clears matches, messages, dates, strikes, console changes and your profile.</p><div class="stack mt"><button class="btn d" data-a="reset-yes">Reset everything</button><button class="btn s" data-a="close">Cancel</button></div>`;
- b=b||sheet5(z,close)||sheet6(z,close);
+ b=b||sheet7(z,close)||sheet5(z,close)||sheet6(z,close);
  return `<div class="shade" data-a="${['scan','wait','nudge'].includes(t)||(t==='idv'&&(z.n||0)<IDV.length)||(t==='plan'&&(z.step===0||z.step===2||z.step===3))?'noop':'close'}"></div><section class="sheet ${t==='play'?'adsheet':''}" role="dialog" aria-modal="true"><div class="grab"></div>${b}</section>`}
 
 /* ---------- CRM ---------- */
@@ -1130,7 +1149,7 @@ function memberAct(k,id){const r=R();
  if(k==='m-ver'){m.ver=true;log(`Console: ${m.n} verified`)}render()}
 
 function act(a,el){
- const [k,id,x]=a.split(':');if(act5(k,id,x,el)||act6(k,id,x))return;
+ const [k,id,x]=a.split(':');if(act7(k,id,x)||act5(k,id,x,el)||act6(k,id,x))return;
  switch(k){
  case'noop':break;
  case'mic':if(!DICT)break;if(MIC){DICT.stop().catch(()=>{})}else{micBase=($('msg')&&$('msg').value)||'';DICT.start().catch(e=>{if(e&&e.code==='not_granted'){DICT=null;softRender()}})}break;
@@ -1216,7 +1235,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,fd=ne
  if(f.id==='f-edit'){Object.assign(S.me,{name:g('name')||S.me.name,age:Math.max(18,+g('age')||18),height:g('height'),area:g('area')||S.me.area,intent:g('intent'),seek:g('seek')});S.sheet=null;render();toast('Profile saved')}
  if(f.id==='f-plan'){const z=S.sheet,id=z.id,m=M(id),p=P[id],time=+fd.get('time'),c=z.rk[z.ci||0],dk=isPlay(id),picks=(z.tags||[]).slice();if(!fd.get('consent'))return;
   S.sheet={t:'plan',id,step:2};renderSheet();
-  setTimeout(()=>{if(S.sheet?.t!=='plan')return;if(p.counter&&!m.cdone&&!m.second&&!dk){m.cdone=1;S.sheet={...z,step:3,alt:time+DAY+30*MIN,area:g('area')||S.me.area};renderSheet();return}mkDate(z,time,g('area'))},1500)}
+  setTimeout(()=>{if(S.sheet?.t!=='plan')return;mkDate(z,time,g('area'))},1500)}
  if(f.id==='f-appeal'){S.appeals.push({t:now(),why:g('why'),note:g('note').slice(0,200),st:'open'});log(`${S.me.name} appealed a strike: ${g('why')}`,'safety');S.sheet=null;render();toast('Appeal sent. A real person reviews it within 24 hours')}
  if(f.id==='f-report'){closeMatch(S.sheet.id,'report',{why:g('why'),note:g('note')})}
  if(f.id==='f-rest'){const n=g('n'),c=g('c');if(!n||!c)return;const tg=fd.getAll('tags').map(String).filter(t=>ALLTAGS.includes(t));S.rest.push({id:'r'+Date.now().toString(36),n,c,area:g('area'),addr:'Address pending',kw:c.toLowerCase().replace(/[^a-z]/g,'').slice(0,5)||'zzz',on:true,leads:0,tags:tg,play:0});log(`New partner venue: ${n}${tg.length?' · '+tg.join(', '):''}`,'rest');render();toast(`${n} added`)}
@@ -1435,6 +1454,7 @@ const PITCH=[
 {t:'Spark before plans',x:'The concierge unlocks only after a real conversation. Spark scores back-and-forth, curiosity and depth, and ignores spam.',d(){const m=M('sofia');PCONV.forEach((x,i)=>m.msgs.push({f:i%2?'them':'me',x,t:now()-30*MIN+i*MIN}));sparkCheck(m);m.sparked=1},v(){S.tab='matches';S.chat='sofia'}},
 {t:'Set the mood',x:'Like a filter in a food app: both people pick a mood, and every partner venue is tagged by the founder.',v(){S.tab='matches';S.chat='sofia';S.sheet={t:'plan',id:'sofia',step:'mood',tags:PTAGS.slice()}}},
 {t:'The AI picks the table',x:'The concierge weighs both picks and the chat, shows a fit score, and keeps the name sealed until 30 minutes before.',v(){S.tab='matches';S.chat='sofia';const rk=rank('sofia',PTAGS);S.sheet={t:'plan',id:'sofia',step:0,tags:PTAGS.slice(),rk,ci:0,ai:null,n:4,signals:['Read '+M('sofia').msgs.filter(x=>x.f!=='sys').length+' messages · spark '+spark(M('sofia')).v+'%','You both picked Romantic','Sofia loves Italian','Weighed '+rk.length+' partner venues near you both']}}},
+{t:'Times that just work',x:'No back-and-forth. Each person taps every time they’re free, sees when the other is free, and the app suggests the best overlap. Or they talk it over in chat.',v(){const rk=rank('sofia',PTAGS),z={t:'plan',id:'sofia',step:1,tags:PTAGS.slice(),rk,ci:0,picks:[]};calInit(z);const fr=[];for(let i=1;i<12&&fr.length<2;i++){const f=freeFor('sofia',dayStart(now())+i*DAY,false);if(f.length)fr.push(f[Math.floor(f.length/2)])}const ex=atH(dayStart(fr[0]||now()+DAY),21);z.picks=[...fr];if(!z.picks.includes(ex))z.picks.push(ex);z.day=dayStart(fr[0]||ex);S.tab='matches';S.sheet=z}},
 {t:'The reveal is a moment',x:'At reveal time a notification arrives, and the invitation comes sealed. Tap the wax seal to open it.',d(){const c=rank('sofia',PTAGS)[0];S.dates.push({id:'dpitch',mid:'sofia',time:now()+20*MIN,area:S.me.area,rid:c.r.id,st:'set',fit:c.fit,tags:c.got,picks:PTAGS.slice(),kind:'dinner'})},v(){S.tab='dates'}},
 {t:'Proof they showed up',x:'Both scan a real QR code. Credit comes off the bill, and the restaurant pays a lead fee for a verified visit.',d(){D('dpitch').opened=1;checkin('dpitch')},v(){S.tab='dates';S.sheet={t:'checked',id:'dpitch'}}},
 {t:'Ghosting costs you',x:'Go silent for 48 hours and your $20 goes to the person you ghosted, plus a strike. No-shows at the restaurant count too. Kind exits are always free.',d(){pmatch('isabella',['Hi Isabella!']);ghost('isabella','them')},v(){S.tab='matches';S.sheet={t:'ghost',id:'isabella',who:'them'}}},
@@ -1499,7 +1519,7 @@ function sheet5(z,close){const {t,id}=z;
   <p class="sm mt1">${free?`More than ${R().cancel} hours to go, so cancelling is free and both credits stay.`:`Less than ${R().cancel} hours to go. Cancelling now counts as a no-show: your $${m.mine||R().credit} goes to ${p.n}, plus a strike.`}</p>
   <h3 class="mt2">Demo the no-show rules</h3><div class="stack mt1"><button class="btn s" data-a="ns-them:${id}">${p.n} doesn’t show up</button><button class="btn s" data-a="ns-me:${id}">I miss the date</button></div>`}
  if(t==='swap')return `${close}<span class="k">Concierge</span><h1 class="mt1">What’s not right?</h1><p class="mu mt1">The concierge picks the next best fit. It stays sealed.</p><div class="stack mt">${R5.map((x,i)=>`<button class="btn s" data-a="swap-go:${id}:${i}">${x}</button>`).join('')}</div>`;
- if(t==='resch'){const d=D(id),p=P[d.mid];return `${close}<span class="k">Reschedule</span><h1 class="mt1">Pick a new time</h1><p class="mu mt1">${p.n} gets a polite note and confirms. Free once per date.</p><div class="stack mt">${times(d.kind==='drinks',d.time).map(o=>`<button class="btn s" data-a="resch-go:${id}:${o}">${dl(o)}</button>`).join('')}</div>`}
+ if(t==='resch-list'){const d=D(id),p=P[d.mid];return `${close}<span class="k">Reschedule</span><h1 class="mt1">Pick a new time</h1><p class="mu mt1">${p.n} gets a polite note and confirms. Free once per date.</p><div class="stack mt">${times(d.kind==='drinks',d.time).map(o=>`<button class="btn s" data-a="resch-go:${id}:${o}">${dl(o)}</button>`).join('')}</div>`}
  if(t==='late'){const d=D(id),p=P[d.mid];return `${close}<span class="k">Running late</span><h1 class="mt1">Let ${p.n} know</h1><p class="mu mt1">The grace period stretches to match, and the table is held.</p><div class="row mt">${[10,20,30].map(n=>`<button class="btn s" data-a="late-go:${id}:${n}">${n} min</button>`).join('')}</div>`}
  if(t==='wait'){const d=D(id),p=P[d.mid],end=d.time+(R().grace+(d.late||0))*MIN;return `<div class="ctr"><span class="k">At the table</span><div class="pair">${av('me')}${av(d.mid)}</div><h1>Waiting for ${p.n}</h1><p class="mu mt1">You checked in at ${esc(rest(d.rid).n)}. ${p.n} hasn’t arrived yet. If they don’t check in within the ${R().grace}-minute grace period, it counts as a no-show.</p><p class="sm mt">Grace period ends in</p><div class="cd" data-cd="${end}">${hms(end-now())}</div>
   <div class="stack mt"><button class="btn" data-a="ns-go:${id}">${ic('ff','style="width:18px;height:18px"')}Demo: skip the grace period</button><button class="btn s" data-a="ns-arrive:${id}">${p.n} just walked in</button></div></div>`}
@@ -1664,6 +1684,64 @@ function act6(k,id,x){switch(k){
  case'deck-print':window.print();return 1;
  }return 0}
 
+/* ---------- V0.6.1: calendar date picker with shared availability ---------- */
+const SLOTS=dk=>dk?[20,20.5,21,21.5,22,22.5]:[17.5,18,18.5,19,19.5,20,20.5,21];
+const dayStart=t=>{const x=new Date(t);x.setHours(0,0,0,0);return x.getTime()};
+const atH=(day,h)=>{const x=new Date(day);x.setHours(Math.floor(h),Math.round(h%1*60),0,0);return x.getTime()};
+const soon=t=>t>now()+2*HR;
+const calMax=()=>dayStart(now())+27*DAY;
+function freeFor(id,day,dk){const h=hash(id+':'+new Date(dayStart(day)).toDateString());if(h%4===0)return [];return SLOTS(dk).filter((s,i)=>(h>>>i)%3!==0).map(x=>atH(day,x)).filter(soon)}
+const sday=t=>new Date(t).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});
+const calMid=z=>z.t==='resch'?D(z.id).mid:z.id;
+function calInit(z){const mid=calMid(z),dk=isPlay(mid);z.picks=z.picks||[];if(!z.day){const d=dayStart(z.t==='resch'?Math.max(now(),D(z.id).time):now());for(let i=0;i<21;i++){const x=d+i*DAY;if(x<=calMax()&&freeFor(mid,x,dk).length){z.day=x;break}}z.day=z.day||d+DAY}z.mo=z.mo||0}
+function overlap(mid,picks,dk,skip){const ex=picks.filter(t=>freeFor(mid,t,dk).includes(t)&&t!==skip).sort((a,b)=>a-b).map(t=>({t,k:'both'}));
+ const near=[];picks.forEach(t=>{const fs=freeFor(mid,t,dk).filter(x=>x!==t&&x!==skip&&!ex.some(e=>e.t===x)&&!near.some(n=>n.t===x));fs.sort((a,b)=>Math.abs(a-t)-Math.abs(b-t));if(fs[0])near.push({t:fs[0],k:'near',from:t})});
+ near.sort((a,b)=>Math.abs(a.t-a.from)-Math.abs(b.t-b.from));let out=[...ex,...near];
+ if(out.length<2){const st=dayStart(Math.min(...picks,now()+DAY));for(let i=0;i<21&&out.length<3;i++){const fs=freeFor(mid,st+i*DAY,dk).filter(x=>x!==skip&&!out.some(o=>o.t===x));if(fs[0])out.push({t:fs[Math.floor(fs.length/2)],k:'next'})}}
+ return out.slice(0,3)}
+function sugNote(s,p){if(s.k==='both')return 'You’re both free';if(s.k==='next')return `${p.n}’s next free evening`;const d=Math.round((s.t-s.from)/MIN);return dayStart(s.t)===dayStart(s.from)?`${p.n} is free ${Math.abs(d)} min ${d>0?'after':'before'} your pick`:`${p.n} is free that week`}
+function calHTML(z){calInit(z);const mid=calMid(z),p=P[mid],dk=isPlay(mid),b=new Date(now());b.setDate(1);b.setHours(0,0,0,0);b.setMonth(b.getMonth()+z.mo);
+ const y=b.getFullYear(),mo=b.getMonth(),first=b.getDay(),nd=new Date(y,mo+1,0).getDate(),today=dayStart(now()),max=calMax(),moMax=new Date(max).getMonth()!==new Date(today).getMonth()?1:0;
+ let cells='';for(let i=0;i<first;i++)cells+='<span></span>';
+ for(let d=1;d<=nd;d++){const t=new Date(y,mo,d).getTime(),off=t<today||t>max||!SLOTS(dk).some(h=>soon(atH(t,h))),fr=!off&&freeFor(mid,t,dk).length,mine=z.picks.filter(x=>dayStart(x)===t).length;
+  cells+=`<button type="button" class="cd2 ${t===z.day?'on':''} ${t===today?'td':''}" data-a="cal-day:${t}" ${off?'disabled':''} aria-pressed="${t===z.day}" aria-label="${new Date(t).toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}${fr?`, ${p.n} is free`:''}${mine?`, ${mine} of your times`:''}"><b>${d}</b>${mine?`<em>${mine}</em>`:fr?'<i></i>':''}</button>`}
+ const sl=SLOTS(dk).map(h=>atH(z.day,h)),her=freeFor(mid,z.day,dk);
+ return `<div class="cal mt"><div class="row sp calh"><button type="button" class="ib" data-a="cal-mo:-1" ${z.mo?'':'disabled'} aria-label="Previous month">${ic('back')}</button><b>${b.toLocaleDateString([],{month:'long',year:'numeric'})}</b><button type="button" class="ib" data-a="cal-mo:1" ${z.mo>=moMax?'disabled':''} aria-label="Next month" style="transform:scaleX(-1)">${ic('back')}</button></div>
+ <div class="cgw" aria-hidden="true">${['S','M','T','W','T','F','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cgd">${cells}</div></div>
+ <p class="sm mt1 calk"><i></i>${p.n} is free that day</p>
+ <h3 class="mt">${new Date(z.day).toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</h3>
+ <div class="slots mt1">${sl.map(t=>{const on=z.picks.includes(t),hf=her.includes(t);return `<button type="button" class="slot ${on?'on':''} ${hf?'hf':''}" data-a="cal-slot:${t}" ${soon(t)?'':'disabled'} aria-pressed="${on}" aria-label="${tm(t)}${hf?`, ${p.n} is free`:''}">${tm(t)}${hf?'<i></i>':''}</button>`}).join('')}</div>
+ ${her.length?'':`<p class="sm mt1">${p.n} is busy this day. Pick another, or choose times anyway and we’ll find the closest.</p>`}`}
+function calPicks(z){return z.picks.length?`<div class="chips mt">${z.picks.slice().sort((a,b)=>a-b).map(t=>`<button type="button" class="chip on" data-a="cal-slot:${t}" aria-label="Remove ${dl(t)}">${sday(t)} · ${tm(t)} ×</button>`).join('')}</div>`:''}
+function calStep(z,close){const mid=calMid(z),p=P[mid],n=z.picks?z.picks.length:0,rs=z.t==='resch';const body=calHTML(z),c=z.picks.length;
+ return `${close}<span class="k">${rs?'Reschedule':'Make it a date'}</span><h1 class="mt1">When are you free?</h1><p class="mu mt1">Tap every time that works. ${p.n} does the same, and we’ll suggest the best overlap.</p>${body}
+ <div class="row sp mt"><b>${c?`${c} time${c>1?'s':''} picked`:'No times picked yet'}</b>${c?`<button class="lnk" style="margin:0;min-height:0" data-a="cal-clear">Clear</button>`:''}</div>${calPicks(z)}
+ <button class="btn mt" data-a="cal-find" ${c?'':'disabled'}>${c?(c<3?`Find our time · pick ${3-c} more for best results`:'Find our time'):'Pick at least one time'}</button>
+ ${rs?'':`<button class="btn s mt1" data-a="cal-chat" ${c?'':'disabled'}>Talk it over in chat instead</button>`}`}
+function sugStep(z,close){const mid=calMid(z),p=P[mid],dk=isPlay(mid),rs=z.t==='resch';
+ if(z.anim)return `<div class="ctr"><span class="k">${rs?'Reschedule':'Make it a date'}</span><div class="pair mt">${av('me')}${av(mid)}</div><h1>Comparing calendars…</h1><div class="typing" style="justify-content:center"><i></i><i></i><i></i></div><p class="sm mt1">${z.picks.length} of your times · ${p.n}’s week</p></div>`;
+ const sg=z.sug||[];
+ const list=sg.map((s,i)=>rs?`<button class="sug" data-a="resch-go:${z.id}:${s.t}"><span class="g" style="flex:1;text-align:left"><b>${dl(s.t)}</b><span class="sm" style="display:block">${sugNote(s,p)}</span></span>${s.k==='both'?'<span class="pill ok">Match</span>':''}</button>`
+  :`<label class="sug"><input type="radio" name="time" id="sg-${i}" value="${s.t}" ${i===0?'checked':''}><span class="g" style="flex:1"><b>${dl(s.t)}</b><span class="sm" style="display:block">${sugNote(s,p)}</span></span>${s.k==='both'?'<span class="pill ok">Match</span>':''}</label>`).join('');
+ const head=`${close}<span class="k">${rs?'Reschedule':'Make it a date'}</span><h1 class="mt1">${sg.some(s=>s.k==='both')?'Times that work':'Closest times for you both'}</h1><p class="mu mt1">${sg.some(s=>s.k==='both')?`${p.n} is free at ${sg.filter(s=>s.k==='both').length>1?'some of your times':'one of your times'}. Pick one and we’ll hold the table.`:`${p.n} couldn’t make your exact times, so here’s what’s closest.`}</p>`;
+ if(rs)return `${head}<div class="stack mt">${list}</div><button class="btn s mt" data-a="cal-back">Change my times</button>`;
+ return `${head}<form id="f-plan" class="stack mt"><div class="stack" role="radiogroup" aria-label="Suggested times">${list}</div>
+ <label class="f">Where you’ll start from (private)<input id="plan-area" name="area" maxlength="40" value="${esc(S.me.area)}" required></label>
+ <label class="tog"><input type="checkbox" id="plan-consent" name="consent" required><span class="sm" style="flex:1">${dk?'I agree to meet in public first and check in with a QR code so we both know the other arrived.':'I agree to check in with a QR code at the restaurant so we both know the other arrived.'}</span></label>
+ <button class="btn">Send to ${p.n}</button></form><div class="row mt1"><button class="btn s" data-a="cal-back">Change my times</button><button class="btn s" data-a="cal-chat">Discuss in chat</button></div>`}
+function sheet7(z,close){if((z.t==='plan'||z.t==='resch')&&(z.step===1||z.step==null&&z.t==='resch'))return calStep(z,close);if((z.t==='plan'||z.t==='resch')&&z.step==='sug')return sugStep(z,close);return ''}
+function act7(k,id,x){const z=S.sheet;if(!k.startsWith('cal-')||!z)return 0;const mid=calMid(z),dk=isPlay(mid);
+ switch(k){
+ case'cal-day':z.day=+id;renderSheet();return 1;
+ case'cal-mo':{z.mo=Math.max(0,(z.mo||0)+(+id));const b=new Date(now());b.setDate(1);b.setHours(0,0,0,0);b.setMonth(b.getMonth()+z.mo);const t=Math.max(dayStart(now()),b.getTime());z.day=t;renderSheet();return 1}
+ case'cal-slot':{const t=+id,i=z.picks.indexOf(t);if(i>=0)z.picks.splice(i,1);else{if(z.picks.length>=8){toast('Up to 8 times');return 1}z.picks.push(t);buzz(6)}renderSheet();return 1}
+ case'cal-clear':z.picks=[];renderSheet();return 1;
+ case'cal-find':{if(!z.picks.length)return 1;z.sug=overlap(mid,z.picks,dk,z.t==='resch'?D(z.id).time:null);z.step='sug';z.anim=1;renderSheet();setTimeout(()=>{if(S.sheet===z){z.anim=0;renderSheet()}},1100);log(`Calendar: ${S.me.name} offered ${z.picks.length} times to ${P[mid].n} · ${z.sug.filter(s=>s.k==='both').length} overlap`,'date');return 1}
+ case'cal-back':z.step=1;renderSheet();return 1;
+ case'cal-chat':{const g={};z.picks.slice().sort((a,b)=>a-b).slice(0,6).forEach(t=>{const k=new Date(t).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});(g[k]=g[k]||[]).push(tm(t))}),ts=Object.entries(g).map(([k,v])=>`${k} at ${v.length>1?v.slice(0,-1).join(', ')+' or '+v[v.length-1]:v[0]}`),txt=`I’m free ${ts.length>1?ts.slice(0,-1).join('; ')+'; or '+ts[ts.length-1]:ts[0]}. Any of those work for you?`;
+  S.sheet=null;S.tab='matches';S.chat=mid;render();send(txt);return 1}
+ }return 0}
+
 /* ---------- boot ---------- */
 function start(d){let saved=d&&d.v===1?d:null;if(!saved){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1)saved=j}catch(e){}}
  S=saved?{...fresh(),...saved}:fresh();
@@ -1671,7 +1749,7 @@ function start(d){let saved=d&&d.v===1?d:null;if(!saved){try{const j=JSON.parse(
  RESTS.forEach(o=>{const r=S.rest.find(x=>x.id===o.id);if(!r)S.rest.push(restRow(o));else{if(!r.tags)r.tags=[...o.tags];if(r.play==null)r.play=o.play||0}});S.rest.forEach(r=>{r.tags=r.tags||[];r.play=r.play||0;if(r.perk==null)r.perk=PERK0[r.id]||''});
  if(!S.rules.dark&&S.mode==='dark')S.mode='royal';
  try{const r=JSON.parse(sessionStorage.getItem(KEY+'-role'));if(r&&r.role==='match'){S.role='match';S.as=P[r.as]?r.as:null}}catch(e){}
- if(S.sheet&&['plan','scan','call','wait','idv','nudge','pay'].includes(S.sheet.t))S.sheet=null;S.vedit=0;if(S.stage==='values'&&S.me.verified)S.stage='app';S.matches.forEach(m=>{m.typing=0;if(m.wait)hello(m.id)});
+ if(S.sheet&&['plan','scan','call','wait','idv','nudge','pay','resch'].includes(S.sheet.t))S.sheet=null;S.vedit=0;if(S.stage==='values'&&S.me.verified)S.stage='app';S.matches.forEach(m=>{m.typing=0;if(m.wait)hello(m.id)});
  window.claude?.hot?.snapshot?.(()=>S);render();if(!liveCaps.done){liveCaps.done=1;liveCaps()}}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
