@@ -86,6 +86,7 @@ button.chip{min-height:36px}
 .note{border-left:2px solid var(--g);background:#211b12;border-radius:0 12px 12px 0;padding:10px 12px;font-size:13px;color:#dccaa6;line-height:1.5}
 .toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f0d89f;color:#1a1206;font-weight:800;font-size:14px;border-radius:14px;padding:12px 16px;width:max-content;max-width:calc(100% - 32px);box-shadow:0 12px 30px #000a;transition:.25s;z-index:40;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.ver{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;font:600 11px/1 var(--sans,inherit);letter-spacing:.08em;color:var(--g);opacity:.75;border:1px solid #6d5a37;border-radius:99px;padding:5px 9px;z-index:3}
 .layer:has(.sheet)~.toast{bottom:auto;top:max(18px,env(safe-area-inset-top));transform:translate(-50%,-20px)}.layer:has(.sheet)~.toast.on{transform:translate(-50%,0)}
 @media(min-width:601px) and (max-width:979px){.ob{width:100%;max-width:560px;margin-left:auto;margin-right:auto;justify-content:center}.ob>.stack[style*="margin-top:auto"]{margin-top:26px!important}.ob .fan{transform:scale(1.15);margin:40px 0 40px}.wcard{max-width:460px;width:100%;margin-left:auto;margin-right:auto}}
 /* discover */
@@ -422,7 +423,7 @@ label.tgc{position:relative;cursor:pointer;display:inline-flex;align-items:cente
 @media print{@page{size:landscape;margin:0}body *{visibility:hidden}#deck6,#deck6 *{visibility:visible}#deck6{position:absolute;inset:0;display:block;background:#090806;-webkit-print-color-adjust:exact;print-color-adjust:exact}#deck6 .dbar,#deck6 .dnav{display:none}#deck6 .dstage{display:block;padding:0}#deck6 .sl{display:flex!important;width:100%;height:100vh;aspect-ratio:auto;border-radius:0;border:0;break-after:page}#deck6 .op{width:100%;border:0}}
 @media(prefers-reduced-motion:reduce){.fid{animation:none}.notif{transition:none}}
 
-/* V0.6.2 calendar */
+/* V0.6.3 calendar */
 .cal{border:1px solid var(--ln2);border-radius:18px;padding:10px 10px 12px;background:var(--p1)}
 .calh b{font:600 20px var(--serif)}.calh .ib:disabled{opacity:.3}
 .cgw,.cgd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
@@ -749,7 +750,7 @@ const ciText=d=>`ROYALTY MATCHMAKING CHECK-IN\n${S.me.name} + ${P[d.mid].n}\n${r
 /* ---------- views: onboarding ---------- */
 function welcome(){
  const ids=S.me.seek==='m'?['marcus','daniel','theo']:['isabella','sofia','amara'];
- return `<div class="ob">
+ return `<div class="ob" style="position:relative"><span class="ver" aria-label="Version 0.6.3">V0.6.3</span>
  <div class="row" style="justify-content:center;margin-top:6px"><svg class="i crown" viewBox="0 0 24 24">${IC.crown}</svg><div class="logo" style="flex:none"><div><b>ROYALTY</b><small>MATCHMAKING</small></div></div></div>
  <div class="fan">${ids.map((id,i)=>`<div class="pc" style="transform:translateX(-50%) translateX(${(i-1)*92}px) rotate(${(i-1)*9}deg) translateY(${i===1?-8:14}px);z-index:${i===1?2:1}">${portrait(P[id].look,'full')}</div>`).join('')}
  <div class="seal">${ic('crown','style="stroke-width:1.9"')}</div></div>
@@ -934,7 +935,7 @@ function profile(){
  <div class="tog"><span style="color:var(--g)">${ic('bell')}</span><span class="g" style="flex:1"><b>Notifications</b><span class="sm" style="display:block">Replies, invitations and safety check-ins</span></span><button class="btn sm s" data-a="notes-demo">Preview</button></div>
  <div class="tog"><span style="color:var(--g)">${ic('mic')}</span><span class="g" style="flex:1"><b>Voice typing</b><span class="sm" style="display:block">${DICT?'Tap the mic in any chat':'Available in Chrome and the Claude desktop app'}</span></span></div></div>
  <div class="stack mt"><button class="btn s only-narrow" data-a="crm-open">${ic('console','style="width:18px;height:18px"')}Open founder console</button><button class="btn d" data-a="reset">${ic('reset','style="width:18px;height:18px"')}Reset demo</button></div>
- <p class="sm ctr mt">Royalty Matchmaking · prototype V0.6.2</p>`}
+ <p class="sm ctr mt">Royalty Matchmaking · prototype V0.6.3</p>`}
 
 /* ---------- sheets ---------- */
 function sheet(){
@@ -1686,7 +1687,7 @@ function act6(k,id,x){switch(k){
  case'deck-print':window.print();return 1;
  }return 0}
 
-/* ---------- V0.6.2: calendar date picker with shared availability ---------- */
+/* ---------- V0.6.3: calendar date picker with shared availability ---------- */
 const SLOTS=dk=>dk?[20,20.5,21,21.5,22,22.5]:[17.5,18,18.5,19,19.5,20,20.5,21];
 const dayStart=t=>{const x=new Date(t);x.setHours(0,0,0,0);return x.getTime()};
 const atH=(day,h)=>{const x=new Date(day);x.setHours(Math.floor(h),Math.round(h%1*60),0,0);return x.getTime()};
