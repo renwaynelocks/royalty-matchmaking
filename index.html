@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0a0907;--p1:#12100c;--p2:#1a1712;--p3:#231f18;--ln:#312a1f;--ln2:#4b3f2b;--g:#d9b56c;--g2:#f3dba3;--g3:#9b773a;--ink:#f5eddf;--mu:#aaa190;--mu2:#80786a;--red:#e8907f;--grn:#9acfa9;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -423,7 +423,7 @@ label.tgc{position:relative;cursor:pointer;display:inline-flex;align-items:cente
 @media print{@page{size:landscape;margin:0}body *{visibility:hidden}#deck6,#deck6 *{visibility:visible}#deck6{position:absolute;inset:0;display:block;background:#090806;-webkit-print-color-adjust:exact;print-color-adjust:exact}#deck6 .dbar,#deck6 .dnav{display:none}#deck6 .dstage{display:block;padding:0}#deck6 .sl{display:flex!important;width:100%;height:100vh;aspect-ratio:auto;border-radius:0;border:0;break-after:page}#deck6 .op{width:100%;border:0}}
 @media(prefers-reduced-motion:reduce){.fid{animation:none}.notif{transition:none}}
 
-/* V0.8 calendar */
+/* V0.9 calendar */
 .cal{border:1px solid var(--ln2);border-radius:18px;padding:10px 10px 12px;background:var(--p1)}
 .calh b{font:600 20px var(--serif)}.calh .ib:disabled{opacity:.3}
 .cgw,.cgd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
@@ -446,7 +446,7 @@ label.tgc{position:relative;cursor:pointer;display:inline-flex;align-items:cente
 .sug:has(input:checked){border-color:var(--g);background:linear-gradient(160deg,rgba(214,178,94,.14),rgba(214,178,94,.02))}
 .sug input{accent-color:var(--g);width:20px;height:20px;flex:none}
 @media(max-width:360px){.slots{grid-template-columns:repeat(3,1fr)}}
-/* V0.8 feel */
+/* V0.9 feel */
 html,body{overscroll-behavior:none}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable],#crm,#deck6{-webkit-user-select:text;user-select:text}
@@ -508,7 +508,7 @@ img,svg{-webkit-user-drag:none}
 @keyframes cdrop{0%{transform:translateY(-170px) rotateY(0);opacity:0}30%{opacity:1}62%{transform:translateY(0) rotateY(1080deg)}76%{transform:translateY(-14px) rotateY(1080deg)}100%{transform:translateY(0) rotateY(1080deg)}}
 .mo-tog .pair{animation:mxT .6s both}
 @media(prefers-reduced-motion:reduce){.tx-r,.tx-l,.tx-rs,.tx-ls,.tx-z,.nb-me,.nb-them,.mx *,.mcd-in,.mcd-sheen,.mo-rcpt .payl,.mo-checkin .coin{animation:none!important}}
-/* V0.8 location */
+/* V0.9 location */
 .pill.gp{background:linear-gradient(120deg,#f3dba3,#c9a05a);color:#1a1206;border-color:#f0d08f;font-weight:800;animation:gpl 2.4s ease-in-out 3}
 @keyframes gpl{50%{box-shadow:0 0 0 6px #d9b56c26}}
 .fmap{display:block;width:100%;height:auto;background:radial-gradient(circle at 50% 50%,#1d1810,#100e0a);border:1px solid var(--ln);border-radius:14px}
@@ -517,6 +517,94 @@ img,svg{-webkit-user-drag:none}
 .fmap .fpk{fill:#f3dba3;stroke:#1a1206;stroke-width:2}.fmap .fme{fill:#d9b56c}.fmap .fth{fill:#e8e0d0}
 .fmap .ft{font:600 10px var(--sans);fill:#cfc6b4;text-anchor:middle}.fmap .ft.g{fill:#f3dba3}
 .pill.gp,.pill[data-a=geo-set]{min-height:30px;padding:4px 11px;font-size:13px}
+
+/* ===== V0.9 "Gala" design layer ===== */
+:root{--gilt:linear-gradient(100deg,#b88a4a 0%,#f4d9a0 30%,#fff1cc 46%,#d9ad66 70%,#f1d08f 100%);--ease9:cubic-bezier(.2,.8,.25,1)}
+/* film grain + candle glow on the device */
+.phone:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:40;opacity:.06;mix-blend-mode:overlay;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* type: lighter, larger serif; foil accents; spaced caps */
+h1{font:500 38px/1.04 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+h2{font:500 29px/1.08 var(--serif);letter-spacing:-.012em;text-wrap:balance}
+h1 em,h2 em,.foil{font-style:italic;font-weight:500;background:var(--gilt);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--g);padding-right:.06em}
+.k{font-size:11px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+.ad h1 em,.ad h2 em,.adsheet h1 em,.adsheet h2 em{background:linear-gradient(100deg,#c98b84,#ffd6cc 45%,#d99a8e);-webkit-background-clip:text;background-clip:text}
+.rule{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--g);margin:10px auto}
+.rule:before,.rule:after{content:'';height:1px;width:46px;background:linear-gradient(90deg,transparent,#c9a05a)}
+.rule:after{transform:scaleX(-1)}
+.rule i{width:5px;height:5px;transform:rotate(45deg);background:var(--g2);box-shadow:0 0 10px #f3dba3}
+/* buttons: gilded pills, outlined secondary */
+.btn{border-radius:999px;font-weight:700;letter-spacing:.01em;position:relative;overflow:hidden;
+ background:linear-gradient(180deg,#ffffff30,#ffffff00 46%),var(--gilt);box-shadow:inset 0 1px 0 #fff8,inset 0 -1px 0 #6b45172e,0 10px 26px -12px #e2b46acc}
+.btn:after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#fff7,transparent);transform:skewX(-18deg);pointer-events:none;opacity:0}
+.btn:not(.s):not(.d):active:after{opacity:1;animation:sheen .55s var(--ease9)}
+.btn.shine:after{opacity:1;animation:sheen 1.1s 1.2s var(--ease9),sheen 1.1s 7s var(--ease9) infinite}
+@keyframes sheen{from{left:-60%}to{left:130%}}
+.btn.s{background:#ffffff06;border:1px solid #c9a05a66;color:var(--g2);box-shadow:none}
+.btn.d{border-radius:999px}
+.lnk9{display:block;margin:4px auto 0;padding:10px;font-size:14px;font-weight:600;color:var(--mu);text-decoration:underline;text-decoration-color:#c9a05a66;text-underline-offset:4px}
+.ad .btn:not(.s):not(.d),.adsheet .btn:not(.s):not(.d){background:linear-gradient(180deg,#ffffff30,#ffffff00 46%),linear-gradient(100deg,#b9756b,#f3c4b6 42%,#ffe0d4 52%,#c98a7d)}
+.ad .btn.s,.adsheet .btn.s{border-color:#e0a49866;color:#f6cfc4}
+/* cards: hairline top highlight */
+.card{box-shadow:inset 0 1px 0 #ffffff12}
+/* photos */
+img.port{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;background:#1a1510}
+.pcard img.port{position:absolute;inset:0;animation:ph9 .5s var(--ease9) both}
+@keyframes ph9{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.pcard.back img.port{animation:none}
+.pcard.blur img.port,.pblur img.port{filter:blur(18px) saturate(.85);transform:scale(1.2)}
+.pcard:after{background:linear-gradient(180deg,#0000 38%,#0a0806b3 70%,#0a0806f5)!important}
+.pbot h2{font:500 40px/1 var(--serif);letter-spacing:-.02em}
+.pbot h2 .age{font-style:italic;color:var(--g2);font-weight:400}
+.av img.port{object-position:50% 22%}
+.scan img.port,.idph img.port{position:absolute;inset:0}
+.idph{position:relative}
+.fan .pc img.port{height:100%}
+/* welcome: cinematic hero */
+.ob.w9{position:relative;padding-top:0;isolation:isolate}
+.w9 .hero{position:absolute;inset:0 0 auto 0;height:64%;z-index:-1;overflow:hidden}
+.w9 .hero i{position:absolute;inset:0;background:url(img/bg-hero.webp) 50% 30%/cover no-repeat;animation:kb 18s ease-in-out infinite alternate}
+.w9 .hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0b0907aa 0,#0b090700 22%,#0b090700 45%,#0b0907e6 82%,var(--bg) 100%),radial-gradient(90% 60% at 50% 40%,#0000,#0b090766)}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-1.5%)}}
+.w9 .brand9{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:max(26px,env(safe-area-inset-top));text-shadow:0 2px 18px #000c}
+.w9 .brand9 svg.cr9{width:40px;height:40px;color:var(--g2);filter:drop-shadow(0 0 12px #e9c27f88)}
+.w9 .brand9 b{font:600 24px/1 var(--serif);letter-spacing:.32em;color:#f6e6c2;padding-left:.32em}
+.w9 .brand9 small{font-size:9.5px;letter-spacing:.44em;color:#d7c49c;font-weight:700;padding-left:.44em}
+.w9 .spacer{flex:1;min-height:150px}
+.w9 h1{font-size:46px;text-align:center;text-shadow:0 4px 30px #000}
+.w9 .lead{text-align:center;color:#d9d0c0;margin-top:8px}
+.w9 .lst{margin:16px 0 18px}
+.w9 .ver{z-index:3}
+/* match moment: twin arches */
+.mx:before{content:'';position:absolute;left:50%;top:120px;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:-1;pointer-events:none;
+ background:repeating-conic-gradient(from 0deg,#f3dba314 0 4deg,#0000 4deg 14deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 62%);mask:radial-gradient(circle,#000 0,#0000 62%);animation:rays 40s linear infinite}
+@keyframes rays{to{transform:rotate(360deg)}}
+.mx{isolation:isolate}
+.mx-c{border-radius:999px 999px 16px 16px;border:1px solid #e7c88a;outline:1px solid #c9a05a55;outline-offset:5px;box-shadow:0 26px 50px #000d,0 0 40px #e2b46a22;width:132px;height:196px}
+.mx-c.l{left:18px}.mx-c.r{right:18px}
+.mx-h em{font-size:1.04em}
+/* date card table: real photo, candles lit on reveal */
+.table.t9{height:160px;background:#120f0b}
+.table.t9 .ph{position:absolute;inset:0;background:url(img/bg-table.webp) 50% 55%/cover;filter:saturate(.9) brightness(.62);transition:filter .6s}
+.table.t9.lit .ph{filter:saturate(1.05) brightness(.95)}
+.table.t9:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#0b0907d9)}
+.table.t9 .fl9{position:absolute;bottom:14px;left:16px;z-index:1;display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g2)}
+.table.t9.lit .fl9 i{width:7px;height:7px;border-radius:50%;background:#ffd98a;box-shadow:0 0 12px 3px #ffb84d;animation:fl9 1.6s ease-in-out infinite alternate}
+@keyframes fl9{to{opacity:.55;transform:scale(.8)}}
+/* events: photo banner */
+.ev .evph{height:110px;margin:-16px -16px 14px;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;background:url(img/bg-salon.webp) 50% 50%/cover;position:relative}
+.ev .evph.bar{background-image:url(img/bg-bar.webp)}
+.ev .evph.tb{background-image:url(img/bg-table.webp)}
+.ev .evph:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#14110df0)}
+.card.ev{overflow:hidden}
+/* tabs: gilt indicator */
+.tabs button.on:before{content:'';position:absolute;top:-6px;left:50%;width:26px;height:2px;margin-left:-13px;border-radius:2px;background:var(--gilt);box-shadow:0 0 12px #f3dba3cc}
+.tabs button.on svg.i{filter:drop-shadow(0 0 6px #e9c27f80)}
+.ad .tabs button.on:before{background:linear-gradient(90deg,#c98a7d,#ffd6cc,#c98a7d);box-shadow:0 0 12px #f3c4b6aa}
+.cb.like{background:radial-gradient(circle at 35% 28%,#fff1cc,#e2b46a 55%,#9c7231);box-shadow:inset 0 1px 0 #fff9,0 12px 34px -6px #e2b46acc,0 0 0 6px #e2b46a14}
+@media (prefers-reduced-motion:reduce){.w9 .hero i,.mx:before,.btn.shine:after,.table.t9 .fl9 i{animation:none}}
+@media (min-width:600px){.w9 .hero{-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}}
+img.port+.glass{display:none}
 </style>
 </head>
 <body>
@@ -543,7 +631,7 @@ const MIN=60e3,HR=36e5,DAY=864e5,KEY='royalty-demo-v1';
 /* ---------- icons ---------- */
 const IC={vol:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
 bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
-crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/>',
+crown:'<path d="M4.6 17.4 3 8.6l4.7 3.6L12 5.2l4.3 7 4.7-3.6-1.6 8.8z"/><path d="M5.2 20.2h13.6"/><circle cx="12" cy="13.6" r="1.1"/>',
 discover:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
 heart:'<path d="M20.5 8.6c0 4.4-4.9 8-8.5 10.9C8.4 16.6 3.5 13 3.5 8.6A4.6 4.6 0 0 1 12 6.1a4.6 4.6 0 0 1 8.5 2.5z"/>',
 cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',
@@ -822,17 +910,15 @@ const ciText=d=>`ROYALTY MATCHMAKING CHECK-IN\n${S.me.name} + ${P[d.mid].n}\n${r
 /* ---------- views: onboarding ---------- */
 function welcome(){
  const ids=S.me.seek==='m'?['marcus','daniel','theo']:['isabella','sofia','amara'];
- return `<div class="ob" style="position:relative"><span class="ver" aria-label="Version 0.8">V0.8</span>
- <div class="row" style="justify-content:center;margin-top:6px"><svg class="i crown" viewBox="0 0 24 24">${IC.crown}</svg><div class="logo" style="flex:none"><div><b>ROYALTY</b><small>MATCHMAKING</small></div></div></div>
- <div class="fan">${ids.map((id,i)=>`<div class="pc" style="transform:translateX(-50%) translateX(${(i-1)*92}px) rotate(${(i-1)*9}deg) translateY(${i===1?-8:14}px);z-index:${i===1?2:1}">${portrait(P[id].look,'full')}</div>`).join('')}
- <div class="seal">${ic('crown','style="stroke-width:1.9"')}</div></div>
- <h1 class="ctr">Dating with intention.</h1>
- <p class="mu ctr mt1">Verified members. No ghosting. Real dinners, planned for you.</p>
+ return `<div class="ob w9"><div class="hero"><i></i></div><span class="ver" aria-label="Version 0.9">V0.9</span>
+ <div class="brand9">${CROWN9}<b>ROYALTY</b><small>MATCHMAKING</small></div><div class="spacer"></div>
+ <h1>Dating, <em>with intention.</em></h1>
+ <p class="lead">Verified members. No ghosting. Real dinners, planned for you.</p>
  <div class="lst" style="margin:18px 0">
  <div>${ic('wallet')}<span><b>$${R().credit} date credit</b> the moment you match, ${money(R().credit*2)} together at the table.</span></div>
  <div>${ic('shield')}<span><b>Face-verified profiles</b> and safety exits that never cost you.</span></div>
  <div>${ic('spark')}<span><b>An AI concierge</b> picks the restaurant and reveals it 30 minutes before.</span></div></div>
- <div class="stack" style="margin-top:auto"><button class="btn" data-a="go-signup">Become a member</button><button class="btn s" data-a="quick">Explore the demo as Alex</button><button class="btn s" data-a="pitch-start">${ic('crown','style="width:18px;height:18px"')}Investor pitch mode</button></div>
+ <div class="stack"><button class="btn shine" data-a="go-signup">Become a member</button><button class="btn s" data-a="quick">Explore the demo as Alex</button><button class="btn s" data-a="pitch-start">${ic('crown','style="width:18px;height:18px"')}Investor pitch mode</button></div>
  <p class="sm ctr mt1">Prototype · all members, payments and verification are simulated</p></div>`}
 function signup(){
  const m=S.me,seg=(name,val,opts)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button type="button" class="${val===v?'on':''}" aria-pressed="${val===v}" data-a="seg:${name}:${v}">${l}</button>`).join('')}</div>`;
@@ -853,7 +939,7 @@ function verify(){
  return `<div class="ob"><div class="prog"><i class="on"></i><i class="on"></i><i></i></div>
  <div class="row"><button class="ib" data-a="stage:values" aria-label="Back">${ic('back')}</button></div>
  <h1 class="mt">Face verification</h1><p class="mu mt1">Every member verifies with a fresh, natural photo. It stops catfishing before it starts.</p>
- <div class="scan ${v>=5?'done':''} ${v===0?'done':''}">${S.me.photo?`<img src="${esc(S.me.photo)}" alt="Your selfie">`:portrait(ME_LOOK(),'full')}</div>
+ <div class="scan ${v>=5?'done':''} ${v===0?'done':''}">${S.me.photo?`<img src="${esc(S.me.photo)}" alt="Your selfie">`:portrait(meLook9(),'full')}</div>
  ${v===0?`<label class="upl mt" for="selfie">${ic('camera')}<span class="g"><b>Add a selfie</b><br><span class="sm">Natural light, no filters, face centered</span></span><input id="selfie" type="file" accept="image/*" capture="user"></label>
  <div class="stack mt"><button class="btn" data-a="vscan">${S.me.photo?'Verify this photo':'Use sample photo and verify'}</button></div>`:
  `<div class="mt">${checks.map((c,i)=>`<div class="chk ${v>i?'on':''}"><span class="dotc">${v>i?ic('check','style="width:15px;height:15px;stroke-width:3"'):''}</span>${c}</div>`).join('')}</div>
@@ -888,7 +974,7 @@ function discover(){
   :`<h1>That’s everyone</h1><div class="empty"><svg class="i crown" viewBox="0 0 24 24">${IC.crown}</svg><h3>You’ve seen every member nearby</h3><p class="sm">Quality over quantity. Check your matches or revisit people you passed.${hid()?` ${hid()} hidden by your dealbreaker.`:''}</p><button class="btn" data-a="recycle">Revisit passed profiles</button></div>`;
  const id=q[0],p=P[id],nx=q[1]?P[q[1]]:null,sc=S.sc||0,rp=relia(id),cp=compat(id),bl=dk&&S.play.discreet,sh=dk?shared(id):[];
  const top=dk?`<div class="row sp"><div><span class="k">After Dark · ${q.length} nearby</span><h1 style="font-size:32px">Keep it easy</h1></div><button class="pill ${S.tonight?'':'n'}" data-a="tonight" aria-pressed="${S.tonight?'true':'false'}">${S.tonight?'<i class="pulse"></i>':ic('moon','style="width:15px;height:15px"')}Tonight</button></div>`
-  :`<div class="row sp" style="align-items:center;gap:8px"><span class="k">Curated by shared values</span>${locPill()}</div><h1 style="font-size:32px;margin-top:2px">Meet with intention</h1>`;
+  :`<div class="row sp" style="align-items:center;gap:8px"><span class="k">Curated by shared values</span>${locPill()}</div><h1 style="font-size:32px;margin-top:2px">Meet <em>with intention</em></h1>`;
  const chips=dk?p.tags.map(t=>`<span class="glass ${sh.includes(t)?'hi':''}">${sh.includes(t)?ic('check','style="width:13px;height:13px;stroke-width:3"'):''}${t}</span>`).join('')
   :[`<span class="glass hi">${cp.pct}% match</span>`,...[cp.why[0]||p.tags[0],rp.show===100?'100% show-up':rp.reply<20?'Replies fast':''].filter(Boolean).map(t=>`<span class="glass">${t}</span>`)].join('');
  return `${top}
@@ -896,7 +982,7 @@ function discover(){
  <div class="pcard ${bl?'blur':''}" id="topcard" data-id="${id}" aria-label="${p.n}, photo ${sc+1} of 3. Tap the sides for more photos.">${portrait(p.look,'full',sc)}${bl?`<div class="veil">${ic('lock')}<b>Discreet mode</b><span>Photos unlock on a mutual match</span></div>`:''}<div class="gdots" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i===sc?'on':''}"></i>`).join('')}</div>
  <span class="stamp l" id="st-l">${dk?'INTO IT':'CONNECT'}</span><span class="stamp p" id="st-p">PASS</span>
  <div class="ptop"><span class="glass">${ic('shield','style="width:15px;height:15px"')}${dk?'Verified':'Face verified'}</span>${!dk&&S.me.tier==='plus'&&q[0]===id?`<span class="glass hi">${ic('spark','style="width:15px;height:15px"')}${MM}’s pick</span>`:''}${dk&&p.tonight?`<span class="glass"><i class="pulse"></i>Out tonight</span>`:''}</div>
- <div class="pbot"><h2>${bl?p.n[0]+'.':p.n}, ${p.a}${p.pro?` <small class="pro">${p.pro}</small>`:''}</h2><p>${p.job} · ${esc(city())}</p>${sc===0?`<p class="pbio">${p.bio}</p>`:`<p class="pbio">“${p.pr[sc-1][1]}”</p>`}<div class="chips mt1">${chips}</div></div></div></div>
+ <div class="pbot"><h2>${bl?p.n[0]+'.':p.n} <span class="age">${p.a}</span>${p.pro?` <small class="pro">${p.pro}</small>`:''}</h2><p>${p.job} · ${esc(city())}</p>${sc===0?`<p class="pbio">${p.bio}</p>`:`<p class="pbio">“${p.pr[sc-1][1]}”</p>`}<div class="chips mt1">${chips}</div></div></div></div>
  <div class="acts"><button class="cb" data-a="pass" aria-label="Pass">${ic('x')}</button><button class="cb like" data-a="like" aria-label="Connect">${ic('heart')}</button><button class="cb" data-a="profile:${id}" aria-label="View profile">${ic('info')}</button></div>
  <p class="sm ctr mt">${dk?(S.play.bounds.length?'Shared boundaries are highlighted. No overlap, no match.':'Set your boundaries in Profile to start matching.'):'Swipe or tap. A match is the beginning, not the destination.'+(hid()?` ${hid()} hidden by your dealbreaker.`:'')}</p>`}
 function status(m){
@@ -945,7 +1031,7 @@ function tableArt(lit){
  ${lit?'':'<text x="160" y="40" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="22" fill="#d9b56c">?</text>'}</svg></div>`}
 function dates(){
  const dk=dark(),list=S.dates.filter(d=>d.st!=='cancelled'&&isPlay(d.mid)===dk).slice().sort((a,b)=>a.time-b.time);
- return `<span class="k">Beyond the screen</span><h1>Your dates</h1><p class="mu mt1">The concierge handles the details. You just show up.</p>
+ return `<span class="k">Beyond the screen</span><h1>Your <em>dates</em></h1><p class="mu mt1">The concierge handles the details. You just show up.</p>
  ${list.length?`<div class="stack mt">${list.map(d=>{const m=M(d.mid),p=P[d.mid],r=rest(d.rid),rv=now()>=d.time-R().reveal*MIN,eta=9+hash(d.id)%13,w=d.dn?'Date night':d.kind==='drinks'?'Drinks':'Dinner';
  const safe=`<button class="btn s mt1" data-a="safe:${d.id}">${ic('shield','style="width:18px;height:18px"')}Safety tools</button>`,chg=d.st==='set'?`<div class="row mt1"><button class="btn s" data-a="chg:${d.id}">${ic('cal','style="width:18px;height:18px"')}Change plans</button>${rv&&d.opened?`<button class="btn s" data-a="late:${d.id}">${ic('ff','style="width:18px;height:18px"')}Running late</button>`:''}</div>`:'';
  if(d.st==='noshow')return `<div class="card"><div class="row sp"><span class="k">${w} with ${p.n}</span><span class="pill r">No-show</span></div><h2 class="mt1">${d.who==='me'?'You missed this one':p.n+' didn’t show'}</h2><p class="sm">${dl(d.time)} · ${esc(r.n)}</p><div class="note mt">${d.who==='me'?`Your $${d.amt} went to ${p.n} and a strike was added. If something came up, you can appeal from your wallet.`:`Their $${d.amt} is yours as carried credit for your next date, and they received a strike. We’re sorry you were left waiting.`}</div></div>`;
@@ -967,7 +1053,7 @@ function dates(){
  :`<div class="empty"><svg class="i crown" viewBox="0 0 24 24">${IC.crown}</svg><h3>No dates yet</h3><p class="sm">Get the spark going in a chat and the concierge will offer to plan ${dk?'drinks':'dinner'}.</p><button class="btn" data-a="tab:matches">Go to matches</button></div>`}`}
 function wallet(){
  const held=S.matches.filter(m=>m.st==='open'||m.st==='dated').reduce((a,m)=>a+m.theirs,0),red=S.dates.filter(d=>d.st==='checked').reduce((a,d)=>a+d.redeemed,0);
- return `<span class="k">Member benefits</span><h1>Royal credit</h1>
+ return `<span class="k">Member benefits</span><h1>Royal <em>credit</em></h1>
  <div class="wcard mt"><svg class="wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">${IC.crown}</svg><div class="row sp"><span class="k">Date credit</span><span class="sm">${esc(S.me.name)}</span></div><div><div class="big">${money(available())}</div><p class="sm">Spend only at partner restaurants · not cash</p></div></div>
  <div class="kpi mt"><div class="kp"><b>${money(held)}</b><span class="sm">Matched credit from partners</span></div><div class="kp"><b>${money(red)}</b><span class="sm">Redeemed at dinners</span></div></div>
  ${S.bank?`<div class="card mt row"><span class="g" style="flex:1"><b>Carried credit</b><span class="sm" style="display:block">From someone who ghosted or didn’t show. Used automatically at your next check-in. Expires after ${R().expire} days.</span></span><b class="gold" style="font-size:22px">${money(S.bank)}</b></div>`:''}
@@ -1008,7 +1094,7 @@ function profile(){
  <div class="tog"><span style="color:var(--g)">${ic('bell')}</span><span class="g" style="flex:1"><b>Notifications</b><span class="sm" style="display:block">Replies, invitations and safety check-ins</span></span><button class="btn sm s" data-a="notes-demo">Preview</button></div>
  <div class="tog"><span style="color:var(--g)">${ic('mic')}</span><span class="g" style="flex:1"><b>Voice typing</b><span class="sm" style="display:block">${DICT?'Tap the mic in any chat':'Available in Chrome and the Claude desktop app'}</span></span></div></div>
  <div class="stack mt"><button class="btn s only-narrow" data-a="crm-open">${ic('console','style="width:18px;height:18px"')}Open founder console</button><button class="btn d" data-a="reset">${ic('reset','style="width:18px;height:18px"')}Reset demo</button></div>
- <p class="sm ctr mt">Royalty Matchmaking · prototype V0.8</p>`}
+ <p class="sm ctr mt">Royalty Matchmaking · prototype V0.9</p>`}
 
 /* ---------- sheets ---------- */
 function sheet(){
@@ -1021,7 +1107,7 @@ function sheet(){
  ${pool()[0]===id?`<div class="row mt2"><button class="btn s" data-a="pass">Pass</button><button class="btn" data-a="like">Connect</button></div>`:''}`}
  if(t==='plan'){const m=M(id),p=P[id],dk=isPlay(id),step=z.step,head=`<span class="k">${ic('spark','style="width:16px;height:16px;vertical-align:-3px"')} ${dk?'After Dark concierge':'Royal concierge'}</span>`;
   if(step==='mood'){const pv=(p.vibe||[]).filter(x=>ALLTAGS.includes(x)),sel=z.tags||[],rk=rank(id,sel),fits=rk.filter(x=>x.got.length).length;
-   b=`${close}${head}<h1 class="mt1">Set the mood</h1><p class="mu mt1">Pick up to four. ${p.n} picks too, and the concierge finds where your tastes overlap.</p>
+   b=`${close}${head}<h1 class="mt1">Set the <em>mood</em></h1><p class="mu mt1">Pick up to four. ${p.n} picks too, and the concierge finds where your tastes overlap.</p>
    <div class="their mt">${av(id)}<span class="g"><b>${p.n} picked</b><span class="chips mt1">${pv.map(x=>`<span class="chip hi">${x}</span>`).join('')}</span></span></div>
    ${moodTags(id).map(([g,ts])=>`<h3 class="mt">${g}</h3><div class="chips mt1">${ts.map(x=>`<button class="chip tg ${sel.includes(x)?'on':''} ${pv.includes(x)?'their':''}" data-a="mtag:${x}" aria-pressed="${sel.includes(x)}">${x}</button>`).join('')}</div>`).join('')}
    <p class="sm mt2"><b class="gold">${sel.length||pv.length?fits:rk.length}</b> of ${rk.length} partner ${dk?'venues':'restaurants'} fit your picks</p>
@@ -1037,7 +1123,7 @@ function sheet(){
  if(t==='spark'){const m=M(id),p=P[id],s=spark(m),nd=need(m);b=`${close}<span class="k">${ic('flame','style="width:16px;height:16px;vertical-align:-3px"')} Spark</span><h1 class="mt1">${s.v}% with ${p.n}</h1>${s.ai?`<p class="sm mt1">Depth judged live by Claude <span class="aib">AI</span>. Copy-paste and one-word replies don’t count.</p>`:`<p class="sm mt1">Repeated, copy-paste and one-word messages don’t count.</p>`}<p class="mu mt1">Spark measures a real conversation, not swipes. At ${nd}% the concierge unlocks ${isPlay(id)?'drinks':'dinner'}. The founder sets that number in the console.</p>
   <div class="mt">${[['Back-and-forth',s.flow,40,'Replies that get replies'],['Curiosity',s.curious,21,'Questions you ask'],['Depth',s.depth,24,'Real topics: family, dreams, values, longer answers'],['Common ground',s.common,15,`Talking about what ${p.n} loves`]].map(([l,v,mx,h])=>`<div class="hb"><span>${l}</span><span class="t"><i style="width:${v/mx*100}%"></i></span><b>${v}</b></div><p class="sm" style="margin:-4px 0 8px">${h}</p>`).join('')}</div>
   <button class="btn mt" data-a="close">Keep talking</button>`}
- if(t==='safe'){const d=D(id),p=P[d.mid],c=S.me.contact||'your trusted contact';b=`${close}<span class="k">Safety tools</span><h1 class="mt1">You’re covered.</h1><p class="mu mt1">${d.kind==='drinks'?'Drinks':'Dinner'} with ${p.n} · ${dl(d.time)}. Nothing here notifies ${p.n}.</p>
+ if(t==='safe'){const d=D(id),p=P[d.mid],c=S.me.contact||'your trusted contact';b=`${close}<span class="k">Safety tools</span><h1 class="mt1">You’re <em>covered.</em></h1><p class="mu mt1">${d.kind==='drinks'?'Drinks':'Dinner'} with ${p.n} · ${dl(d.time)}. Nothing here notifies ${p.n}.</p>
   <div class="stack mt"><button class="btn s" data-a="ring:0">${ic('call','style="width:18px;height:18px"')}Rescue call now</button>
   <button class="btn s" data-a="ring:10">${ic('clock','style="width:18px;height:18px"')}Rescue call in 10 minutes (10 seconds in this demo)</button>
   <button class="btn s" data-a="share-loc:${id}">${ic('pin','style="width:18px;height:18px"')}${d.loc?'Sharing live location with '+esc(c):'Share live location with '+esc(c)}</button>
@@ -1052,7 +1138,7 @@ function sheet(){
   <div class="callbtns">${on?`<button class="cbtn end" data-a="call-end" aria-label="End call">${ic('call')}</button>`:`<button class="cbtn end" data-a="call-end" aria-label="Decline">${ic('call')}</button><button class="cbtn take" data-a="call-take" aria-label="Accept">${ic('call')}</button>`}</div></div>`}
  if(t==='play'){const st=z.step||0;
   if(!R().dark)b=`${close}${ic('moon','style="width:40px;height:40px;color:var(--g)"')}<h1 class="mt">After Dark is off</h1><p class="mu mt1">The founder has turned After Dark off for everyone. It can be turned back on in the console under Rules.</p><button class="btn mt" data-a="close">Got it</button>`;
-  else if(st===0)b=`${close}<div class="adhero"><span class="k">${ic('moon','style="width:16px;height:16px;vertical-align:-3px"')} After Dark</span><h1 class="mt1">Casual, with the same respect.</h1><p class="mu mt1">A separate space for adults who want something with no strings. Your Royal profile stays private and separate.</p></div>
+  else if(st===0)b=`${close}<div class="adhero"><span class="k">${ic('moon','style="width:16px;height:16px;vertical-align:-3px"')} After Dark</span><h1 class="mt1">Casual, <em>with the same respect.</em></h1><p class="mu mt1">A separate space for adults who want something with no strings. Your Royal profile stays private and separate.</p></div>
    <div class="lst">${[['shield','18+ and face-verified only. No exceptions.'],['check','Consent first. You set boundaries, and you only match when they overlap.'],['lock','Discreet mode. Photos stay blurred until it’s mutual.'],['pin','First meet is always at a public partner lounge, with QR check-in.'],['flame','Same anti-ghosting rules. Same safety tools. Explicit messages aren’t allowed.']].map(([i,x])=>`<div>${ic(i)}<span>${x}</span></div>`).join('')}</div>
    ${S.me.verified&&S.me.idv?`<form id="f-play" class="stack"><label class="tog"><input type="checkbox" name="adult" id="ad-18" required><span class="sm" style="flex:1">I’m 18 or older</span></label><label class="tog"><input type="checkbox" name="consent" id="ad-ok" required><span class="sm" style="flex:1">I’ll respect every boundary, every time. No means no, and silence isn’t a yes.</span></label><button class="btn">Continue</button></form>`:`${S.me.verified?`<div class="note">After Dark also needs a quick ID check.</div><button class="btn mt" data-a="idv">Verify my ID</button>`:`<div class="note">Face verification comes first.</div><button class="btn mt" data-a="reverify">Verify my face</button>`}`}`;
   else b=`${close}<span class="k">After Dark · step 2 of 2</span><h1 class="mt1">Your boundaries</h1><p class="mu mt1">Shown on your card. You only match with people who share at least one.</p>
@@ -1073,11 +1159,11 @@ function sheet(){
  <div class="coin" style="${me?'filter:grayscale(.7)':''}"><strong>${me?'−':'+'}$${R().credit}</strong><span>${me?'TO '+p.n.toUpperCase():'FROM '+p.n.toUpperCase()}</span></div>
  ${z.ns?`<p>${me?`${z.late?`You cancelled less than ${R().cancel} hours before`:`You didn’t make it to ${esc(z.v)}`}. Your $${R().credit} moved to ${p.n}. Strikes: <b class="gold">${S.strikes} of ${R().strikes}</b>. You can appeal from your wallet.`:`${p.n} didn’t check in at ${esc(z.v)} within the ${R().grace}-minute grace period. Their $${R().credit} is yours as carried credit, and they received a strike.`}</p>`:''}<p ${z.ns?'hidden':''}>${me?`You didn’t reply to ${p.n} within ${R().win} hours. Your $${R().credit} moved to them. Strikes: <b class="gold">${S.strikes} of ${R().strikes}</b>.`:`${p.n} went silent for ${R().win} hours. Their $${R().credit} is now yours to use on your next date.`}</p>
  <button class="btn mt" data-a="close">Understood</button></div>`}
- if(t==='qr'){const d=D(id),p=P[d.mid];b=`${close}<div class="ctr"><span class="k">Date check-in</span><h1 class="mt1">You’re here.</h1><p class="mu mt1">Scan ${p.n}’s code, or let them scan yours.</p>
+ if(t==='qr'){const d=D(id),p=P[d.mid];b=`${close}<div class="ctr"><span class="k">Date check-in</span><h1 class="mt1">You’re <em>here.</em></h1><p class="mu mt1">Scan ${p.n}’s code, or let them scan yours.</p>
  <div class="qr">${qrSvg(ciText(d))}</div><p class="sm">Your code ${d.id.slice(-6).toUpperCase()} · ${esc(rest(d.rid).n)} · scan it with any phone camera</p>
  <button class="btn mt" data-a="scan:${id}">${ic('camera')}Scan ${p.n}’s code</button></div>`}
  if(t==='scan'){const d=D(id),p=P[d.mid];b=`<div class="ctr"><span class="k">Scanning</span><h2 class="mt1">Point at ${p.n}’s phone</h2><div class="vf mt"><div class="qr" style="width:130px;height:130px;margin:0;padding:0">${qrSvg(ciText(d)+"\n"+p.n)}</div></div><p class="sm mt">Simulated camera · nothing is recorded</p></div>`}
- if(t==='checked'){const d=D(id),p=P[d.mid];b=`<div class="ctr" id="burst" style="position:relative"><span class="k">Checked in</span><div class="pair">${av('me')}${av(d.mid)}</div><h1>You both made it.</h1><p class="mu mt1">${tm(d.at)} at ${esc(rest(d.rid).n)} · ${d.onTime?'right on time':'a little late'}</p>
+ if(t==='checked'){const d=D(id),p=P[d.mid];b=`<div class="ctr" id="burst" style="position:relative"><span class="k">Checked in</span><div class="pair">${av('me')}${av(d.mid)}</div><h1>You both <em>made it.</em></h1><p class="mu mt1">${tm(d.at)} at ${esc(rest(d.rid).n)} · ${d.onTime?'right on time':'a little late'}</p>
  <div class="coin">${d.redeemed?`<strong data-up="${d.redeemed}" data-dl="500">${money(d.redeemed)}</strong><span>OFF YOUR BILL</span>`:`<strong>${ic('spark','style="width:46px;height:46px"')}</strong><span>${d.dn?'DATE NIGHT PERK':'PARTNER PERK'}</span>`}</div><p>Show this screen to your server. Enjoy your evening.</p><p class="sm mt1">Server code <b class="gold">${d.code||''}</b>${d.perk?` · ${esc(d.perk)}`:''}</p><button class="btn mt" data-a="close">Enjoy dinner</button></div>`}
  if(t==='fb'&&D(id).felt!=null){const d=D(id),p=P[d.mid];b=`${close}<span class="k">After the date</span><h1 class="mt1">How was ${p.n}?</h1><p class="mu mt1">Only you see this. There’s no wrong answer.</p>
  <div class="stack mt"><button class="btn" data-a="fbset:${id}:again">I’d love a second date</button><button class="btn s" data-a="fbset:${id}:together">We’re together, pause my membership</button><button class="btn s" data-a="fbset:${id}:no">Not a match (close kindly)</button></div>`}
@@ -1089,7 +1175,7 @@ function sheet(){
  <label class="f">Show me<select id="ed-seek" name="seek">${[['w','Women'],['m','Men'],['e','Everyone']].map(([v,l])=>`<option value="${v}" ${m.seek===v?'selected':''}>${l}</option>`).join('')}</select></label>
  <label class="upl" for="ed-photo">${ic('upload')}<span class="g"><b>Change photo</b><span class="sm" style="display:block">Re-verification required</span></span><input id="ed-photo" type="file" accept="image/*"></label>
  <button class="btn">Save</button></form>`}
- if(t==='together'){const p=P[id];b=`<div class="ctr" id="burst" style="position:relative"><span class="k">A royal success</span><div class="pair">${av('me')}${av(id)}</div><h1>Congratulations.</h1><p class="mu mt1">You and ${p.n} are off the market. Your membership is paused at no charge.</p><p class="mt">This is the whole point. We don’t win when you keep swiping.</p><button class="btn mt" data-a="close">Thank you</button></div>`}
+ if(t==='together'){const p=P[id];b=`<div class="ctr" id="burst" style="position:relative"><span class="k">A royal success</span><div class="pair">${av('me')}${av(id)}</div><h1><em>Congratulations.</em></h1><p class="mu mt1">You and ${p.n} are off the market. Your membership is paused at no charge.</p><p class="mt">This is the whole point. We don’t win when you keep swiping.</p><button class="btn mt" data-a="close">Thank you</button></div>`}
  if(t==='reset')b=`${close}<h1>Reset the demo?</h1><p class="mu mt1">Clears matches, messages, dates, strikes, console changes and your profile.</p><div class="stack mt"><button class="btn d" data-a="reset-yes">Reset everything</button><button class="btn s" data-a="close">Cancel</button></div>`;
  b=b||sheetGeo(z)||sheet7(z,close)||sheet5(z,close)||sheet6(z,close);
  return `<div class="shade" data-a="${['scan','wait','nudge'].includes(t)||(t==='idv'&&(z.n||0)<IDV.length)||(t==='plan'&&(z.step===0||z.step===2||z.step===3))?'noop':'close'}"></div><section class="sheet ${t==='play'?'adsheet':''} ${MOM[t]||''}" role="dialog" aria-modal="true"><div class="grab"></div>${b}</section>`}
@@ -1598,7 +1684,7 @@ function sheet5(z,close){const {t,id}=z;
   <div class="stack mt"><button class="btn" data-a="ns-go:${id}">${ic('ff','style="width:18px;height:18px"')}Demo: skip the grace period</button><button class="btn s" data-a="ns-arrive:${id}">${p.n} just walked in</button></div></div>`}
  if(t==='fb'){const d=D(id),p=P[d.mid];return `${close}<span class="k">After the date</span><h1 class="mt1">Did you feel safe and respected?</h1><p class="mu mt1">Only our safety team sees this. ${p.n} never will.</p><div class="stack mt"><button class="btn" data-a="felt:${id}:2">Yes, completely</button><button class="btn s" data-a="felt:${id}:1">Mostly</button><button class="btn s" data-a="felt:${id}:0">No, I want to report something</button></div>`}
  if(t==='idv'){const n=z.n||0,done=n>=IDV.length;return `${done?close:''}<span class="k">${ic('shield','style="width:16px;height:16px;vertical-align:-3px"')} ID verification</span><h1 class="mt1">${done?'ID verified':'Checking your ID…'}</h1><p class="mu mt1">Face verification proves you’re real. An ID check proves you’re you, and keeps known offenders out.</p>
-  <div class="idc mt ${done?'done':''}"><div class="idph">${portrait(ME_LOOK(),'full')}</div><div class="g"><i></i><i></i><i style="width:60%"></i></div></div>
+  <div class="idc mt ${done?'done':''}"><div class="idph">${portrait(meLook9(),'full')}</div><div class="g"><i></i><i></i><i style="width:60%"></i></div></div>
   <div class="mt">${IDV.map((c,i)=>`<div class="chk ${i<n?'on':''}"><span class="dotc">${i<n?ic('check','style="width:15px;height:15px;stroke-width:3"'):''}</span>${c}</div>`).join('')}</div>
   ${done?`<button class="btn mt" data-a="${z.back==='play'?'play':'close'}">${z.back==='play'?'Continue to After Dark':'Done'}</button>`:''}<p class="sm ctr mt">Simulated. A real launch would use a licensed ID provider.</p>`}
  if(t==='appeal'){const a=openAppeal();return `${close}<span class="k">Account standing</span><h1 class="mt1">Appeal a strike</h1>${a?`<p class="mu mt1">Your appeal is with the team. Most are reviewed within 24 hours.</p><div class="note mt">${esc(a.why)}${a.note?' · '+esc(a.note):''}</div>`:`<p class="mu mt1">Something came up? Tell us. A real person reviews every appeal, and approved appeals remove the strike.</p>
@@ -1653,7 +1739,7 @@ const evPrice=()=>S.me.tier==='royal'?R().event:0;
 const tierCard=(t,k)=>`<button class="tier ${t.k===k?'on':''}" data-a="tier:${t.k}" aria-pressed="${t.k===k}"><span class="row sp"><b class="tn">${t.n}</b>${t.tag?`<span class="pill">${t.tag}</span>`:''}</span><span class="tp">${money(t.p())}<small>${t.per}</small></span><span class="tf">${t.f.map(x=>`<span>${ic('check')}${typeof x==='function'?x():x}</span>`).join('')}</span></button>`;
 function plan(){const k=S.tier0||S.me.tier||'royal',t=tierOf(k);return `<div class="ob"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i></div>
  <div class="row"><button class="ib" data-a="stage:verify" aria-label="Back">${ic('back')}</button></div>
- <h1 class="mt">Choose your membership</h1><p class="mu mt1">Every plan pauses at $0 when you find your person.</p>
+ <h1 class="mt">Choose your <em>membership</em></h1><p class="mu mt1">Every plan pauses at $0 when you find your person.</p>
  <div class="stack mt">${TIERS.map(x=>tierCard(x,k)).join('')}</div>
  <button class="btn mt" data-a="checkout:${k}">Continue with ${t.n} · ${money(t.p())}${t.per.replace(' / ','/')}</button>
  <p class="sm ctr mt1">Simulated checkout. No card is charged.</p></div>`}
@@ -1670,9 +1756,9 @@ function tick6(){if(S.stage!=='app')return;
  if(S.me.member==='paused'&&S.me.until&&now()>=S.me.until){S.me.member='active';S.me.until=0;log(`${S.me.name}’s pause ended · membership active`);render();notify('Welcome back','Your pause is over. New members joined while you were away.','tab:discover')}}
 /* events */
 function events(){const dk=dark(),list=EVENTS.filter(e=>!!e.play===dk),pr=evPrice();
- return `<span class="k">Members only</span><h1>Royalty events</h1><p class="mu mt1">Meet in a room, not just an app. Verified guests, a host, and a balanced list.</p>
+ return `<span class="k">Members only</span><h1>Royalty <em>events</em></h1><p class="mu mt1">Meet in a room, not just an app. Verified guests, a host, and a balanced list.</p>
  <div class="stack mt">${list.map(e=>{const r=rest(e.rid),tk=S.rsvp.find(x=>x.id===e.id),go=e.w+e.m+(tk?1:0),left=e.cap-go;
- return `<div class="card ev"><div class="row sp"><span class="k">${dl(evTime(e))}</span>${tk?'<span class="pill ok">You’re going</span>':left<10?`<span class="pill r">${left} spots left</span>`:`<span class="pill n">${left} spots</span>`}</div>
+ return `<div class="card ev"><div class="evph ${dk?'bar':['','tb','bar'][hash(e.id)%3]}"></div><div class="row sp"><span class="k">${dl(evTime(e))}</span>${tk?'<span class="pill ok">You’re going</span>':left<10?`<span class="pill r">${left} spots left</span>`:`<span class="pill n">${left} spots</span>`}</div>
  <h2 class="mt1">${e.n}</h2><p class="sm">${esc(r?r.n:'')} · ${esc(r?r.area:'')}</p><p class="mt1">${e.x}</p>
  <div class="bal mt" aria-hidden="true"><i style="width:${Math.round(e.w/(e.w+e.m)*100)}%"></i></div><p class="sm mt1">${e.w} women · ${e.m} men going. We keep every list balanced.</p>
  <div class="row sp mt"><b class="gold">${tk?(tk.amt?money(tk.amt)+' paid':'Included'):pr?money(pr)+' · free with Royal+':'Free with '+tierOf(S.me.tier).n}</b>${tk?`<button class="btn sm" data-a="tix:${e.id}">${ic('qr','style="width:16px;height:16px"')}View ticket</button>`:`<button class="btn sm" data-a="rsvp:${e.id}">RSVP</button>`}</div></div>`}).join('')}</div>`}
@@ -1757,7 +1843,7 @@ function act6(k,id,x){switch(k){
  case'deck-print':window.print();return 1;
  }return 0}
 
-/* ---------- V0.8: calendar date picker with shared availability ---------- */
+/* ---------- V0.9: calendar date picker with shared availability ---------- */
 const SLOTS=dk=>dk?[20,20.5,21,21.5,22,22.5]:[17.5,18,18.5,19,19.5,20,20.5,21];
 const dayStart=t=>{const x=new Date(t);x.setHours(0,0,0,0);return x.getTime()};
 const atH=(day,h)=>{const x=new Date(day);x.setHours(Math.floor(h),Math.round(h%1*60),0,0);return x.getTime()};
@@ -1787,7 +1873,7 @@ function calHTML(z){calInit(z);const mid=calMid(z),p=P[mid],dk=isPlay(mid),b=new
  ${her.length?'':`<p class="sm mt1">${p.n} is busy this day. Pick another, or choose times anyway and we’ll find the closest.</p>`}`}
 function calPicks(z){return z.picks.length?`<div class="chips mt">${z.picks.slice().sort((a,b)=>a-b).map(t=>`<button type="button" class="chip on" data-a="cal-slot:${t}" aria-label="Remove ${dl(t)}">${sday(t)} · ${tm(t)} ×</button>`).join('')}</div>`:''}
 function calStep(z,close){const mid=calMid(z),p=P[mid],n=z.picks?z.picks.length:0,rs=z.t==='resch';const body=calHTML(z),c=z.picks.length;
- return `${close}<span class="k">${rs?'Reschedule':'Make it a date'}</span><h1 class="mt1">When are you free?</h1><p class="mu mt1">Tap every time that works. ${p.n} does the same, and we’ll suggest the best overlap.</p>${body}
+ return `${close}<span class="k">${rs?'Reschedule':'Make it a date'}</span><h1 class="mt1">When are you <em>free?</em></h1><p class="mu mt1">Tap every time that works. ${p.n} does the same, and we’ll suggest the best overlap.</p>${body}
  <div class="row sp mt"><b>${c?`${c} time${c>1?'s':''} picked`:'No times picked yet'}</b>${c?`<button class="lnk" style="margin:0;min-height:0" data-a="cal-clear">Clear</button>`:''}</div>${calPicks(z)}
  <button class="btn mt" data-a="cal-find" ${c?'':'disabled'}>${c?(c<3?`Find our time · pick ${3-c} more for best results`:'Find our time'):'Pick at least one time'}</button>
  ${rs?'':`<button class="btn s mt1" data-a="cal-chat" ${c?'':'disabled'}>Talk it over in chat instead</button>`}`}
@@ -1815,7 +1901,7 @@ function act7(k,id,x){const z=S.sheet;if(!k.startsWith('cal-')||!z)return 0;cons
   S.sheet=null;S.tab='matches';S.chat=mid;render();send(txt);return 1}
  }return 0}
 
-/* ---------- V0.8: feel (sound, haptics, motion) ---------- */
+/* ---------- V0.9: feel (sound, haptics, motion) ---------- */
 const FX={ac:null,bus:null,wet:null,last:{},key:'',t0:0,cls:'',n:{},nb:null,sw:null,ct:0,rg:0};
 const fxOn=()=>!S||S.fx!==0;
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1869,8 +1955,8 @@ const MOM={match:'moment mo-match',checked:'mo-checkin',rcpt:'mo-rcpt',tix:'mo-t
 const mcard=b=>{const n=(b&&b.item||'Royal membership').replace(/ membership$/,'');return `<div class="mcd"><div class="mcd-in"><div class="row sp"><span class="mcd-logo">${ic('crown')}ROYALTY</span><span class="mcd-tier">${esc(n)}</span></div><div class="mcd-chip"></div><div><div class="mcd-name">${esc(S.me.name||'Member')}</div><div class="row sp mcd-ft"><span>MEMBER SINCE ${new Date(b?b.t:now()).getFullYear()}</span><span>No. ${hash(S.me.name||'a')%9000+1000}</span></div></div><i class="mcd-sheen"></i></div></div>`};
 function matchMoment(id){const p=P[id],dk=isPlay(id),mm=M(id),c=R().credit;
  return `<div class="mx" id="burst"><span class="k">${dk?'After Dark':'A royal match'}</span>
- <div class="mx-cards"><div class="mx-c l">${S.me.photo?`<img src="${esc(S.me.photo)}" alt="Your photo">`:`<span class="mx-mono">${esc((S.me.name||'A')[0].toUpperCase())}</span>`}</div><div class="mx-c r">${portrait(p.look,'full')}</div><div class="mx-seal">${ic('crown')}</div></div>
- <h1 class="mx-h">${dk?'It’s mutual.':'It’s a match.'}</h1>
+ <div class="mx-cards"><div class="mx-c l">${S.me.photo?`<img src="${esc(S.me.photo)}" alt="Your photo">`:S.me.name==='Alex'?portrait(meLook9(),'full'):`<span class="mx-mono">${esc((S.me.name||'A')[0].toUpperCase())}</span>`}</div><div class="mx-c r">${portrait(p.look,'full')}</div><div class="mx-seal">${ic('crown')}</div></div>
+ <h1 class="mx-h">${dk?'It’s <em>mutual.</em>':'It’s a <em>match.</em>'}</h1>
  <p class="mu mt1 mx-p">${dk?`You both said yes, and your boundaries overlap: <b class="gold">${esc((mm&&mm.shared||[]).join(' · '))}</b>. Photos are unlocked.`:`You and ${p.n} both said yes.`}</p>
  <div class="mx-credit"><span class="k">${dk?'Drinks':'Date'} credit together</span><b data-up="${c*2}" data-dl="700">${money(c*2)}</b><span class="sm">$${c} from you, $${c} from ${p.n}. Reply within ${R().win} hours to keep yours.</span></div>
  <div class="stack mt mx-b"><button class="btn" data-a="chat:${id}">Say hello</button><button class="btn s" data-a="close">Keep discovering</button></div></div>`}
@@ -1900,7 +1986,7 @@ document.addEventListener('pointerdown',()=>{actx()},{capture:true,passive:true}
   if(SEL.has(k)){hap('sel');sfx(k==='tab'||k==='dtab'||k==='crm-tab'?'tab':'sel');return}
   if(b.classList.contains('btn')||b.classList.contains('ib')||b.classList.contains('cb')||b.classList.contains('wax'))hap('light')},true)}
 
-/* ---------- V0.8: location and fair halfway venues ---------- */
+/* ---------- V0.9: location and fair halfway venues ---------- */
 // Exact positions stay private. Members only ever see a city. Everything in the demo is placed around the phone's real location.
 const GEO0={lat:40.7411,lng:-73.9897,city:'New York',src:'default'};
 const geo=()=>S.geo&&S.geo.lat!=null?S.geo:GEO0;
@@ -1958,6 +2044,16 @@ function fairMap(){const d=S.dates.filter(x=>x.st!=='cancelled').slice(-1)[0],mi
  ${(()=>{const lab=(x,y,t,cls,away)=>{const l=x<away;return `<text x="${(x+(l?-11:11)).toFixed(1)}" y="${(y+4).toFixed(1)}" class="${cls}" style="text-anchor:${l?'end':'start'}">${t}</text>`};return lab(ax,ay,'You · '+f.a+' min','ft',vx)+lab(bx,by,esc(p.n)+' · '+f.b+' min','ft',vx)+lab(vx,vy,esc(rest(rid).n),'ft g',(ax+bx)/2)})()}</svg>
  <div class="row sp mt1" style="flex-wrap:wrap;gap:6px"><span class="chip">${f.a} vs ${f.b} min</span><span class="chip">${mi(f.hw)} mi from halfway</span><span class="chip">${vs.length} venues weighed</span></div></div>`}
 
+
+/* ---------- V0.9 photos ---------- */
+const PH9=new Set('sofia isabella amara elena priya maya daniel marcus elias theo river vesper nova rafe scarlett jules ivy dante alexm alexw'.split(' '));
+Object.keys(P).forEach(id=>{if(P[id]&&P[id].look)P[id].look.pid=id});
+const meLook9=()=>({...ME_LOOK(),pid:'alex'+(S.me.gender==='w'?'w':'m')});
+{const _pt=portrait;portrait=function(L,mode,sc=0){const id=L&&L.pid;
+ if(id&&PH9.has(id)){const n=id.startsWith('alex')?0:(sc||0)%3;return `<img class="port" src="img/${id}${n}.webp" alt="" draggable="false" decoding="async">`}
+ return _pt(L,mode,sc)}}
+const CROWN9=`<svg class="cr9" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9.5 34 6 15.5l9.2 7.8L24 9.5l8.8 13.8 9.2-7.8L38.5 34z"/><path d="M11 34h26M9.5 39h29"/><circle cx="6" cy="13" r="1.9" fill="currentColor"/><circle cx="24" cy="6.6" r="2.1" fill="currentColor"/><circle cx="42" cy="13" r="1.9" fill="currentColor"/><path d="M24 23.6l2.6 3.6-2.6 3.6-2.6-3.6z" fill="currentColor"/><circle cx="15.6" cy="29.6" r="1.1"/><circle cx="32.4" cy="29.6" r="1.1"/></svg>`;
+function tableArt(lit){return `<div class="table t9 ${lit?'lit':''}" aria-hidden="true"><div class="ph"></div>${lit?'<span class="fl9"><i></i>Your table is set</span>':''}</div>`}
 
 /* ---------- boot ---------- */
 function start(d){let saved=d&&d.v===1?d:null;if(!saved){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1)saved=j}catch(e){}}
