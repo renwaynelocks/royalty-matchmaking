@@ -423,7 +423,7 @@ label.tgc{position:relative;cursor:pointer;display:inline-flex;align-items:cente
 @media print{@page{size:landscape;margin:0}body *{visibility:hidden}#deck6,#deck6 *{visibility:visible}#deck6{position:absolute;inset:0;display:block;background:#090806;-webkit-print-color-adjust:exact;print-color-adjust:exact}#deck6 .dbar,#deck6 .dnav{display:none}#deck6 .dstage{display:block;padding:0}#deck6 .sl{display:flex!important;width:100%;height:100vh;aspect-ratio:auto;border-radius:0;border:0;break-after:page}#deck6 .op{width:100%;border:0}}
 @media(prefers-reduced-motion:reduce){.fid{animation:none}.notif{transition:none}}
 
-/* V0.6.3 calendar */
+/* V0.7 calendar */
 .cal{border:1px solid var(--ln2);border-radius:18px;padding:10px 10px 12px;background:var(--p1)}
 .calh b{font:600 20px var(--serif)}.calh .ib:disabled{opacity:.3}
 .cgw,.cgd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
@@ -446,6 +446,68 @@ label.tgc{position:relative;cursor:pointer;display:inline-flex;align-items:cente
 .sug:has(input:checked){border-color:var(--g);background:linear-gradient(160deg,rgba(214,178,94,.14),rgba(214,178,94,.02))}
 .sug input{accent-color:var(--g);width:20px;height:20px;flex:none}
 @media(max-width:360px){.slots{grid-template-columns:repeat(3,1fr)}}
+/* V0.7 feel */
+html,body{overscroll-behavior:none}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable],#crm,#deck6{-webkit-user-select:text;user-select:text}
+button,a,[data-a],label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+img,svg{-webkit-user-drag:none}
+.btn,.ib,.pill,.chip,.slot,.cd2,.nt,.spk,.cb,.tabs button{transition:transform .24s cubic-bezier(.3,1.5,.5,1),filter .2s,background-color .2s,box-shadow .2s,border-color .2s,color .2s}
+.btn:active,.ib:active,.pill:active,.slot:active,.cd2:active,.nt:active,.spk:active,button.chip:active{transform:scale(.96);transition-duration:.07s}
+.btn:not(.s):not(.d):active{filter:brightness(1.07);box-shadow:0 3px 12px #b8913f45}
+.cb:active{transform:scale(.88);transition-duration:.07s}.cb.like:active{box-shadow:0 0 0 10px #d9b56c22,0 10px 30px #c9a05a40}
+.tabs button .i{transition:transform .24s cubic-bezier(.3,1.6,.5,1)}.tabs button:active .i{transform:scale(.82)}
+.tx-r{animation:txR .34s cubic-bezier(.2,.8,.2,1) both}.tx-l{animation:txL .34s cubic-bezier(.2,.8,.2,1) both}
+.tx-rs{animation:txRs .3s cubic-bezier(.2,.8,.2,1) both}.tx-ls{animation:txLs .3s cubic-bezier(.2,.8,.2,1) both}.tx-z{animation:txZ .5s ease both}
+@keyframes txR{from{transform:translateX(40px);opacity:0}}@keyframes txL{from{transform:translateX(-40px);opacity:0}}
+@keyframes txRs{from{transform:translateX(16px);opacity:0}}@keyframes txLs{from{transform:translateX(-16px);opacity:0}}
+@keyframes txZ{from{opacity:0;transform:scale(.97);filter:blur(6px)}}
+.nb-me{animation:nbM .34s cubic-bezier(.3,1.4,.5,1) both;transform-origin:100% 100%}.nb-them{animation:nbT .34s cubic-bezier(.3,1.4,.5,1) both;transform-origin:0 100%}
+@keyframes nbM{from{transform:translateY(18px) scale(.86);opacity:0}}@keyframes nbT{from{transform:scale(.86);opacity:0}}
+.layer.out .shade{animation:fo .2s forwards}.layer.out .sheet{animation:sdn .2s ease-in forwards}.layer.out .sheet.moment{animation:fo .2s forwards}
+@keyframes fo{to{opacity:0}}@keyframes sdn{to{transform:translateY(70px);opacity:0}}
+.spk .fl.on{animation:flm 1.4s ease 2}@keyframes flm{40%{filter:drop-shadow(0 0 10px #f3c56b);transform:scale(1.18)}}
+/* the match: a full-screen moment */
+.sheet.moment{max-height:100%;height:100%;border-radius:0;border-top:0;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(70% 42% at 50% 34%,#4a3618,transparent 70%),radial-gradient(120% 80% at 50% 100%,#1e160c,#0b0907);animation:mIn .45s cubic-bezier(.2,.8,.2,1)}
+.sheet.moment .grab{display:none}.ad .sheet.moment{background:radial-gradient(70% 42% at 50% 34%,#4a1a24,transparent 70%),#0d0809}
+@keyframes mIn{from{opacity:0;transform:scale(1.05)}}
+.mx{text-align:center;position:relative;max-width:440px;margin:0 auto;width:100%}
+.mx-cards{position:relative;height:236px;margin:14px auto 6px;width:300px;max-width:100%}
+.mx-c{position:absolute;top:8px;width:138px;height:192px;border-radius:18px;overflow:hidden;border:1px solid #8a6d3d;box-shadow:0 22px 44px #000c;background:linear-gradient(135deg,#f3dba3,#b8913f)}
+.mx-c svg,.mx-c img{width:100%;height:100%;display:block;object-fit:cover}
+.mx-c.l{left:14px;transform:rotate(-8deg);animation:mxL .7s cubic-bezier(.2,.9,.25,1.15) both}
+.mx-c.r{right:14px;transform:rotate(8deg);animation:mxR .7s cubic-bezier(.2,.9,.25,1.15) both}
+.mx-mono{display:grid;place-items:center;height:100%;font:600 88px/1 var(--serif);color:#2a1d0c}
+.mx-seal{position:absolute;left:50%;bottom:2px;width:72px;height:72px;margin-left:-36px;border-radius:50%;display:grid;place-items:center;color:#2a1d0c;background:radial-gradient(circle at 35% 28%,#fbe7b8,#cfa45c 55%,#8a6431);border:3px double #f5d59c;box-shadow:0 0 44px #d5af6380;animation:mxS .5s .55s cubic-bezier(.3,1.6,.5,1) both;z-index:2}
+.mx-seal .i{width:34px;height:34px;stroke-width:1.9}
+.mx-h{font-size:46px;animation:mxT .6s .7s both}.mx-p{animation:mxT .5s .8s both}
+.mx-credit{display:grid;gap:2px;margin:18px auto 0;padding:14px;border:1px solid #6d5a37;border-radius:18px;background:#0007;animation:mxT .5s .9s both}
+.mx-credit b{font:600 48px/1.1 var(--serif);color:var(--g2);font-variant-numeric:lining-nums}
+.mx-b{animation:mxT .5s 1s both}
+@keyframes mxL{from{transform:translateX(-170px) rotate(-32deg);opacity:0}}@keyframes mxR{from{transform:translateX(170px) rotate(32deg);opacity:0}}
+@keyframes mxS{from{transform:scale(2.6);opacity:0}}@keyframes mxT{from{transform:translateY(14px);opacity:0}}
+/* payment: the membership card */
+.mcd{perspective:900px;margin:2px auto 14px;max-width:330px}
+.mcd-in{position:relative;aspect-ratio:1.586;border-radius:18px;padding:18px;overflow:hidden;text-align:left;color:#e9d3a0;background:linear-gradient(135deg,#1b1813,#2e271c 42%,#14110c);border:1px solid #8a6d3d;box-shadow:0 26px 50px #000c,inset 0 1px 0 #ffffff1f;animation:mcd 1s cubic-bezier(.2,.8,.2,1) both;display:flex;flex-direction:column;justify-content:space-between}
+.mcd-logo{font:600 15px var(--serif);letter-spacing:.28em;display:flex;gap:8px;align-items:center}.mcd-logo .i{width:18px;height:18px}
+.mcd-tier{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border:1px solid #8a6d3d;border-radius:99px;padding:3px 9px}
+.mcd-chip{width:40px;height:30px;border-radius:6px;background:linear-gradient(135deg,#f3dba3,#9b773a);opacity:.85}
+.mcd-name{font:600 25px/1.1 var(--serif);letter-spacing:.06em}.mcd-ft{margin-top:6px;font-size:10px;letter-spacing:.16em;color:#b39a6a}
+.mcd-sheen{position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 42%,#fff3 50%,transparent 58%);animation:sheen 1.6s .7s ease-out both;pointer-events:none}
+@keyframes mcd{from{transform:rotateY(-80deg) rotateX(12deg) translateY(30px);opacity:0}}@keyframes sheen{from{transform:translateX(-70%)}to{transform:translateX(70%)}}
+/* receipt: printed paper */
+.mo-rcpt .payl{background:#f2eadb;color:#2a2016;border:0;border-radius:6px 6px 0 0;padding-bottom:14px;font-variant-numeric:tabular-nums;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;animation:prt .8s .25s cubic-bezier(.3,.8,.3,1) both}
+.mo-rcpt .payl>div{border-bottom:1px dashed #cbbd9f}.mo-rcpt .payl>div span{color:#76674f}.mo-rcpt .payl .tot b{color:#1a1206}
+@keyframes prt{from{clip-path:inset(0 0 100% 0);transform:translateY(-10px)}to{clip-path:inset(0 0 0 0)}}
+/* event ticket: a stub you tear */
+.tear{position:relative;height:0;border-top:2px dashed #4b3f2b;margin:18px -20px 18px}
+.tear::before,.tear::after{content:'';position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:#0a0907}.tear::before{left:-12px}.tear::after{right:-12px}
+.mo-tix .qr{animation:mxT .5s .15s both}
+/* check-in: the coin drops and spins */
+.mo-checkin .coin{animation:cdrop 1.15s cubic-bezier(.2,.8,.3,1) both}
+@keyframes cdrop{0%{transform:translateY(-170px) rotateY(0);opacity:0}30%{opacity:1}62%{transform:translateY(0) rotateY(1080deg)}76%{transform:translateY(-14px) rotateY(1080deg)}100%{transform:translateY(0) rotateY(1080deg)}}
+.mo-tog .pair{animation:mxT .6s both}
+@media(prefers-reduced-motion:reduce){.tx-r,.tx-l,.tx-rs,.tx-ls,.tx-z,.nb-me,.nb-them,.mx *,.mcd-in,.mcd-sheen,.mo-rcpt .payl,.mo-checkin .coin{animation:none!important}}
 </style>
 </head>
 <body>
@@ -470,7 +532,8 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const MIN=60e3,HR=36e5,DAY=864e5,KEY='royalty-demo-v1';
 
 /* ---------- icons ---------- */
-const IC={bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+const IC={vol:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
+bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
 crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/>',
 discover:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
 heart:'<path d="M20.5 8.6c0 4.4-4.9 8-8.5 10.9C8.4 16.6 3.5 13 3.5 8.6A4.6 4.6 0 0 1 12 6.1a4.6 4.6 0 0 1 8.5 2.5z"/>',
@@ -750,7 +813,7 @@ const ciText=d=>`ROYALTY MATCHMAKING CHECK-IN\n${S.me.name} + ${P[d.mid].n}\n${r
 /* ---------- views: onboarding ---------- */
 function welcome(){
  const ids=S.me.seek==='m'?['marcus','daniel','theo']:['isabella','sofia','amara'];
- return `<div class="ob" style="position:relative"><span class="ver" aria-label="Version 0.6.3">V0.6.3</span>
+ return `<div class="ob" style="position:relative"><span class="ver" aria-label="Version 0.7">V0.7</span>
  <div class="row" style="justify-content:center;margin-top:6px"><svg class="i crown" viewBox="0 0 24 24">${IC.crown}</svg><div class="logo" style="flex:none"><div><b>ROYALTY</b><small>MATCHMAKING</small></div></div></div>
  <div class="fan">${ids.map((id,i)=>`<div class="pc" style="transform:translateX(-50%) translateX(${(i-1)*92}px) rotate(${(i-1)*9}deg) translateY(${i===1?-8:14}px);z-index:${i===1?2:1}">${portrait(P[id].look,'full')}</div>`).join('')}
  <div class="seal">${ic('crown','style="stroke-width:1.9"')}</div></div>
@@ -932,20 +995,18 @@ function profile(){
  <div class="card mt"><h3>Live features</h3>
  <div class="tog"><span style="color:var(--g)">${ic('spark')}</span><span class="g" style="flex:1"><b>AI matches, wingman and concierge</b><span class="sm" style="display:block">${AI?(aiOn()?'On: written live by Claude':'Off: scripted replies'):'Scripted here. Open the Claude link for live AI.'}</span></span>${AI?`<button class="btn sm ${aiOn()?'':'s'}" data-a="ai-toggle">${aiOn()?'On':'Off'}</button>`:''}</div>
  <div class="tog"><span style="color:var(--g)">${ic('phone')}</span><span class="g" style="flex:1"><b>Two-phone live mode</b><span class="sm" style="display:block">${ROOM?(memberPeer()||LIVE.peers.some(x=>!x.sameTab)?'Another device is connected':'Open this page on a second device, then make it the match'):'Needs the Claude link open on two devices'}</span></span>${ROOM?`<button class="btn sm s" data-a="role:match">Be the match</button>`:''}</div>
+ <div class="tog"><span style="color:var(--g)">${ic('vol')}</span><span class="g" style="flex:1"><b>Sound and haptics</b><span class="sm" style="display:block">Royal chimes for matches, payments and messages. Vibration on Android and recent iPhones</span></span><button class="btn sm ${fxOn()?'':'s'}" data-a="fx-tog">${fxOn()?'On':'Off'}</button></div>
  <div class="tog"><span style="color:var(--g)">${ic('bell')}</span><span class="g" style="flex:1"><b>Notifications</b><span class="sm" style="display:block">Replies, invitations and safety check-ins</span></span><button class="btn sm s" data-a="notes-demo">Preview</button></div>
  <div class="tog"><span style="color:var(--g)">${ic('mic')}</span><span class="g" style="flex:1"><b>Voice typing</b><span class="sm" style="display:block">${DICT?'Tap the mic in any chat':'Available in Chrome and the Claude desktop app'}</span></span></div></div>
  <div class="stack mt"><button class="btn s only-narrow" data-a="crm-open">${ic('console','style="width:18px;height:18px"')}Open founder console</button><button class="btn d" data-a="reset">${ic('reset','style="width:18px;height:18px"')}Reset demo</button></div>
- <p class="sm ctr mt">Royalty Matchmaking · prototype V0.6.3</p>`}
+ <p class="sm ctr mt">Royalty Matchmaking · prototype V0.7</p>`}
 
 /* ---------- sheets ---------- */
 function sheet(){
  const z=S.sheet;if(!z)return '';const {t,id}=z;
  const close=`<button class="ib x" data-a="close" aria-label="Close">${ic('x')}</button>`;
  let b='';
- if(t==='match'){const p=P[id],dk=isPlay(id),mm=M(id);b=`<div class="ctr" id="burst" style="position:relative"><span class="k">${dk?'After Dark':'A royal match'}</span><div class="pair">${av('me')}${av(id)}</div><h1>${dk?'It’s mutual.':'It’s a match.'}</h1><p class="mu mt1">${dk?`You both said yes, and your boundaries overlap: <b class="gold">${esc((mm&&mm.shared||[]).join(' · '))}</b>. Photos are unlocked.`:`You and ${p.n} both said yes.`}</p>
- <div class="coin"><strong>+$${R().credit}</strong><span>${dk?'DRINKS':'DATE'} CREDIT</span></div>
- <p>You each get $${R().credit}: <b class="gold">${money(R().credit*2)} together</b> for your first ${dk?'drinks':'dinner'}. Reply within ${R().win} hours to keep yours.</p>
- <div class="stack mt"><button class="btn" data-a="chat:${id}">Say hello</button><button class="btn s" data-a="close">Keep discovering</button></div></div>`}
+ if(t==='match')b=matchMoment(id);
  if(t==='profile'){const p=P[id],rp=relia(id),bl=isPlay(id)&&S.play.discreet&&!M(id);b=`${close}<div class="newrow" style="gap:10px">${[0,1,2].map(i=>`<div class="${bl?'pblur':''}" style="flex:none;width:78%;height:320px;border-radius:20px;overflow:hidden;position:relative;scroll-snap-align:start">${portrait(p.look,'full',i)}<span class="glass" style="position:absolute;left:10px;bottom:10px">${SCN[i]}</span></div>`).join('')}</div><h1 class="mt">${bl?p.n[0]+'.':p.n}, ${p.a}</h1><p class="mu">${p.job} · ${p.loc} · ${p.mi} mi</p><div class="chips mt1"><span class="chip hi">${rp.show}% show-up</span>${rp.reply<20?'<span class="chip hi">Replies fast</span>':`<span class="chip">Replies in ~${rp.reply} min</span>`}${p.tonight?'<span class="chip hi">Out tonight</span>':''}${p.pro?`<span class="chip">${p.pro}</span>`:''}</div><p class="mt">${p.bio}</p>${isPlay(id)?'':whyCard(id)}
  ${p.pr.map(([q,a])=>`<div class="card mt"><span class="k">${q}</span><p style="font:600 22px/1.25 var(--serif);margin-top:6px">${a}</p></div>`).join('')}<div class="chips mt">${p.tags.map(x=>`<span class="chip">${x}</span>`).join('')}</div>
  ${pool()[0]===id?`<div class="row mt2"><button class="btn s" data-a="pass">Pass</button><button class="btn" data-a="like">Connect</button></div>`:''}`}
@@ -1008,7 +1069,7 @@ function sheet(){
  <button class="btn mt" data-a="scan:${id}">${ic('camera')}Scan ${p.n}’s code</button></div>`}
  if(t==='scan'){const d=D(id),p=P[d.mid];b=`<div class="ctr"><span class="k">Scanning</span><h2 class="mt1">Point at ${p.n}’s phone</h2><div class="vf mt"><div class="qr" style="width:130px;height:130px;margin:0;padding:0">${qrSvg(ciText(d)+"\n"+p.n)}</div></div><p class="sm mt">Simulated camera · nothing is recorded</p></div>`}
  if(t==='checked'){const d=D(id),p=P[d.mid];b=`<div class="ctr" id="burst" style="position:relative"><span class="k">Checked in</span><div class="pair">${av('me')}${av(d.mid)}</div><h1>You both made it.</h1><p class="mu mt1">${tm(d.at)} at ${esc(rest(d.rid).n)} · ${d.onTime?'right on time':'a little late'}</p>
- <div class="coin">${d.redeemed?`<strong>${money(d.redeemed)}</strong><span>OFF YOUR BILL</span>`:`<strong>${ic('spark','style="width:46px;height:46px"')}</strong><span>${d.dn?'DATE NIGHT PERK':'PARTNER PERK'}</span>`}</div><p>Show this screen to your server. Enjoy your evening.</p><p class="sm mt1">Server code <b class="gold">${d.code||''}</b>${d.perk?` · ${esc(d.perk)}`:''}</p><button class="btn mt" data-a="close">Enjoy dinner</button></div>`}
+ <div class="coin">${d.redeemed?`<strong data-up="${d.redeemed}" data-dl="500">${money(d.redeemed)}</strong><span>OFF YOUR BILL</span>`:`<strong>${ic('spark','style="width:46px;height:46px"')}</strong><span>${d.dn?'DATE NIGHT PERK':'PARTNER PERK'}</span>`}</div><p>Show this screen to your server. Enjoy your evening.</p><p class="sm mt1">Server code <b class="gold">${d.code||''}</b>${d.perk?` · ${esc(d.perk)}`:''}</p><button class="btn mt" data-a="close">Enjoy dinner</button></div>`}
  if(t==='fb'&&D(id).felt!=null){const d=D(id),p=P[d.mid];b=`${close}<span class="k">After the date</span><h1 class="mt1">How was ${p.n}?</h1><p class="mu mt1">Only you see this. There’s no wrong answer.</p>
  <div class="stack mt"><button class="btn" data-a="fbset:${id}:again">I’d love a second date</button><button class="btn s" data-a="fbset:${id}:together">We’re together, pause my membership</button><button class="btn s" data-a="fbset:${id}:no">Not a match (close kindly)</button></div>`}
  if(t==='edit'){const m=S.me;b=`${close}<span class="k">Your profile</span><h1 class="mt1">Edit details</h1><form id="f-edit" class="stack mt">
@@ -1022,7 +1083,7 @@ function sheet(){
  if(t==='together'){const p=P[id];b=`<div class="ctr" id="burst" style="position:relative"><span class="k">A royal success</span><div class="pair">${av('me')}${av(id)}</div><h1>Congratulations.</h1><p class="mu mt1">You and ${p.n} are off the market. Your membership is paused at no charge.</p><p class="mt">This is the whole point. We don’t win when you keep swiping.</p><button class="btn mt" data-a="close">Thank you</button></div>`}
  if(t==='reset')b=`${close}<h1>Reset the demo?</h1><p class="mu mt1">Clears matches, messages, dates, strikes, console changes and your profile.</p><div class="stack mt"><button class="btn d" data-a="reset-yes">Reset everything</button><button class="btn s" data-a="close">Cancel</button></div>`;
  b=b||sheet7(z,close)||sheet5(z,close)||sheet6(z,close);
- return `<div class="shade" data-a="${['scan','wait','nudge'].includes(t)||(t==='idv'&&(z.n||0)<IDV.length)||(t==='plan'&&(z.step===0||z.step===2||z.step===3))?'noop':'close'}"></div><section class="sheet ${t==='play'?'adsheet':''}" role="dialog" aria-modal="true"><div class="grab"></div>${b}</section>`}
+ return `<div class="shade" data-a="${['scan','wait','nudge'].includes(t)||(t==='idv'&&(z.n||0)<IDV.length)||(t==='plan'&&(z.step===0||z.step===2||z.step===3))?'noop':'close'}"></div><section class="sheet ${t==='play'?'adsheet':''} ${MOM[t]||''}" role="dialog" aria-modal="true"><div class="grab"></div>${b}</section>`}
 
 /* ---------- CRM ---------- */
 const CK=()=>[['Verify a face',S.me.verified],['Match and earn credit',S.matches.length>0],['Build spark to unlock the concierge',S.matches.some(m=>m.sparked)],['Set the mood with tags',S.dates.length>0],['Open the sealed invitation',S.dates.some(d=>d.opened)],['Check in with the QR code',S.dates.some(d=>d.st==='checked')],['Try a rescue call',!!S.flags.rescue],['Show an anti-ghosting penalty',S.matches.some(m=>m.st==='ghosted')],['Enter After Dark',!!S.play.on],['Change plans or handle a no-show',S.dates.some(d=>d.rs||d.sw||d.st==='noshow'||d.st==='cancelled')],['Rate how safe the date felt',S.dates.some(d=>d.felt!=null)],['End with “We’re together”',S.dates.some(d=>d.fb==='together')],['Choose a membership plan',S.bills.some(b=>b.kind==='tier')],['RSVP to an event',S.rsvp.length>0],['Open the investor deck',!!S.flags.deck],['Run pitch mode',!!S.flags.pitch]];
@@ -1112,7 +1173,7 @@ function fling(dir){const c=$('topcard');if(!c||matchMedia('(prefers-reduced-mot
  c.style.transition='transform .32s ease-in,opacity .32s';c.style.transform=`translateX(${dir*130}%) rotate(${dir*22}deg)`;c.style.opacity='0';$(dir>0?'st-l':'st-p').style.opacity=1;setTimeout(()=>dir>0?like():pass(),260)}
 function bindSwipe(){const c=$('topcard');if(!c)return;let sx=0,sy=0,dx=0,t0=0,on=false;
  c.addEventListener('pointerdown',e=>{on=true;sx=e.clientX;sy=e.clientY;dx=0;t0=performance.now();c.style.transition='none';c.setPointerCapture(e.pointerId)});
- c.addEventListener('pointermove',e=>{if(!on)return;dx=e.clientX-sx;const dy=e.clientY-sy;c.style.transform=`translate(${dx}px,${dy*.2}px) rotate(${dx/18}deg)`;$('st-l').style.opacity=Math.max(0,Math.min(1,dx/90));$('st-p').style.opacity=Math.max(0,Math.min(1,-dx/90))});
+ c.addEventListener('pointermove',e=>{if(!on)return;dx=e.clientX-sx;const dy=e.clientY-sy;c.style.transform=`translate(${dx}px,${dy*.2}px) rotate(${dx/18}deg)`;$('st-l').style.opacity=Math.max(0,Math.min(1,dx/90));$('st-p').style.opacity=Math.max(0,Math.min(1,-dx/90));const th=Math.abs(dx)>90;if(th!==!!c._th){c._th=th;if(th){hap('sel');sfx('swipe')}}});
  const end=e=>{if(!on)return;on=false;const v=Math.abs(dx)/Math.max(1,performance.now()-t0);
   if(Math.abs(dx)>90||(Math.abs(dx)>40&&v>.55)){fling(Math.sign(dx));return}
   c.style.transition='';c.style.transform='';$('st-l').style.opacity=0;$('st-p').style.opacity=0;
@@ -1120,12 +1181,12 @@ function bindSwipe(){const c=$('topcard');if(!c)return;let sx=0,sy=0,dx=0,t0=0,o
    if(fx<.33||fx>.67){const n=Math.max(0,Math.min(2,(S.sc||0)+(fx<.33?-1:1)));if(n!==S.sc){S.sc=n;buzz(8);render()}}
    else open('profile',c.dataset.id)}};
  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',()=>{on=false;c.style.transition='';c.style.transform=''})}
-const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+const buzz=ms=>hap(ms);
 function reply(id,text){
  const m=M(id);if(!m||m.st!=='open'||m.typing||livePeer(id))return;const p=P[id],t=text.toLowerCase();
  m.typing=1;render();
  const done=(x,ai,e)=>{const m2=M(id);if(!m2)return;m2.typing=0;if(m2.st!=='open'){render();return}if(e!=null)(m2.aq=m2.aq||[]).push(e);
-  const tt=now();m2.msgs.push({f:'them',x,t:tt,ai:ai?1:0});m2.turn='me';m2.since=tt;m2.last=tt;m2.unread=S.chat!==id?1:0;if(S.chat!==id)notify(P[id].n,x,'chat:'+id);buzz(10);sparkCheck(m2);render()};
+  const tt=now();m2.msgs.push({f:'them',x,t:tt,ai:ai?1:0});m2.turn='me';m2.since=tt;m2.last=tt;m2.unread=S.chat!==id?1:0;if(S.chat!==id)notify(P[id].n,x,'chat:'+id);buzz(10);if(S.chat===id)sfx('recv');sparkCheck(m2);render()};
  if(aiOn()){const t0=Date.now();aiText(m,p).then(r=>setTimeout(()=>done(r.x,1,r.e),Math.max(0,900-(Date.now()-t0)))).catch(e=>{if(e&&e.code==='not_granted'){AI=null}setTimeout(()=>done(scripted(p,M(id)||m,t)),400)});return}
  setTimeout(()=>done(scripted(p,m,t)),1300+Math.random()*700)}
 function send(text,force){const m=M(S.chat);if(!m||m.st!=='open'||!text.trim()||m.wait)return;if(!force&&RUDE.test(text)){S.sheet={t:'nudge',id:m.id,x:text.trim()};render();return false}const t=now();m.msgs.push({f:'me',x:text.trim(),t});m.turn='them';m.since=t;m.last=t;m.unread=0;render();reply(m.id,text)}
@@ -1152,7 +1213,7 @@ function memberAct(k,id){const r=R();
  if(k==='m-ver'){m.ver=true;log(`Console: ${m.n} verified`)}render()}
 
 function act(a,el){
- const [k,id,x]=a.split(':');if(act7(k,id,x)||act5(k,id,x,el)||act6(k,id,x))return;
+ const [k,id,x]=a.split(':');if(actFX(k)||act7(k,id,x)||act5(k,id,x,el)||act6(k,id,x))return;
  switch(k){
  case'noop':break;
  case'mic':if(!DICT)break;if(MIC){DICT.stop().catch(()=>{})}else{micBase=($('msg')&&$('msg').value)||'';DICT.start().catch(e=>{if(e&&e.code==='not_granted'){DICT=null;softRender()}})}break;
@@ -1191,7 +1252,7 @@ function act(a,el){
  case'mode':if(id==='dark'&&(!S.play.on||!R().dark)){open('play');break}S.mode=id==='dark'?'dark':'royal';S.tab='discover';S.chat=null;S.sc=0;S.sheet=null;render();toast(S.mode==='dark'?'After Dark':'Back to Royal');break;
  case'tonight':S.tonight=!S.tonight;S.sc=0;render();break;
  case'play-edit':open('play',null,{step:1});break;
- case'open-env':{const d=D(id),e=$('env-'+id);if(!d)break;const fin=()=>{d.opened=1;log(`${S.me.name} opened the invitation: ${rest(d.rid).n}`,'date');render()};buzz([15,40,15]);if(e&&!e.classList.contains('open')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){e.classList.add('open');setTimeout(fin,1500)}else fin();break}
+ case'open-env':{const d=D(id),e=$('env-'+id);if(!d)break;const fin=()=>{d.opened=1;log(`${S.me.name} opened the invitation: ${rest(d.rid).n}`,'date');render()};buzz([15,40,15]);sfx('seal');if(e&&!e.classList.contains('open')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){e.classList.add('open');setTimeout(fin,1500)}else fin();break}
  case'safe':open('safe',id);break;
  case'ring':{S.flags.rescue=1;const sec=+id||0;if(!sec){open('call',null,{st:'ring'});buzz([400,200,400]);break}close();toast('Rescue call set. Your phone rings in 10 seconds');setTimeout(()=>{if(S){open('call',null,{st:'ring'});buzz([400,200,400])}},sec*1000);break}
  case'call-take':if(S.sheet&&S.sheet.t==='call'){S.sheet.st='on';S.sheet.on=Date.now();renderSheet()}break;
@@ -1266,7 +1327,7 @@ setInterval(()=>{if(!S)return;tick5();tick6();let re=false;
  document.querySelectorAll('[data-cd]').forEach(el=>{const l=+el.dataset.cd-now();if(l<=0)re=true;else el.textContent=hms(l)});
  document.querySelectorAll('[data-left]').forEach(el=>{el.textContent=hm(Math.max(0,+el.dataset.left-now()))});
  document.querySelectorAll('[data-ct]').forEach(el=>{const v=Math.floor((Date.now()-+el.dataset.ct)/1000);el.textContent=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0')});
- if(S.sheet&&S.sheet.t==='call'&&S.sheet.st==='ring')buzz([400,200,400]);
+ if(S.sheet&&S.sheet.t==='call'&&S.sheet.st==='ring'){buzz([400,200,400]);FX.rg++;if(FX.rg%2===0)sfx('ring')}
  if(re&&!S.sheet)render()},1000);
 
 /* ---------- live capabilities: each lights up only where the platform offers it ---------- */
@@ -1292,7 +1353,7 @@ function initRoom(){
   LIVE.remote={id:d.id,me:String(d.me||'Member').slice(0,24),st:String(d.st||''),date:d.date&&typeof d.date==='object'?{venue:d.date.venue?String(d.date.venue).slice(0,60):null,time:+d.date.time||0,st:String(d.date.st||'')}:null,
    msgs:d.msgs.filter(x=>x&&(x.f==='me'||x.f==='them')).map(x=>({f:x.f,x:String(x.x||'').slice(0,400),t:+x.t||0}))};softRender()});
  ROOM.on('reply',msg=>{if(msg.sameTab||S.role==='match')return;const d=msg.data||{},m=M(d.id);if(!m||m.st!=='open'||typeof d.text!=='string')return;const x=d.text.trim().slice(0,400);if(!x)return;
-  const t=now();m.typing=0;m.msgs.push({f:'them',x,t,live:1});m.turn='me';m.since=t;m.last=t;m.unread=S.chat!==d.id?1:0;buzz(10);sparkCheck(m);render()});
+  const t=now();m.typing=0;m.msgs.push({f:'them',x,t,live:1});m.turn='me';m.since=t;m.last=t;m.unread=S.chat!==d.id?1:0;buzz(10);if(S.chat===d.id)sfx('recv');sparkCheck(m);render()});
  ROOM.on('checkin',msg=>{if(msg.sameTab||S.role==='match')return;const d=Dm(msg.data&&msg.data.id);if(d&&d.st==='set'&&now()>=d.time-R().reveal*MIN){checkin(d.id);toast(`${P[d.mid].n} confirmed from their phone`)}});
  if(S.role==='match')ROOM.emit('hello',{}).catch(()=>{});else broadcastSoon()}
 function liveCaps(){
@@ -1334,7 +1395,7 @@ function spark(m){const p=P[m.id],seen=new Set(),them=m.msgs.filter(x=>x.f==='th
  return {v:Math.min(100,pt.flow+pt.curious+pt.depth+pt.common),...pt,ai:!!aq}}
 const sparkHint=(s,n,m)=>m.sparked||s.v>=n?'Concierge unlocked':s.curious<14?'Ask a question':s.depth<16?'Go a little deeper':!s.common?'Find common ground':'Keep it going';
 function sparkCheck(m){if(!m||m.sparked||m.st!=='open'||Dm(m.id))return;const s=spark(m);if(s.v<need(m))return;m.sparked=1;
- m.msgs.push({f:'sys',x:`${ic('flame','style="width:14px;height:14px;vertical-align:-2px"')} <b>Spark ${s.v}%</b> · the concierge is ready when you two are`,t:now()});log(`Spark reached: ${S.me.name} and ${P[m.id].n} (${s.v}%)`,'match');buzz([20,40,20])}
+ m.msgs.push({f:'sys',x:`${ic('flame','style="width:14px;height:14px;vertical-align:-2px"')} <b>Spark ${s.v}%</b> · the concierge is ready when you two are`,t:now()});log(`Spark reached: ${S.me.name} and ${P[m.id].n} (${s.v}%)`,'match');buzz([20,40,20]);sfx('spark')}
 const tc=cap=>S.me.contact||(cap?'Your':'your')+' trusted contact';
 const relia=id=>{const h=hash(id);return {show:h%3?100:94+h%6,reply:8+h%40}};
 const shared=id=>(P[id].tags||[]).filter(t=>S.play.bounds.includes(t));
@@ -1490,7 +1551,7 @@ const times=(dk,from)=>{const base=new Date(from||now());return dk?[0,1,2,3].map
 /* ---------- V0.5: values, date changes, safety, appeals, partners ---------- */
 const hid=()=>dark()?0:Object.keys(P).filter(id=>!isPlay(id)&&(S.me.seek==='e'||P[id].g===S.me.seek)&&!S.passed.includes(id)&&!S.liked.includes(id)&&compat(id).db).length;
 function whyCard(id){const c=compat(id);return `<div class="card mt"><div class="row sp"><span class="k">Why we matched</span><b class="gold" style="font:600 22px var(--serif)">${c.pct}%</b></div>${c.why.length?`<div class="lst mt1" style="margin-bottom:0">${c.why.map(w=>`<div>${ic('check')}<span>${esc(w)}</span></div>`).join('')}</div>`:'<p class="sm mt1">Different answers on the big questions. Opposites can attract, but talk it through.</p>'}</div>`}
-function hello(id){setTimeout(()=>{const m=M(id);if(!m||!m.wait)return;const t=now();m.wait=0;m.msgs.push({f:'them',x:P[id].open,t});m.turn='me';m.since=t;m.last=t;m.unread=S.chat!==id?1:0;buzz(10);render();if(S.chat!==id)notify(P[id].n,P[id].open,'chat:'+id)},2600)}
+function hello(id){setTimeout(()=>{const m=M(id);if(!m||!m.wait)return;const t=now();m.wait=0;m.msgs.push({f:'them',x:P[id].open,t});m.turn='me';m.since=t;m.last=t;m.unread=S.chat!==id?1:0;buzz(10);if(S.chat===id)sfx('recv');render();if(S.chat!==id)notify(P[id].n,P[id].open,'chat:'+id)},2600)}
 const R5=['Dietary needs','Too far away','Been there before','Not my vibe'];
 const openAppeal=()=>S.appeals.find(a=>a.st==='open');
 function ue(){const r=R(),dpm=1.5,cr=r.credit*dpm,fund=[cr,0,cr/2][r.fund||0],lead=r.lead*dpm/2,net=r.fee+lead-fund;
@@ -1592,7 +1653,7 @@ let NQ=[],NT=0;
 function notify(t,x,a){if(!S||S.stage!=='app'||S.role==='match')return;NQ.push({t,x,a});if(!NT)nextNote()}
 function nextNote(){const e=$('notif'),n=NQ.shift();if(!e||!n){NT=0;if(e)e.classList.remove('on');return}
  e.innerHTML=`<button class="nt" data-a="${n.a||'note-x'}"><span class="nic">${ic('crown')}</span><span class="g" style="flex:1;text-align:left;min-width:0"><span class="row sp"><span class="nap">Royalty</span><span class="nap">now</span></span><b>${esc(n.t)}</b><span class="sm tr" style="display:block">${esc(n.x)}</span></span></button>`;
- e.classList.add('on');buzz(8);NT=setTimeout(()=>{e.classList.remove('on');NT=setTimeout(nextNote,450)},4800)}
+ e.classList.add('on');buzz(8);sfx('notify');NT=setTimeout(()=>{e.classList.remove('on');NT=setTimeout(nextNote,450)},4800)}
 function hideNote(){const e=$('notif');if(e)e.classList.remove('on');clearTimeout(NT);NT=setTimeout(nextNote,450)}
 addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#notif'))setTimeout(hideNote,0)},true);
 function tick6(){if(S.stage!=='app')return;
@@ -1651,7 +1712,7 @@ function sheet6(z,close){const {t,id}=z;
   <div class="payl mt"><div><span>Royalty Matchmaking</span><b>${ev?esc(ev.n):tt.n+' membership'}</b></div><div><span>Card</span><b>Demo card •••• 4242</b></div><div><span>Billing</span><b>${ev?'One-time ticket':tt.k==='annual'?'Yearly · pause anytime':'Monthly · pause anytime'}</b></div><div class="tot"><span>Total today</span><b>${money(amt)}</b></div></div>
   ${z.st==='auth'?`<div class="fid mt" aria-label="Confirming"><i></i></div><p class="ctr sm mt1">Confirming…</p>`:`<button class="btn mt" data-a="pay-go">${ic('shield','style="width:18px;height:18px"')}Confirm and pay ${money(amt)}</button>`}
   <p class="sm ctr mt1">Simulated checkout. No card is charged.</p>`}
- if(t==='rcpt'){const b=S.bills[z.i||0];if(!b)return '';return `${z.first?'':close}<div class="ctr"><div class="okc">${ic('check')}</div><h1 class="mt1">${z.first?'Welcome to Royalty':'Payment complete'}</h1><p class="mu mt1">${esc(b.item)}</p></div>
+ if(t==='rcpt'){const b=S.bills[z.i||0];if(!b)return '';return `${z.first?'':close}<div class="ctr">${b.kind==='event'?`<div class="okc">${ic('check')}</div>`:mcard(b)}<h1 class="mt1">${z.first?'Welcome to Royalty':'Payment complete'}</h1><p class="mu mt1">${esc(b.item)}</p></div>
   <div class="payl mt"><div><span>Receipt</span><b>${b.no}</b></div><div><span>Date</span><b>${dl(b.t)}</b></div><div><span>Card</span><b>Demo card •••• 4242</b></div><div class="tot"><span>Paid</span><b>${money(b.amt)}</b></div></div>
   ${b.per?`<p class="sm mt1">Renews ${b.per.replace(' / ','every ')}. Pause anytime, and it drops to $0 while you’re together.</p>`:''}
   <button class="btn mt" data-a="close">${z.first?'Start discovering':'Done'}</button>`}
@@ -1662,7 +1723,7 @@ function sheet6(z,close){const {t,id}=z;
   <div class="note mt">Met someone through Royalty? Choose “We’re together” after your date and membership drops to $0 for both of you.</div><button class="lnk mt" data-a="cxm">Cancel membership instead</button>`;
  if(t==='cxm')return `${close}<span class="k">Before you go</span><h1 class="mt1">What’s the main reason?</h1><p class="mu mt1">One tap. It helps us get better.</p><div class="stack mt">${['I met someone','It’s too expensive','Not enough matches near me','Just taking a break','Something else'].map((x,i)=>`<button class="btn s" data-a="cxm-go:${i}">${x}</button>`).join('')}</div>`;
  if(t==='cxd')return `<div class="ctr"><h1>Membership ended</h1><p class="mu mt1">No more charges. Your matches and credit are kept for 90 days if you come back.</p>${z.r===0?`<div class="note mt">Congratulations. If you met through Royalty, a free year of Royal+ events is waiting for you both. (Demo)</div>`:''}<button class="btn mt" data-a="close">Done</button><button class="btn s mt1" data-a="member-toggle">Rejoin now</button></div>`;
- if(t==='tix'){const e=EVENTS.find(x=>x.id===id),tk=S.rsvp.find(x=>x.id===id);if(!e||!tk)return '';return `${close}<div class="ctr"><span class="k">Your ticket</span><h1 class="mt1">${e.n}</h1><p class="mu mt1">${esc(rest(e.rid).n)} · ${dl(evTime(e))}</p><div class="qr mt">${qrSvg(ticket(e,tk.code))}</div><p class="sm">Ticket <b class="gold">${tk.code}</b> · ${tk.amt?money(tk.amt)+' paid':'Included with '+tierOf(S.me.tier).n}</p><p class="sm mt1">Show this at the door. Your host will introduce you to three people.</p></div><button class="btn s mt" data-a="unrsvp:${id}">I can’t make it</button>`}
+ if(t==='tix'){const e=EVENTS.find(x=>x.id===id),tk=S.rsvp.find(x=>x.id===id);if(!e||!tk)return '';return `${close}<div class="ctr"><span class="k">Your ticket</span><h1 class="mt1">${e.n}</h1><p class="mu mt1">${esc(rest(e.rid).n)} · ${dl(evTime(e))}</p><div class="tear"></div><div class="qr">${qrSvg(ticket(e,tk.code))}</div><p class="sm">Ticket <b class="gold">${tk.code}</b> · ${tk.amt?money(tk.amt)+' paid':'Included with '+tierOf(S.me.tier).n}</p><p class="sm mt1">Show this at the door. Your host will introduce you to three people.</p></div><button class="btn s mt" data-a="unrsvp:${id}">I can’t make it</button>`}
  return ''}
 function act6(k,id,x){switch(k){
  case'tier':if(S.sheet&&S.sheet.t==='tiers'){S.sheet.k=id;renderSheet()}else{S.tier0=id;render()}return 1;
@@ -1687,7 +1748,7 @@ function act6(k,id,x){switch(k){
  case'deck-print':window.print();return 1;
  }return 0}
 
-/* ---------- V0.6.3: calendar date picker with shared availability ---------- */
+/* ---------- V0.7: calendar date picker with shared availability ---------- */
 const SLOTS=dk=>dk?[20,20.5,21,21.5,22,22.5]:[17.5,18,18.5,19,19.5,20,20.5,21];
 const dayStart=t=>{const x=new Date(t);x.setHours(0,0,0,0);return x.getTime()};
 const atH=(day,h)=>{const x=new Date(day);x.setHours(Math.floor(h),Math.round(h%1*60),0,0);return x.getTime()};
@@ -1744,6 +1805,91 @@ function act7(k,id,x){const z=S.sheet;if(!k.startsWith('cal-')||!z)return 0;cons
  case'cal-chat':{const g={};z.picks.slice().sort((a,b)=>a-b).slice(0,6).forEach(t=>{const k=new Date(t).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});(g[k]=g[k]||[]).push(tm(t))}),ts=Object.entries(g).map(([k,v])=>`${k} at ${v.length>1?v.slice(0,-1).join(', ')+' or '+v[v.length-1]:v[0]}`),txt=`I’m free ${ts.length>1?ts.slice(0,-1).join('; ')+'; or '+ts[ts.length-1]:ts[0]}. Any of those work for you?`;
   S.sheet=null;S.tab='matches';S.chat=mid;render();send(txt);return 1}
  }return 0}
+
+/* ---------- V0.7: feel (sound, haptics, motion) ---------- */
+const FX={ac:null,bus:null,wet:null,last:{},key:'',t0:0,cls:'',n:{},nb:null,sw:null,ct:0,rg:0};
+const fxOn=()=>!S||S.fx!==0;
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function actx(){if(!fxOn())return null;try{if(!FX.ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
+  const a=new C();FX.ac=a;const comp=a.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=4;FX.bus=a.createGain();FX.bus.gain.value=.6;
+  const dl=a.createDelay(),fb=a.createGain(),lp=a.createBiquadFilter();dl.delayTime.value=.13;fb.gain.value=.24;lp.type='lowpass';lp.frequency.value=3000;FX.wet=a.createGain();FX.wet.gain.value=.32;
+  FX.bus.connect(comp);FX.wet.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(comp);comp.connect(a.destination)}
+ if(FX.ac.state==='suspended')FX.ac.resume();return FX.ac}catch(e){return null}}
+function tone(f,t,d,v,type='sine',o={}){const a=FX.ac,os=a.createOscillator(),g=a.createGain();os.type=type;os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+(o.gl||d));
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+(o.at||.006));g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(g);g.connect(FX.bus);if(o.wet)g.connect(FX.wet);os.start(t);os.stop(t+d+.05)}
+function bell(f,t,d,v){[[1,1],[2,.32],[3.01,.16],[4.2,.07]].forEach(([r,k])=>tone(f*r,t,d/(r*.7+.3),v*k,'sine',{wet:1,at:.003}))}
+function hiss(t,d,v,f,q=1,type='bandpass'){const a=FX.ac,n=Math.max(1,Math.floor(a.sampleRate*d)),b=a.createBuffer(1,n,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n);
+ const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=b;fl.type=type;fl.frequency.value=f;fl.Q.value=q;g.gain.value=v;s.connect(fl);fl.connect(g);g.connect(FX.bus);s.start(t)}
+// D major: D5 587, F#5 740, A5 880, D6 1175
+const SND={
+ tab:t=>tone(1500,t,.035,.035),
+ sel:t=>tone(1320,t,.05,.05,'triangle'),
+ swipe:t=>tone(1400,t,.025,.035),
+ send:t=>{tone(520,t,.13,.11,'sine',{to:1040,gl:.09});hiss(t,.08,.05,3200,.7,'highpass')},
+ recv:t=>{bell(1175,t,.5,.06);bell(880,t+.09,.6,.05)},
+ like:t=>{tone(587,t,.25,.11,'triangle');tone(880,t+.05,.32,.07,'sine',{wet:1})},
+ pass:t=>tone(330,t,.18,.05,'sine',{to:220,gl:.16}),
+ match:t=>{[587,740,880,1175].forEach((f,i)=>bell(f,t+i*.085,1.4,.1));bell(1760,t+.42,1.6,.045);tone(147,t,.9,.1);tone(110,t+.62,.28,.2,'sine',{to:70,gl:.25});hiss(t+.6,.05,.12,900,1)},
+ pay:t=>{[1568,2093,1760,2637,2349].forEach((f,i)=>bell(f,t+i*.05+Math.random()*.01,.5,.045));[294,370,440].forEach(f=>tone(f,t+.3,1.1,.065,'triangle',{wet:1,at:.02}));bell(1175,t+.32,1.6,.075)},
+ seal:t=>{hiss(t,.07,.4,1800,1.2);hiss(t+.02,.05,.25,600,1);tone(95,t,.2,.22,'sine',{to:60,gl:.18});[587,880,1175,1480].forEach((f,i)=>bell(f,t+.35+i*.07,1.4,.065))},
+ checkin:t=>{bell(1319,t+.5,.9,.09);bell(1760,t+.56,.9,.06);let x=t+.78,g=.11;for(let i=0;i<8;i++){tone(2600,x,.02,.03*(1-i/9));x+=g;g*=.8}},
+ spark:t=>{[440,587,740,880,1175].forEach((f,i)=>tone(f,t+i*.045,.35,.055,'triangle',{wet:1}));hiss(t,.4,.04,2400,.6,'highpass')},
+ notify:t=>bell(1568,t,.7,.06),
+ warn:t=>{tone(392,t,.22,.08,'triangle');tone(311,t+.14,.3,.08,'triangle')},
+ ring:t=>[0,.16,.5,.66].forEach((d,i)=>bell(i%2?1319:1047,t+d,.35,.07)),
+ together:t=>[294,440,587,740,880,1175].forEach((f,i)=>bell(f,t+i*.12,2,.065)),
+ auth:t=>tone(880,t,.08,.04,'sine',{to:1320,gl:.07})};
+function sfx(n){const a=actx();if(!a||!SND[n])return;const c=a.currentTime;if(FX.last[n]&&c-FX.last[n]<.06)return;FX.last[n]=c;try{SND[n](c+.01)}catch(e){}}
+// haptics: vibration where the browser allows it; on recent iPhones, a hidden system switch gives a light tap
+const HAP={sel:5,light:8,med:14,heavy:24,success:[12,60,18],warn:[28,50,28],match:[18,40,18,40,36]};
+function iosTap(n){if(!/iP(hone|ad|od)/.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)))return;try{
+ if(!FX.sw){const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-300px;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none';l.append(i);document.body.append(l);FX.sw=l}
+ const ae=document.activeElement;FX.sw.click();for(let k=1;k<n;k++)setTimeout(()=>FX.sw.click(),k*90);if(ae&&ae!==document.body&&document.activeElement!==ae)ae.focus({preventScroll:true})}catch(e){}}
+function hap(k){if(!fxOn())return;const p=typeof k==='string'?(HAP[k]??8):k;try{if(navigator.vibrate){navigator.vibrate(p);return}}catch(e){}iosTap(Array.isArray(p)?Math.ceil(p.length/2):1)}
+// big moments get their own sound and haptic
+function countUp(root){if(!root||RM())return;root.querySelectorAll('[data-up]').forEach(el=>{const v=+el.dataset.up,pre=el.textContent.trim().startsWith('+')?'+':'',d0=+(el.dataset.dl||0);el.textContent=pre+money(0);
+ setTimeout(()=>{const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=pre+money(Math.round(v*e));if(k<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)},d0)})}
+function moment(z){const t=z.t;
+ if(t==='match'){sfx('match');hap('match')}
+ else if(t==='checked'){sfx('checkin');hap('success')}
+ else if(t==='together'){sfx('together');hap('success')}
+ else if(t==='call'&&z.st==='ring')sfx('ring');
+ else if(['nudge','noshow','suspended','ghosted'].includes(t)){sfx('warn');hap('warn')}
+ countUp($('layer'))}
+const MOM={match:'moment mo-match',checked:'mo-checkin',rcpt:'mo-rcpt',tix:'mo-tix',together:'mo-tog'};
+const mcard=b=>{const n=(b&&b.item||'Royal membership').replace(/ membership$/,'');return `<div class="mcd"><div class="mcd-in"><div class="row sp"><span class="mcd-logo">${ic('crown')}ROYALTY</span><span class="mcd-tier">${esc(n)}</span></div><div class="mcd-chip"></div><div><div class="mcd-name">${esc(S.me.name||'Member')}</div><div class="row sp mcd-ft"><span>MEMBER SINCE ${new Date(b?b.t:now()).getFullYear()}</span><span>No. ${hash(S.me.name||'a')%9000+1000}</span></div></div><i class="mcd-sheen"></i></div></div>`};
+function matchMoment(id){const p=P[id],dk=isPlay(id),mm=M(id),c=R().credit;
+ return `<div class="mx" id="burst"><span class="k">${dk?'After Dark':'A royal match'}</span>
+ <div class="mx-cards"><div class="mx-c l">${S.me.photo?`<img src="${esc(S.me.photo)}" alt="Your photo">`:`<span class="mx-mono">${esc((S.me.name||'A')[0].toUpperCase())}</span>`}</div><div class="mx-c r">${portrait(p.look,'full')}</div><div class="mx-seal">${ic('crown')}</div></div>
+ <h1 class="mx-h">${dk?'It’s mutual.':'It’s a match.'}</h1>
+ <p class="mu mt1 mx-p">${dk?`You both said yes, and your boundaries overlap: <b class="gold">${esc((mm&&mm.shared||[]).join(' · '))}</b>. Photos are unlocked.`:`You and ${p.n} both said yes.`}</p>
+ <div class="mx-credit"><span class="k">${dk?'Drinks':'Date'} credit together</span><b data-up="${c*2}" data-dl="700">${money(c*2)}</b><span class="sm">$${c} from you, $${c} from ${p.n}. Reply within ${R().win} hours to keep yours.</span></div>
+ <div class="stack mt mx-b"><button class="btn" data-a="chat:${id}">Say hello</button><button class="btn s" data-a="close">Keep discovering</button></div></div>`}
+function actFX(k){if(k!=='fx-tog')return 0;S.fx=fxOn()?0:1;if(fxOn()){sfx('like');hap('light')}render();toast(fxOn()?'Sound and haptics on':'Sound and haptics off');return 1}
+// wrap core actions
+{const _rs=renderSheet;renderSheet=function(){const l=$('layer');
+  if(!S.sheet&&shown&&!RM()&&l&&l.querySelector('.sheet,.call')){shown=null;l.className='layer out';clearTimeout(FX.ct);FX.ct=setTimeout(()=>{if(!S.sheet&&l.classList.contains('out')){l.className='layer';l.innerHTML=''}},200);return}
+  const prev=shown;_rs();if(S.sheet&&!(prev&&prev.t===S.sheet.t&&prev.id===S.sheet.id))moment(S.sheet)}}
+{const TABI={discover:0,matches:1,dates:2,wallet:3,profile:4};const _sc=renderScreen;renderScreen=function(){_sc();try{
+  const k=[S.role,S.stage,S.mode,S.tab,S.chat||''].join('|');
+  if(FX.key&&k!==FX.key&&!RM()){const [,s0,m0,t0,c0]=FX.key.split('|');let c='';
+   if(s0!==S.stage)c='tx-r';else if(m0!==S.mode)c='tx-z';else if(c0!==(S.chat||''))c=S.chat?'tx-r':'tx-l';else if(t0!==S.tab)c=(TABI[S.tab]??0)>(TABI[t0]??0)?'tx-rs':'tx-ls';
+   if(c){FX.cls=c;FX.t0=performance.now()}}
+  FX.key=k;
+  if(FX.cls){const el=performance.now()-FX.t0;if(el<420){const tg=$('main')||$('screen').firstElementChild;if(tg){tg.classList.add(FX.cls);tg.style.animationDelay=(-el)+'ms'}}else FX.cls=''}
+  const ms=$('msgs');if(ms&&S.chat){const bs=[...ms.querySelectorAll('.b:not(.typing)')],n=bs.length,pk=S.chat;
+   if(FX.n[pk]!=null&&n>FX.n[pk]&&!RM())FX.nb={pk,i:n-1,t0:performance.now()};FX.n[pk]=n;
+   if(FX.nb&&FX.nb.pk===pk){const el=performance.now()-FX.nb.t0,b=bs[FX.nb.i];if(el<400&&b){b.classList.add(b.classList.contains('me')?'nb-me':'nb-them');b.style.animationDelay=(-el)+'ms'}else if(el>=400)FX.nb=null}}
+ }catch(e){}}}
+{const _f=fling;fling=function(dir){sfx(dir>0?'like':'pass');hap(dir>0?'med':'light');_f(dir)}}
+{const _s=send;send=function(t,f){const m=M(S.chat),n=m?m.msgs.length:0;const r=_s(t,f);const m2=M(S.chat);if(m2&&m2.msgs.length>n){sfx('send');hap('light')}return r}}
+{const _p=payDone;payDone=function(z){_p(z);sfx('pay');hap('success')}}
+document.addEventListener('pointerdown',()=>{actx()},{capture:true,passive:true});
+{const SEL=new Set(['tab','dtab','crm-tab','seg','mtag','cal-day','cal-slot','cal-mo','qz','rtag','tier','felt','tonight','r-tog','mode']),NOGEN=new Set(['like','pass','fx-tog','pitch-go']);
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.a.split(':')[0];if(NOGEN.has(k))return;
+  if(k==='pay-go'){sfx('auth');hap('med');return}
+  if(SEL.has(k)){hap('sel');sfx(k==='tab'||k==='dtab'||k==='crm-tab'?'tab':'sel');return}
+  if(b.classList.contains('btn')||b.classList.contains('ib')||b.classList.contains('cb')||b.classList.contains('wax'))hap('light')},true)}
 
 /* ---------- boot ---------- */
 function start(d){let saved=d&&d.v===1?d:null;if(!saved){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1)saved=j}catch(e){}}
