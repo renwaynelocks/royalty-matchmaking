@@ -423,7 +423,7 @@ label.tgc{position:relative;cursor:pointer;display:inline-flex;align-items:cente
 @media print{@page{size:landscape;margin:0}body *{visibility:hidden}#deck6,#deck6 *{visibility:visible}#deck6{position:absolute;inset:0;display:block;background:#090806;-webkit-print-color-adjust:exact;print-color-adjust:exact}#deck6 .dbar,#deck6 .dnav{display:none}#deck6 .dstage{display:block;padding:0}#deck6 .sl{display:flex!important;width:100%;height:100vh;aspect-ratio:auto;border-radius:0;border:0;break-after:page}#deck6 .op{width:100%;border:0}}
 @media(prefers-reduced-motion:reduce){.fid{animation:none}.notif{transition:none}}
 
-/* V0.7 calendar */
+/* V0.8 calendar */
 .cal{border:1px solid var(--ln2);border-radius:18px;padding:10px 10px 12px;background:var(--p1)}
 .calh b{font:600 20px var(--serif)}.calh .ib:disabled{opacity:.3}
 .cgw,.cgd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
@@ -446,7 +446,7 @@ label.tgc{position:relative;cursor:pointer;display:inline-flex;align-items:cente
 .sug:has(input:checked){border-color:var(--g);background:linear-gradient(160deg,rgba(214,178,94,.14),rgba(214,178,94,.02))}
 .sug input{accent-color:var(--g);width:20px;height:20px;flex:none}
 @media(max-width:360px){.slots{grid-template-columns:repeat(3,1fr)}}
-/* V0.7 feel */
+/* V0.8 feel */
 html,body{overscroll-behavior:none}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable],#crm,#deck6{-webkit-user-select:text;user-select:text}
@@ -508,6 +508,15 @@ img,svg{-webkit-user-drag:none}
 @keyframes cdrop{0%{transform:translateY(-170px) rotateY(0);opacity:0}30%{opacity:1}62%{transform:translateY(0) rotateY(1080deg)}76%{transform:translateY(-14px) rotateY(1080deg)}100%{transform:translateY(0) rotateY(1080deg)}}
 .mo-tog .pair{animation:mxT .6s both}
 @media(prefers-reduced-motion:reduce){.tx-r,.tx-l,.tx-rs,.tx-ls,.tx-z,.nb-me,.nb-them,.mx *,.mcd-in,.mcd-sheen,.mo-rcpt .payl,.mo-checkin .coin{animation:none!important}}
+/* V0.8 location */
+.pill.gp{background:linear-gradient(120deg,#f3dba3,#c9a05a);color:#1a1206;border-color:#f0d08f;font-weight:800;animation:gpl 2.4s ease-in-out 3}
+@keyframes gpl{50%{box-shadow:0 0 0 6px #d9b56c26}}
+.fmap{display:block;width:100%;height:auto;background:radial-gradient(circle at 50% 50%,#1d1810,#100e0a);border:1px solid var(--ln);border-radius:14px}
+.fmap .fv{fill:#6d5a37}.fmap .fl1,.fmap .fl2{stroke:#d9b56c;stroke-width:1.5;stroke-dasharray:4 4}.fmap .fl2{stroke:#aaa190}
+.fmap .fh{fill:none;stroke:#f3dba3;stroke-width:1.2;stroke-dasharray:3 3}.fmap .fhc{fill:#f3dba3}
+.fmap .fpk{fill:#f3dba3;stroke:#1a1206;stroke-width:2}.fmap .fme{fill:#d9b56c}.fmap .fth{fill:#e8e0d0}
+.fmap .ft{font:600 10px var(--sans);fill:#cfc6b4;text-anchor:middle}.fmap .ft.g{fill:#f3dba3}
+.pill.gp,.pill[data-a=geo-set]{min-height:30px;padding:4px 11px;font-size:13px}
 </style>
 </head>
 <body>
@@ -813,7 +822,7 @@ const ciText=d=>`ROYALTY MATCHMAKING CHECK-IN\n${S.me.name} + ${P[d.mid].n}\n${r
 /* ---------- views: onboarding ---------- */
 function welcome(){
  const ids=S.me.seek==='m'?['marcus','daniel','theo']:['isabella','sofia','amara'];
- return `<div class="ob" style="position:relative"><span class="ver" aria-label="Version 0.7">V0.7</span>
+ return `<div class="ob" style="position:relative"><span class="ver" aria-label="Version 0.8">V0.8</span>
  <div class="row" style="justify-content:center;margin-top:6px"><svg class="i crown" viewBox="0 0 24 24">${IC.crown}</svg><div class="logo" style="flex:none"><div><b>ROYALTY</b><small>MATCHMAKING</small></div></div></div>
  <div class="fan">${ids.map((id,i)=>`<div class="pc" style="transform:translateX(-50%) translateX(${(i-1)*92}px) rotate(${(i-1)*9}deg) translateY(${i===1?-8:14}px);z-index:${i===1?2:1}">${portrait(P[id].look,'full')}</div>`).join('')}
  <div class="seal">${ic('crown','style="stroke-width:1.9"')}</div></div>
@@ -879,15 +888,15 @@ function discover(){
   :`<h1>That’s everyone</h1><div class="empty"><svg class="i crown" viewBox="0 0 24 24">${IC.crown}</svg><h3>You’ve seen every member nearby</h3><p class="sm">Quality over quantity. Check your matches or revisit people you passed.${hid()?` ${hid()} hidden by your dealbreaker.`:''}</p><button class="btn" data-a="recycle">Revisit passed profiles</button></div>`;
  const id=q[0],p=P[id],nx=q[1]?P[q[1]]:null,sc=S.sc||0,rp=relia(id),cp=compat(id),bl=dk&&S.play.discreet,sh=dk?shared(id):[];
  const top=dk?`<div class="row sp"><div><span class="k">After Dark · ${q.length} nearby</span><h1 style="font-size:32px">Keep it easy</h1></div><button class="pill ${S.tonight?'':'n'}" data-a="tonight" aria-pressed="${S.tonight?'true':'false'}">${S.tonight?'<i class="pulse"></i>':ic('moon','style="width:15px;height:15px"')}Tonight</button></div>`
-  :`<div class="row sp"><div><span class="k">Curated by shared values</span><h1 style="font-size:32px">Meet with intention</h1></div><span class="pill n">${q.length} nearby</span></div>`;
+  :`<div class="row sp" style="align-items:center;gap:8px"><span class="k">Curated by shared values</span>${locPill()}</div><h1 style="font-size:32px;margin-top:2px">Meet with intention</h1>`;
  const chips=dk?p.tags.map(t=>`<span class="glass ${sh.includes(t)?'hi':''}">${sh.includes(t)?ic('check','style="width:13px;height:13px;stroke-width:3"'):''}${t}</span>`).join('')
   :[`<span class="glass hi">${cp.pct}% match</span>`,...[cp.why[0]||p.tags[0],rp.show===100?'100% show-up':rp.reply<20?'Replies fast':''].filter(Boolean).map(t=>`<span class="glass">${t}</span>`)].join('');
  return `${top}
  <div class="deck">${nx?`<div class="pcard back ${bl?'blur':''}" aria-hidden="true">${portrait(nx.look,'full')}</div>`:''}
  <div class="pcard ${bl?'blur':''}" id="topcard" data-id="${id}" aria-label="${p.n}, photo ${sc+1} of 3. Tap the sides for more photos.">${portrait(p.look,'full',sc)}${bl?`<div class="veil">${ic('lock')}<b>Discreet mode</b><span>Photos unlock on a mutual match</span></div>`:''}<div class="gdots" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i===sc?'on':''}"></i>`).join('')}</div>
  <span class="stamp l" id="st-l">${dk?'INTO IT':'CONNECT'}</span><span class="stamp p" id="st-p">PASS</span>
- <div class="ptop"><span class="glass">${ic('shield','style="width:15px;height:15px"')}${dk?'Verified':'Face verified'}</span>${!dk&&S.me.tier==='plus'&&q[0]===id?`<span class="glass hi">${ic('spark','style="width:15px;height:15px"')}${MM}’s pick</span>`:''}${dk&&p.tonight?`<span class="glass"><i class="pulse"></i>Out tonight</span>`:`<span class="glass">${ic('pin','style="width:15px;height:15px"')}${p.mi} mi</span>`}</div>
- <div class="pbot"><h2>${bl?p.n[0]+'.':p.n}, ${p.a}${p.pro?` <small class="pro">${p.pro}</small>`:''}</h2><p>${p.job} · ${p.loc}</p>${sc===0?`<p class="pbio">${p.bio}</p>`:`<p class="pbio">“${p.pr[sc-1][1]}”</p>`}<div class="chips mt1">${chips}</div></div></div></div>
+ <div class="ptop"><span class="glass">${ic('shield','style="width:15px;height:15px"')}${dk?'Verified':'Face verified'}</span>${!dk&&S.me.tier==='plus'&&q[0]===id?`<span class="glass hi">${ic('spark','style="width:15px;height:15px"')}${MM}’s pick</span>`:''}${dk&&p.tonight?`<span class="glass"><i class="pulse"></i>Out tonight</span>`:''}</div>
+ <div class="pbot"><h2>${bl?p.n[0]+'.':p.n}, ${p.a}${p.pro?` <small class="pro">${p.pro}</small>`:''}</h2><p>${p.job} · ${esc(city())}</p>${sc===0?`<p class="pbio">${p.bio}</p>`:`<p class="pbio">“${p.pr[sc-1][1]}”</p>`}<div class="chips mt1">${chips}</div></div></div></div>
  <div class="acts"><button class="cb" data-a="pass" aria-label="Pass">${ic('x')}</button><button class="cb like" data-a="like" aria-label="Connect">${ic('heart')}</button><button class="cb" data-a="profile:${id}" aria-label="View profile">${ic('info')}</button></div>
  <p class="sm ctr mt">${dk?(S.play.bounds.length?'Shared boundaries are highlighted. No overlap, no match.':'Set your boundaries in Profile to start matching.'):'Swipe or tap. A match is the beginning, not the destination.'+(hid()?` ${hid()} hidden by your dealbreaker.`:'')}</p>`}
 function status(m){
@@ -948,11 +957,10 @@ function dates(){
  <p class="sm ctr mt">Your invitation arrives in</p><div class="cd" data-cd="${d.time-R().reveal*MIN}">${hms(d.time-R().reveal*MIN-now())}</div>
  <p class="sm ctr mt1">Chosen by the concierge. Dress: ${d.kind==='drinks'?'evening':'smart casual'}.</p><button class="btn s mt" data-a="ffwd:${d.id}">${ic('ff','style="width:18px;height:18px"')}Demo: skip to the reveal</button>${chg}${safe}</div>`;
  if(!d.opened)return `<div class="card ctr"><span class="k">${w} with ${p.n}</span><h2 class="mt1">Your invitation has arrived</h2><p class="sm">${dl(d.time)}</p>
- <div class="env" id="env-${d.id}"><div class="env-in"><div class="env-letter"><span class="k">You’re expected at</span><b>${esc(r.n)}</b><span class="sm">${esc(r.area)} · ${tm(d.time)}</span></div><div class="env-pocket"></div><div class="env-flap"></div></div><button class="wax" data-a="open-env:${d.id}" aria-label="Break the seal and reveal the venue">${ic('crown')}</button></div>
+ <div class="env" id="env-${d.id}"><div class="env-in"><div class="env-letter"><span class="k">You’re expected at</span><b>${esc(r.n)}</b><span class="sm">${esc(city())} · ${tm(d.time)}</span></div><div class="env-pocket"></div><div class="env-flap"></div></div><button class="wax" data-a="open-env:${d.id}" aria-label="Break the seal and reveal the venue">${ic('crown')}</button></div>
  <p class="sm mt1">Tap the seal to open</p></div>`;
- return `<div class="card pop">${tableArt(1)}<div class="row sp"><span class="k">${w} with ${p.n}</span><span class="pill">Revealed</span></div><h2 class="mt1">${esc(r.n)}</h2><p class="sm">${esc(r.c)} · ${esc(r.addr)}, ${esc(r.area)}</p>${fit}
- <div class="route"><span class="pt"></span><span class="sm">${esc(d.area)}</span><span class="ln"></span><b>${eta} min</b><span class="ln"></span><span class="pt"></span></div>
- <p class="sm mt1">Leave by ${tm(d.time-(eta+5)*MIN)} to arrive on time for ${tm(d.time)}. Simulated route.</p>
+ return `<div class="card pop">${tableArt(1)}<div class="row sp"><span class="k">${w} with ${p.n}</span><span class="pill">Revealed</span></div><h2 class="mt1">${esc(r.n)}</h2><p class="sm">${esc(r.c)} · ${esc(r.addr)}, ${esc(city())}</p>${fit}
+ ${(()=>{const f=fair(d.rid,d.mid);return `<div class="route"><span class="pt"></span><span class="sm">You</span><span class="ln"></span><b>${f.a} min</b><span class="ln"></span><span class="pt"></span></div><p class="sm mt1">About ${f.a} min for you and ${f.b} min for ${p.n}, picked near your halfway point. Leave by ${tm(d.time-(f.a+5)*MIN)} to arrive on time.</p><a class="btn s sm mt1" style="display:inline-flex" href="${mapsUrl(d.rid)}" target="_blank" rel="noopener">${ic('pin','style="width:16px;height:16px"')}Directions</a>`})()}
  <div class="row sp mt"><span class="sm">Credit at the table</span><b class="gold" style="font-size:20px">${money(m.mine+m.theirs)}</b></div>
  ${r.perk?`<p class="sm mt1">${ic('crown','style="width:15px;height:15px;vertical-align:-3px;color:var(--g)"')} Royalty perk: ${esc(r.perk)}</p>`:''}${d.late?`<div class="note mt1">You told ${p.n} you’re running ${d.late} minutes late. The table is held.</div>`:''}
  <button class="btn mt" data-a="qr:${d.id}">${ic('qr')}Check in at the table</button>${chg}${safe}</div>`}).join('')}</div>`
@@ -977,7 +985,7 @@ function myRep(){const gh=S.matches.filter(x=>x.st==='ghosted'&&x.by==='me').len
 function profile(){
  const m=S.me,rp=myRep(),on=!!R().dark;
  return `<span class="k">Your membership</span><h1>Profile</h1>
- <div class="card mt"><div class="row">${av('me','" style="width:72px;height:72px')}<div class="g" style="flex:1"><h2>${esc(m.name)}, ${m.age}</h2><p class="sm">${esc(m.area)} · ${esc(m.intent)}</p></div></div>
+ <div class="card mt"><div class="row">${av('me','" style="width:72px;height:72px')}<div class="g" style="flex:1"><h2>${esc(m.name)}, ${m.age}</h2><p class="sm">${esc(city())} · ${esc(m.intent)}</p></div></div>
  <div class="chips mt">${m.verified?`<span class="pill ok">${ic('shield','style="width:15px;height:15px"')}Face verified</span>`:`<button class="pill r" data-a="reverify">Not verified · verify now</button>`}${m.idv?`<span class="pill ok">${ic('check','style="width:15px;height:15px"')}ID verified</span>`:`<button class="pill" data-a="idv">Verify ID</button>`}${m.height?`<span class="pill n">${esc(m.height)} · private</span>`:''}</div>
  <div class="row mt"><button class="btn s" data-a="edit">${ic('edit','style="width:18px;height:18px"')}Edit profile</button><button class="btn s" data-a="vedit">${ic('heart','style="width:18px;height:18px"')}Edit values</button></div></div>
  <div class="card mt"><div class="row sp"><h3>Your reputation</h3><span class="pill ${rp.score>=80?'ok':rp.score>=50?'':'r'}">${rp.score} / 100</span></div><p class="sm mt1">Matches see your badges. Showing up and replying keeps them.</p>
@@ -995,11 +1003,12 @@ function profile(){
  <div class="card mt"><h3>Live features</h3>
  <div class="tog"><span style="color:var(--g)">${ic('spark')}</span><span class="g" style="flex:1"><b>AI matches, wingman and concierge</b><span class="sm" style="display:block">${AI?(aiOn()?'On: written live by Claude':'Off: scripted replies'):'Scripted here. Open the Claude link for live AI.'}</span></span>${AI?`<button class="btn sm ${aiOn()?'':'s'}" data-a="ai-toggle">${aiOn()?'On':'Off'}</button>`:''}</div>
  <div class="tog"><span style="color:var(--g)">${ic('phone')}</span><span class="g" style="flex:1"><b>Two-phone live mode</b><span class="sm" style="display:block">${ROOM?(memberPeer()||LIVE.peers.some(x=>!x.sameTab)?'Another device is connected':'Open this page on a second device, then make it the match'):'Needs the Claude link open on two devices'}</span></span>${ROOM?`<button class="btn sm s" data-a="role:match">Be the match</button>`:''}</div>
+ <div class="tog"><span style="color:var(--g)">${ic('pin')}</span><span class="g" style="flex:1"><b>Location · ${esc(city())}</b><span class="sm" style="display:block">${geoLabel()}. Matches only see your city</span></span><button class="btn sm s" data-a="geo-set">Change</button></div>
  <div class="tog"><span style="color:var(--g)">${ic('vol')}</span><span class="g" style="flex:1"><b>Sound and haptics</b><span class="sm" style="display:block">Royal chimes for matches, payments and messages. Vibration on Android and recent iPhones</span></span><button class="btn sm ${fxOn()?'':'s'}" data-a="fx-tog">${fxOn()?'On':'Off'}</button></div>
  <div class="tog"><span style="color:var(--g)">${ic('bell')}</span><span class="g" style="flex:1"><b>Notifications</b><span class="sm" style="display:block">Replies, invitations and safety check-ins</span></span><button class="btn sm s" data-a="notes-demo">Preview</button></div>
  <div class="tog"><span style="color:var(--g)">${ic('mic')}</span><span class="g" style="flex:1"><b>Voice typing</b><span class="sm" style="display:block">${DICT?'Tap the mic in any chat':'Available in Chrome and the Claude desktop app'}</span></span></div></div>
  <div class="stack mt"><button class="btn s only-narrow" data-a="crm-open">${ic('console','style="width:18px;height:18px"')}Open founder console</button><button class="btn d" data-a="reset">${ic('reset','style="width:18px;height:18px"')}Reset demo</button></div>
- <p class="sm ctr mt">Royalty Matchmaking · prototype V0.7</p>`}
+ <p class="sm ctr mt">Royalty Matchmaking · prototype V0.8</p>`}
 
 /* ---------- sheets ---------- */
 function sheet(){
@@ -1007,7 +1016,7 @@ function sheet(){
  const close=`<button class="ib x" data-a="close" aria-label="Close">${ic('x')}</button>`;
  let b='';
  if(t==='match')b=matchMoment(id);
- if(t==='profile'){const p=P[id],rp=relia(id),bl=isPlay(id)&&S.play.discreet&&!M(id);b=`${close}<div class="newrow" style="gap:10px">${[0,1,2].map(i=>`<div class="${bl?'pblur':''}" style="flex:none;width:78%;height:320px;border-radius:20px;overflow:hidden;position:relative;scroll-snap-align:start">${portrait(p.look,'full',i)}<span class="glass" style="position:absolute;left:10px;bottom:10px">${SCN[i]}</span></div>`).join('')}</div><h1 class="mt">${bl?p.n[0]+'.':p.n}, ${p.a}</h1><p class="mu">${p.job} · ${p.loc} · ${p.mi} mi</p><div class="chips mt1"><span class="chip hi">${rp.show}% show-up</span>${rp.reply<20?'<span class="chip hi">Replies fast</span>':`<span class="chip">Replies in ~${rp.reply} min</span>`}${p.tonight?'<span class="chip hi">Out tonight</span>':''}${p.pro?`<span class="chip">${p.pro}</span>`:''}</div><p class="mt">${p.bio}</p>${isPlay(id)?'':whyCard(id)}
+ if(t==='profile'){const p=P[id],rp=relia(id),bl=isPlay(id)&&S.play.discreet&&!M(id);b=`${close}<div class="newrow" style="gap:10px">${[0,1,2].map(i=>`<div class="${bl?'pblur':''}" style="flex:none;width:78%;height:320px;border-radius:20px;overflow:hidden;position:relative;scroll-snap-align:start">${portrait(p.look,'full',i)}<span class="glass" style="position:absolute;left:10px;bottom:10px">${SCN[i]}</span></div>`).join('')}</div><h1 class="mt">${bl?p.n[0]+'.':p.n}, ${p.a}</h1><p class="mu">${p.job} · ${esc(city())}</p><div class="chips mt1"><span class="chip hi">${rp.show}% show-up</span>${rp.reply<20?'<span class="chip hi">Replies fast</span>':`<span class="chip">Replies in ~${rp.reply} min</span>`}${p.tonight?'<span class="chip hi">Out tonight</span>':''}${p.pro?`<span class="chip">${p.pro}</span>`:''}</div><p class="mt">${p.bio}</p>${isPlay(id)?'':whyCard(id)}
  ${p.pr.map(([q,a])=>`<div class="card mt"><span class="k">${q}</span><p style="font:600 22px/1.25 var(--serif);margin-top:6px">${a}</p></div>`).join('')}<div class="chips mt">${p.tags.map(x=>`<span class="chip">${x}</span>`).join('')}</div>
  ${pool()[0]===id?`<div class="row mt2"><button class="btn s" data-a="pass">Pass</button><button class="btn" data-a="like">Connect</button></div>`:''}`}
  if(t==='plan'){const m=M(id),p=P[id],dk=isPlay(id),step=z.step,head=`<span class="k">${ic('spark','style="width:16px;height:16px;vertical-align:-3px"')} ${dk?'After Dark concierge':'Royal concierge'}</span>`;
@@ -1020,7 +1029,7 @@ function sheet(){
   if(step===0){const done=z.ai!=='thinking'&&(z.n||0)>=(z.signals||[]).length,c=done&&z.rk?z.rk[z.ci||0]:null;
    b=`${head}<h1 class="mt1">${c?'We found your table':'Reading the room…'}</h1>${z.ai?`<p class="sm mt1">Claude is weighing your chat and both your picks <span class="aib">AI</span></p>`:''}${z.ai==='thinking'?'<div class="typing"><i></i><i></i><i></i></div>':''}
    <div class="mt">${(z.signals||[]).map((s,i)=>`<div class="chk ${i<(z.n||0)?'on':''}"><span class="dotc">${i<(z.n||0)?ic('check','style="width:15px;height:15px;stroke-width:3"'):''}</span>${esc(s)}</div>`).join('')}</div>
-   ${c?`<div class="fit mt pop"><div class="ring" style="--p:${c.fit}"><b>${c.fit}%</b><span>fit</span></div><div class="g"><b>${esc(c.r.c)} · ${esc(c.r.area)}</b><div class="chips mt1">${(c.got.length?c.got:c.r.tags.slice(0,3)).map(x=>`<span class="chip hi">${esc(x)}</span>`).join('')}</div><p class="sm mt1">The name stays sealed until ${R().reveal} min before</p></div></div>
+   ${c?`<div class="fit mt pop"><div class="ring" style="--p:${c.fit}"><b>${c.fit}%</b><span>fit</span></div><div class="g"><b>${esc(c.r.c)} · halfway pick</b>${c.f?`<span class="sm" style="display:block">About ${c.f.a} min for you · ${c.f.b} for ${esc(P[id].n)}</span>`:''}<div class="chips mt1">${(c.got.length?c.got:c.r.tags.slice(0,3)).map(x=>`<span class="chip hi">${esc(x)}</span>`).join('')}</div><p class="sm mt1">The name stays sealed until ${R().reveal} min before</p></div></div>
    <button class="btn mt" data-a="plan-next">Choose a time</button>${z.rk.length>1?`<button class="btn s mt1" data-a="plan-alt">Show me another option</button>`:''}`:''}`}
   /* step 1 and 'sug' are drawn by sheet7 (calendar) */
   if(step===2)b=`<div class="ctr"><div class="pair">${av('me')}${av(id)}</div><h1>Waiting for ${p.n}…</h1><div class="typing" style="justify-content:center"><i></i><i></i><i></i></div></div>`;
@@ -1082,7 +1091,7 @@ function sheet(){
  <button class="btn">Save</button></form>`}
  if(t==='together'){const p=P[id];b=`<div class="ctr" id="burst" style="position:relative"><span class="k">A royal success</span><div class="pair">${av('me')}${av(id)}</div><h1>Congratulations.</h1><p class="mu mt1">You and ${p.n} are off the market. Your membership is paused at no charge.</p><p class="mt">This is the whole point. We don’t win when you keep swiping.</p><button class="btn mt" data-a="close">Thank you</button></div>`}
  if(t==='reset')b=`${close}<h1>Reset the demo?</h1><p class="mu mt1">Clears matches, messages, dates, strikes, console changes and your profile.</p><div class="stack mt"><button class="btn d" data-a="reset-yes">Reset everything</button><button class="btn s" data-a="close">Cancel</button></div>`;
- b=b||sheet7(z,close)||sheet5(z,close)||sheet6(z,close);
+ b=b||sheetGeo(z)||sheet7(z,close)||sheet5(z,close)||sheet6(z,close);
  return `<div class="shade" data-a="${['scan','wait','nudge'].includes(t)||(t==='idv'&&(z.n||0)<IDV.length)||(t==='plan'&&(z.step===0||z.step===2||z.step===3))?'noop':'close'}"></div><section class="sheet ${t==='play'?'adsheet':''} ${MOM[t]||''}" role="dialog" aria-modal="true"><div class="grab"></div>${b}</section>`}
 
 /* ---------- CRM ---------- */
@@ -1103,7 +1112,7 @@ function crm(){
  <div class="kp"><b>${S.matches.filter(m=>m.sparked).length+23}</b><span class="sm">Chats that reached spark</span></div><div class="kp"><b>${r.dark?38+(S.play.on?1:0):'Off'}</b><span class="sm">After Dark members</span></div>
  <div class="kp"><b>${(()=>{const fe=S.dates.filter(d=>d.felt!=null);return Math.round((96*40+fe.reduce((a,d)=>a+(d.felt?100:0),0))/(40+fe.length))})()}%</b><span class="sm">Felt safe on their date</span></div><div class="kp"><b>${41+S.rsvp.length}</b><span class="sm">Event RSVPs this month · ${money(18*r.event+S.rsvp.reduce((a,x)=>a+x.amt,0))} tickets</span></div><div class="kp"><b>${(()=>{const ok=sum('dat')+live.dat,ns=3+S.dates.filter(d=>d.st==='noshow').length;return Math.round(100*ok/(ok+ns))})()}%</b><span class="sm">Show-up rate</span></div></div>
  <div class="card mt row sp" style="flex-wrap:wrap;gap:10px"><span class="g" style="flex:1;min-width:180px"><b>Investor materials</b><span class="sm" style="display:block">Built from the live numbers on this page. Save either as a PDF.</span></span><button class="btn sm" data-a="deck-open">Investor deck</button><button class="btn sm s" data-a="one-open">Restaurant one-pager</button></div>
- <div class="cgrid">${ue()}<div class="card"><div class="row sp"><h3>Demo checklist</h3><b class="gold">${CK().filter(c=>c[1]).length}/${CK().length}</b></div><p class="sm">Walk an investor through every feature. Ticks itself as you go.</p><div class="ckl mt1">${CK().map(([l,on])=>`<div class="${on?'on':''}"><span class="dotc">${on?ic('check','style="width:13px;height:13px;stroke-width:3"'):''}</span>${l}</div>`).join('')}</div></div>
+ ${fairMap()}<div class="cgrid">${ue()}<div class="card"><div class="row sp"><h3>Demo checklist</h3><b class="gold">${CK().filter(c=>c[1]).length}/${CK().length}</b></div><p class="sm">Walk an investor through every feature. Ticks itself as you go.</p><div class="ckl mt1">${CK().map(([l,on])=>`<div class="${on?'on':''}"><span class="dotc">${on?ic('check','style="width:13px;height:13px;stroke-width:3"'):''}</span>${l}</div>`).join('')}</div></div>
  <div class="card"><h3>Relationship pipeline</h3><p class="sm">Success is measured in couples, not swipes.</p>${funnel.map(([l,v])=>`<div class="hb"><span>${l}</span><span class="t"><i style="width:${v/fmax*100}%"></i></span><b>${v}</b></div>`).join('')}</div>
  <div class="card"><h3>Live activity</h3><div class="feed mt1">${S.log.slice(0,9).map(l=>`<div><time>${tm(l.t)}</time><span>${esc(l.x)}</span></div>`).join('')}</div></div></div>`;
  if(S.crmTab==='members'){const q=S.q.toLowerCase();const rows=[{id:'me',n:S.me.name+' (you)',st:suspended()?'suspended':S.me.member,ver:S.me.verified,str:S.strikes,mat:S.matches.length,dat:live.dat,joined:S.me.joined||Date.now(),me:1},...S.members].filter(m=>!q||m.n.toLowerCase().includes(q));
@@ -1213,7 +1222,7 @@ function memberAct(k,id){const r=R();
  if(k==='m-ver'){m.ver=true;log(`Console: ${m.n} verified`)}render()}
 
 function act(a,el){
- const [k,id,x]=a.split(':');if(actFX(k)||act7(k,id,x)||act5(k,id,x,el)||act6(k,id,x))return;
+ const [k,id,x]=a.split(':');if(actGeo(k)||actFX(k)||act7(k,id,x)||act5(k,id,x,el)||act6(k,id,x))return;
  switch(k){
  case'noop':break;
  case'mic':if(!DICT)break;if(MIC){DICT.stop().catch(()=>{})}else{micBase=($('msg')&&$('msg').value)||'';DICT.start().catch(e=>{if(e&&e.code==='not_granted'){DICT=null;softRender()}})}break;
@@ -1404,14 +1413,14 @@ function moodTags(id){const have=new Set(venues(isPlay(id)).flatMap(r=>r.tags));
 function rank(id,mine){const m=M(id),p=P[id],txt=m.msgs.filter(x=>x.f!=='sys').map(x=>x.x).join(' ').toLowerCase(),theirs=(p.vibe||[]).filter(t=>ALLTAGS.includes(t));
  const W={};mine.forEach(t=>W[t]=(W[t]||0)+1);theirs.forEach(t=>W[t]=(W[t]||0)+1);const tot=Object.values(W).reduce((a,b)=>a+b,0);
  return venues(isPlay(id)).filter(r=>!m.second||!S.dates.some(d=>d.mid===id&&d.st==='checked'&&d.rid===r.id)).map(r=>{let hits=0;try{hits=Math.min(2,(txt.match(new RegExp(r.kw,'g'))||[]).length)}catch(e){}const got=r.tags.filter(t=>W[t]),w=got.reduce((a,t)=>a+W[t],0);
-  const s=w*2+hits*1.5+(r.c===p.fav?1:0)+(r.area===S.me.area?.5:0)+(hash(r.id+id)%10)/100;
+  const f=fair(r.id,id),s=w*2+hits*1.5+(r.c===p.fav?1:0)-f.diff*.12-Math.max(0,f.mx-18)*.08+(hash(r.id+id)%10)/100;
   const fit=Math.min(99,Math.round(58+41*(tot?Math.min(1,(w+hits*.5)/(tot*.9)):(hits?.6:.3))));
-  return {r,s,fit,got,hits}}).sort((a,b)=>b.s-a.s)}
+  return {r,s,fit,got,hits,f}}).map((x,_,L)=>{const lim=Math.max(6,Math.min(...L.map(y=>y.f.diff))+3);if(x.f.diff>lim)x.s-=100;return x}).sort((a,b)=>b.s-a.s)}
 function startPlan(id){const m=M(id),p=P[id],z0=S.sheet||{},mine=(z0.tags||[]).slice();
  const rk=rank(id,mine);if(!rk.length){toast('No active partner venues. Turn one on in the console');return}
  const theirs=(p.vibe||[]).filter(x=>ALLTAGS.includes(x)),both=mine.filter(x=>theirs.includes(x));let words=[];
  try{words=[...new Set(m.msgs.filter(x=>x.f!=='sys').map(x=>x.x).join(' ').toLowerCase().match(new RegExp(rk.map(x=>x.r.kw).join('|'),'g'))||[])].slice(0,3)}catch(e){}
- const signals=[`Read ${m.msgs.filter(x=>x.f!=='sys').length} messages · spark ${spark(m).v}%`,both.length?`You both picked ${both.join(' + ')}`:mine.length?`Your mood: ${mine.slice(0,3).join(', ')}`:`${p.n}’s mood: ${theirs.join(', ')}`,words.length?`Mentioned in chat: ${words.map(w=>'“'+w+'”').join(', ')}`:`${p.n} loves ${p.fav}`,`Weighed ${rk.length} partner venues near you both`];
+ const signals=[`Read ${m.msgs.filter(x=>x.f!=='sys').length} messages · spark ${spark(m).v}%`,both.length?`You both picked ${both.join(' + ')}`:mine.length?`Your mood: ${mine.slice(0,3).join(', ')}`:`${p.n}’s mood: ${theirs.join(', ')}`,words.length?`Mentioned in chat: ${words.map(w=>'“'+w+'”').join(', ')}`:`${p.n} loves ${p.fav}`,`Found your halfway point · weighed ${rk.length} venues near it`];
  const ok=()=>S.sheet&&S.sheet.t==='plan'&&S.sheet.id===id&&S.sheet.step===0;
  const animate=()=>S.sheet.signals.forEach((_,i)=>setTimeout(()=>{if(ok()){S.sheet.n=i+1;renderSheet()}},450+i*600));
  S.sheet={t:'plan',id,step:0,tags:mine,rk,ci:0,signals:aiOn()?[]:signals,n:0,ai:aiOn()?'thinking':null};renderSheet();
@@ -1457,7 +1466,7 @@ function scripted(p,m,t){const n=m.msgs.filter(x=>x.f==='them').length-1,ok=m.sp
  return p.lines[Math.max(0,n-1)%p.lines.length]}
 async function aiText(m,p){
  const dk=isPlay(m.id),ok=m.sparked||spark(m).v>=need(m),convo=m.msgs.filter(x=>x.f!=='sys').slice(-14).map(x=>`${x.f==='me'?S.me.name:p.n}: ${x.x}`).join('\n');
- const prompt=`You are role-playing ${p.n}, ${p.a}, a ${p.job} from ${p.loc}, texting on ${dk?'After Dark, the casual side of Royalty Matchmaking for verified adults who want something with no strings, built on clear boundaries and meeting in public first':'Royalty Matchmaking: an intentional dating app where matches get date credit, an AI concierge books a restaurant, and ghosting is penalized'}.
+ const prompt=`You are role-playing ${p.n}, ${p.a}, a ${p.job} from ${city()}, texting on ${dk?'After Dark, the casual side of Royalty Matchmaking for verified adults who want something with no strings, built on clear boundaries and meeting in public first':'Royalty Matchmaking: an intentional dating app where matches get date credit, an AI concierge books a restaurant, and ghosting is penalized'}.
 Your profile: "${p.bio}" ${p.pr.map(([q,a])=>`${q}: "${a}"`).join(' ')} ${dk?`Your boundaries: ${p.tags.join(', ')}. Boundaries you share with them: ${(m.shared||[]).join(', ')||'none listed'}.`:`Favorite food: ${p.fav}. Interests: ${p.tags.join(', ')}.`}
 You matched with ${S.me.name}, ${S.me.age}${dk?'':`, who is looking for: ${S.me.intent.toLowerCase()}`}.
 
@@ -1477,16 +1486,16 @@ Answer with JSON only: {"reply":"${p.n}'s message text","effort":0, 1 or 2}. "ef
 async function aiPick(m,p,cands,mine,theirs){
  const convo=m.msgs.filter(x=>x.f!=='sys').slice(-20).map(x=>`${x.f==='me'?S.me.name:p.n}: ${x.x}`).join('\n'),dk=isPlay(m.id);
  const prompt=`You are the concierge of Royalty Matchmaking, a premium dating app. Choose ONE partner venue for this couple's ${dk?'first drinks (casual, discreet, public)':'first dinner date'}.
-Shortlist, already filtered by their mood tags (id | name | type | area | tags):
-${cands.map(x=>`${x.r.id} | ${x.r.n} | ${x.r.c} | ${x.r.area} | ${x.r.tags.join(', ')}`).join('\n')}
+Shortlist, already filtered by their mood tags (id | name | type | minutes for ${S.me.name} | minutes for ${p.n} | tags):
+${cands.map(x=>`${x.r.id} | ${x.r.n} | ${x.r.c} | ${x.f?x.f.a:'?'} | ${x.f?x.f.b:'?'} | ${x.r.tags.join(', ')}`).join('\n')}
 
 Mood tags ${S.me.name} picked: ${mine.join(', ')||'none, surprise them'}. Mood tags ${p.n} picked: ${theirs.join(', ')}.
-${S.me.name}, ${S.me.age}, starts from ${S.me.area}. ${p.n}, ${p.a}, ${p.job}, lives in ${p.loc}, bio "${p.bio}".
+Both live in ${city()}. ${S.me.name}, ${S.me.age}. ${p.n}, ${p.a}, ${p.job}, bio "${p.bio}".
 
 Their conversation:
 ${convo}
 
-Weigh the tags they share most, food or drinks they mentioned, the mood of the chat and how close the area is to both.
+Weigh the tags they share most, food or drinks they mentioned, the mood of the chat, and fairness: prefer a venue where neither of them travels much longer than the other.
 Answer with JSON only: {"restaurant":"<one id from the shortlist>","signals":["3 or 4 short observations, at most 9 words each, explaining what you noticed. Do not name the venue."]}`;
  const v=await AI.json(prompt,{modelTier:'quick',cache:false});
  const r=cands.find(x=>x.r.id===String(v&&v.restaurant));
@@ -1517,7 +1526,7 @@ const PITCH=[
 {t:'Every match earns credit',x:'Both say yes: each gets $20 date credit, $40 together, spendable only at partner restaurants.',d(){pmatch('sofia')},v(){S.sheet={t:'match',id:'sofia'}}},
 {t:'Spark before plans',x:'The concierge unlocks only after a real conversation. Spark scores back-and-forth, curiosity and depth, and ignores spam.',d(){const m=M('sofia');PCONV.forEach((x,i)=>m.msgs.push({f:i%2?'them':'me',x,t:now()-30*MIN+i*MIN}));sparkCheck(m);m.sparked=1},v(){S.tab='matches';S.chat='sofia'}},
 {t:'Set the mood',x:'Like a filter in a food app: both people pick a mood, and every partner venue is tagged by the founder.',v(){S.tab='matches';S.chat='sofia';S.sheet={t:'plan',id:'sofia',step:'mood',tags:PTAGS.slice()}}},
-{t:'The AI picks the table',x:'The concierge weighs both picks and the chat, shows a fit score, and keeps the name sealed until 30 minutes before.',v(){S.tab='matches';S.chat='sofia';const rk=rank('sofia',PTAGS);S.sheet={t:'plan',id:'sofia',step:0,tags:PTAGS.slice(),rk,ci:0,ai:null,n:4,signals:['Read '+M('sofia').msgs.filter(x=>x.f!=='sys').length+' messages · spark '+spark(M('sofia')).v+'%','You both picked Romantic','Sofia loves Italian','Weighed '+rk.length+' partner venues near you both']}}},
+{t:'The AI picks the table',x:'The concierge weighs both picks, the chat and where you each are, finds a fair spot near your halfway point, shows a fit score, and keeps the name sealed until 30 minutes before.',v(){S.tab='matches';S.chat='sofia';const rk=rank('sofia',PTAGS);S.sheet={t:'plan',id:'sofia',step:0,tags:PTAGS.slice(),rk,ci:0,ai:null,n:4,signals:['Read '+M('sofia').msgs.filter(x=>x.f!=='sys').length+' messages · spark '+spark(M('sofia')).v+'%','You both picked Romantic','Sofia loves Italian','Weighed '+rk.length+' partner venues near you both']}}},
 {t:'Times that just work',x:'No back-and-forth. Each person taps every time they’re free, sees when the other is free, and the app suggests the best overlap. Or they talk it over in chat.',v(){const rk=rank('sofia',PTAGS),z={t:'plan',id:'sofia',step:1,tags:PTAGS.slice(),rk,ci:0,picks:[]};calInit(z);const fr=[];for(let i=1;i<12&&fr.length<2;i++){const f=freeFor('sofia',dayStart(now())+i*DAY,false);if(f.length)fr.push(f[Math.floor(f.length/2)])}const ex=atH(dayStart(fr[0]||now()+DAY),21);z.picks=[...fr];if(!z.picks.includes(ex))z.picks.push(ex);z.day=dayStart(fr[0]||ex);S.tab='matches';S.sheet=z}},
 {t:'The reveal is a moment',x:'At reveal time a notification arrives, and the invitation comes sealed. Tap the wax seal to open it.',d(){const c=rank('sofia',PTAGS)[0];S.dates.push({id:'dpitch',mid:'sofia',time:now()+20*MIN,area:S.me.area,rid:c.r.id,st:'set',fit:c.fit,tags:c.got,picks:PTAGS.slice(),kind:'dinner'})},v(){S.tab='dates'}},
 {t:'Proof they showed up',x:'Both scan a real QR code. Credit comes off the bill, and the restaurant pays a lead fee for a verified visit.',d(){D('dpitch').opened=1;checkin('dpitch')},v(){S.tab='dates';S.sheet={t:'checked',id:'dpitch'}}},
@@ -1545,7 +1554,7 @@ function noshow(id,who,keep){const d=D(id);if(!d||d.st!=='set')return;const m=M(
 function mkDate(z,time,area){const id=z.id,m=M(id),p=P[id],c=z.rk[z.ci||0],dk=isPlay(id),did='d'+Date.now().toString(36);
  const dn=m.st==='together'?1:0;S.dates.push({id:did,mid:id,time,area:area||S.me.area,rid:c.r.id,st:'set',fit:c.fit,tags:c.got.length?c.got:c.r.tags.slice(0,3),picks:(z.tags||[]).slice(),kind:dk?'drinks':'dinner',dn});
  m.msgs.push({f:'sys',x:`<b>${dn?'Date night':dk?'Drinks':m.second?'Second date':'Dinner'} confirmed</b> · ${dl(time)}. Venue revealed ${R().reveal} min before.`,t:now()});m.last=now();
- log(`${dk?'Drinks':'Date'} planned: ${S.me.name} and ${p.n}, ${dl(time)} · ${c.fit}% fit (venue hidden)`,'date');S.sheet=null;S.tab='dates';S.chat=null;render();toast(dn?`Date night booked. Sealed until ${R().reveal} minutes before`:`${p.n} accepted. It’s a date`)}
+ log(`${dk?'Drinks':'Date'} planned: ${S.me.name} and ${p.n}, ${dl(time)} · ${c.fit}% fit${c.f?` · ${c.f.a} vs ${c.f.b} min, near halfway`:''} (venue hidden)`,'date');S.sheet=null;S.tab='dates';S.chat=null;render();toast(dn?`Date night booked. Sealed until ${R().reveal} minutes before`:`${p.n} accepted. It’s a date`)}
 const times=(dk,from)=>{const base=new Date(from||now());return dk?[0,1,2,3].map(dd=>{const x=new Date(base);x.setDate(x.getDate()+dd);x.setHours(21,30,0,0);return x.getTime()}).filter(t=>t>now()+HR).slice(0,3):[1,2,3].map(dd=>{const x=new Date(base);x.setDate(x.getDate()+dd);x.setHours(19+(dd===3?1:0),dd===2?30:0,0,0);return x.getTime()})};
 
 /* ---------- V0.5: values, date changes, safety, appeals, partners ---------- */
@@ -1748,7 +1757,7 @@ function act6(k,id,x){switch(k){
  case'deck-print':window.print();return 1;
  }return 0}
 
-/* ---------- V0.7: calendar date picker with shared availability ---------- */
+/* ---------- V0.8: calendar date picker with shared availability ---------- */
 const SLOTS=dk=>dk?[20,20.5,21,21.5,22,22.5]:[17.5,18,18.5,19,19.5,20,20.5,21];
 const dayStart=t=>{const x=new Date(t);x.setHours(0,0,0,0);return x.getTime()};
 const atH=(day,h)=>{const x=new Date(day);x.setHours(Math.floor(h),Math.round(h%1*60),0,0);return x.getTime()};
@@ -1806,7 +1815,7 @@ function act7(k,id,x){const z=S.sheet;if(!k.startsWith('cal-')||!z)return 0;cons
   S.sheet=null;S.tab='matches';S.chat=mid;render();send(txt);return 1}
  }return 0}
 
-/* ---------- V0.7: feel (sound, haptics, motion) ---------- */
+/* ---------- V0.8: feel (sound, haptics, motion) ---------- */
 const FX={ac:null,bus:null,wet:null,last:{},key:'',t0:0,cls:'',n:{},nb:null,sw:null,ct:0,rg:0};
 const fxOn=()=>!S||S.fx!==0;
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1890,6 +1899,65 @@ document.addEventListener('pointerdown',()=>{actx()},{capture:true,passive:true}
   if(k==='pay-go'){sfx('auth');hap('med');return}
   if(SEL.has(k)){hap('sel');sfx(k==='tab'||k==='dtab'||k==='crm-tab'?'tab':'sel');return}
   if(b.classList.contains('btn')||b.classList.contains('ib')||b.classList.contains('cb')||b.classList.contains('wax'))hap('light')},true)}
+
+/* ---------- V0.8: location and fair halfway venues ---------- */
+// Exact positions stay private. Members only ever see a city. Everything in the demo is placed around the phone's real location.
+const GEO0={lat:40.7411,lng:-73.9897,city:'New York',src:'default'};
+const geo=()=>S.geo&&S.geo.lat!=null?S.geo:GEO0;
+const city=()=>geo().city||'Your city';
+const KM=(a,b)=>{const r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lng-a.lng),h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const offAt=(c,km,deg)=>{const r=deg*Math.PI/180;return {lat:c.lat+km*Math.cos(r)/110.574,lng:c.lng+km*Math.sin(r)/(111.32*Math.cos(c.lat*Math.PI/180))}};
+const meAt=()=>({lat:geo().lat,lng:geo().lng});
+const memAt=id=>{const h=hash('m:'+id);return offAt(meAt(),1.5+(h%45)/10,h%360)};
+const venAt=rid=>{const h=hash('v:'+rid);return offAt(meAt(),.7+(h%60)/10,(h>>>4)%360)};
+const tmin=km=>Math.round(4+km*2.6); // city driving estimate, parking included
+const mid2=(a,b)=>({lat:(a.lat+b.lat)/2,lng:(a.lng+b.lng)/2});
+function fair(rid,mid){const v=venAt(rid),m=memAt(mid),a=tmin(KM(meAt(),v)),b=tmin(KM(m,v));return {a,b,diff:Math.abs(a-b),mx:Math.max(a,b),hw:KM(mid2(meAt(),m),v)}}
+const mi=km=>(km*0.621).toFixed(1);
+function mapsUrl(rid){const v=venAt(rid),r=rest(rid),q=encodeURIComponent(r?r.n:'Restaurant');return /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)?`https://maps.apple.com/?daddr=${v.lat.toFixed(5)},${v.lng.toFixed(5)}&q=${q}`:`https://www.google.com/maps/dir/?api=1&destination=${v.lat.toFixed(5)},${v.lng.toFixed(5)}`}
+async function cityAt(lat,lng){lat=(+lat).toFixed(2);lng=(+lng).toFixed(2); // ~1 km is enough to name a city
+ try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`);if(r.ok){const j=await r.json();const c=j.city||j.locality;if(c)return c}}catch(e){}
+ try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&lat=${lat}&lon=${lng}`);if(r.ok){const j=await r.json(),a=j.address||{};const c=a.city||a.town||a.village||a.municipality||a.county;if(c)return c}}catch(e){}
+ return null}
+async function placeOf(name){try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name=${encodeURIComponent(name)}`);if(r.ok){const j=await r.json(),x=j.results&&j.results[0];if(x)return {lat:x.latitude,lng:x.longitude,city:x.name}}}catch(e){}return null}
+function geoAsk(){if(!navigator.geolocation){open('loc',null,{err:'This browser can’t share location. Type your city instead.'});return}
+ if(S.sheet&&S.sheet.t==='loc'){S.sheet.busy=1;renderSheet()}else toast('Finding you…');
+ navigator.geolocation.getCurrentPosition(async p=>{const lat=+p.coords.latitude.toFixed(4),lng=+p.coords.longitude.toFixed(4);S.geo={lat,lng,city:null,src:'gps',at:Date.now()};
+   const c=await cityAt(lat,lng);S.geo.city=c||'Your city';log(`${S.me.name} shared location · ${S.geo.city} (exact spot kept private)`);
+   if(S.sheet&&S.sheet.t==='loc')S.sheet=null;render();toast(c?`You’re in ${c}. Matches only see your city`:'Location set. Type your city name in Profile');if(!c)open('loc',null,{err:'We found you but couldn’t name your city. Type it below.'})},
+  e=>{if(S.sheet&&S.sheet.t==='loc'){S.sheet.busy=0;S.sheet.err=e&&e.code===1?'Location is turned off for this page. Type your city instead.':'Couldn’t get your location. Type your city instead.';renderSheet()}else open('loc',null,{err:e&&e.code===1?'Location is turned off for this page. Type your city instead.':'Couldn’t get your location. Type your city instead.'})},
+  {enableHighAccuracy:false,timeout:12000,maximumAge:600000})}
+async function geoType(name){name=String(name||'').trim().slice(0,60);if(!name)return;const z=S.sheet;if(z&&z.t==='loc'){z.busy=1;renderSheet()}
+ const x=await placeOf(name);if(x)S.geo={lat:+x.lat.toFixed(4),lng:+x.lng.toFixed(4),city:x.city,src:'typed',at:Date.now()};else S.geo={...geo(),city:name,src:'typed',at:Date.now()};
+ log(`${S.me.name} set city · ${S.geo.city}`);S.sheet=null;render();toast(`City set to ${S.geo.city}`)}
+const geoLabel=()=>S.geo?(S.geo.src==='gps'?'From your phone’s location':'Typed by you'):'Sample city until you share your location';
+const locPill=()=>S.geo?`<button class="pill n" data-a="geo-set" aria-label="Location: ${esc(city())}. Change">${ic('pin','style="width:15px;height:15px"')}${esc(city())}</button>`:`<button class="pill gp" data-a="geo-set">${ic('pin','style="width:15px;height:15px"')}Set location</button>`;
+function sheetGeo(z){if(z.t!=='loc')return '';return `<button class="ib x" data-a="close" aria-label="Close">${ic('x')}</button><span class="k">Location</span><h1 class="mt1">Where you date</h1>
+ <p class="mu mt1">The concierge uses your location privately to find restaurants roughly halfway between you and your match, so neither of you travels much longer.</p>
+ <div class="lst mt" style="margin-bottom:0"><div>${ic('shield')}<span><b>Matches only see your city.</b> Never a distance, never a pin.</span></div><div>${ic('pin')}<span><b>Used only to plan.</b> Not shown to restaurants or other members.</span></div></div>
+ ${z.err?`<div class="note mt">${esc(z.err)}</div>`:''}
+ <button class="btn mt" data-a="geo-ask" ${z.busy?'disabled':''}>${ic('pin','style="width:18px;height:18px"')}${z.busy?'Finding you…':'Use my current location'}</button>
+ <form id="f-city" class="mt"><label class="sm" for="city-in">Or type your city</label><div class="row mt1"><input id="city-in" name="city" placeholder="e.g. Miami" autocomplete="address-level2" value="${S.geo&&S.geo.src==='typed'?esc(S.geo.city):''}" style="flex:1"><button class="btn sm s" ${z.busy?'disabled':''}>Set</button></div></form>
+ <p class="sm mt1">Now: <b>${esc(city())}</b> · ${geoLabel()}</p>`}
+function actGeo(k){switch(k){
+ case'geo-ask':geoAsk();return 1;
+ case'geo-no':S.geoNo=1;render();return 1;
+ case'geo-set':open('loc');return 1}return 0}
+document.addEventListener('submit',e=>{if(e.target&&e.target.id==='f-city'){e.preventDefault();e.stopImmediatePropagation();geoType(new FormData(e.target).get('city'))}},true);
+// founder console: how the concierge chose
+function fairMap(){const d=S.dates.filter(x=>x.st!=='cancelled').slice(-1)[0],mid=d?d.mid:(S.matches[0]?.id||'sofia'),rid=d?d.rid:venues(isPlay(mid)).map(r=>({r,f:fair(r.id,mid)})).sort((a,b)=>(a.f.diff+a.f.mx)-(b.f.diff+b.f.mx))[0]?.r.id,p=P[mid];if(!p||!rid)return '';
+ const me=meAt(),mm=memAt(mid),vs=venues(isPlay(mid)).map(r=>({id:r.id,at:venAt(r.id)})),pts=[me,mm,...vs.map(v=>v.at)],c=mid2(me,mm),k=Math.cos(c.lat*Math.PI/180);
+ const xy=q=>[(q.lng-c.lng)*111.32*k,-(q.lat-c.lat)*110.574],key=[me,mm,venAt(rid)].map(xy),W=300,H=210,ex=Math.max(.6,...key.map(([x])=>Math.abs(x))),ey=Math.max(.6,...key.map(([,y])=>Math.abs(y))),sc=Math.min((W/2-46)/ex,(H/2-30)/ey),P2=q=>{const [x,y]=xy(q);return [W/2+x*sc,H/2+y*sc]},inb=([x,y])=>x>6&&x<W-6&&y>6&&y<H-6;
+ const f=fair(rid,mid),[vx,vy]=P2(venAt(rid)),[ax,ay]=P2(me),[bx,by]=P2(mm),[hx,hy]=P2(c);
+ return `<div class="card"><div class="row sp"><h3>How the concierge picked</h3><span class="pill">${d?'Latest date':'Example'}</span></div><p class="sm">${esc(S.me.name)} and ${p.n} in ${esc(city())}. Founder view only. Members never see this map.</p>
+ <svg class="fmap mt1" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of both starting points, the halfway point and the chosen venue">
+ ${vs.map(v=>{const [x,y]=P2(v.at);return v.id===rid||!inb([x,y])?'':`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" class="fv"/>`}).join('')}
+ <line x1="${ax}" y1="${ay}" x2="${vx}" y2="${vy}" class="fl1"/><line x1="${bx}" y1="${by}" x2="${vx}" y2="${vy}" class="fl2"/>
+ <circle cx="${hx}" cy="${hy}" r="15" class="fh"/><circle cx="${hx}" cy="${hy}" r="2" class="fhc"/>
+ <circle cx="${vx}" cy="${vy}" r="8" class="fpk"/><circle cx="${ax}" cy="${ay}" r="7" class="fme"/><circle cx="${bx}" cy="${by}" r="7" class="fth"/>
+ ${(()=>{const lab=(x,y,t,cls,away)=>{const l=x<away;return `<text x="${(x+(l?-11:11)).toFixed(1)}" y="${(y+4).toFixed(1)}" class="${cls}" style="text-anchor:${l?'end':'start'}">${t}</text>`};return lab(ax,ay,'You · '+f.a+' min','ft',vx)+lab(bx,by,esc(p.n)+' · '+f.b+' min','ft',vx)+lab(vx,vy,esc(rest(rid).n),'ft g',(ax+bx)/2)})()}</svg>
+ <div class="row sp mt1" style="flex-wrap:wrap;gap:6px"><span class="chip">${f.a} vs ${f.b} min</span><span class="chip">${mi(f.hw)} mi from halfway</span><span class="chip">${vs.length} venues weighed</span></div></div>`}
+
 
 /* ---------- boot ---------- */
 function start(d){let saved=d&&d.v===1?d:null;if(!saved){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1)saved=j}catch(e){}}
