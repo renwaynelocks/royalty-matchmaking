@@ -820,7 +820,7 @@ const SEED_MEMBERS=[
 ['elena','Elena','w',45,'active',1,0,4,1,0],['priya','Priya','w',30,'active',1,0,3,1,0],['maya','Maya','w',18,'active',1,1,4,1,0],
 ['daniel','Daniel','m',120,'active',1,0,9,2,0],['marcus','Marcus','m',70,'active',1,0,8,2,0],['elias','Elias','m',40,'active',1,0,3,1,0],['theo','Theo','m',12,'active',0,0,2,0,0],
 ];
-const RULES0={credit:20,fee:100,lead:4,reveal:30,win:48,strikes:3,spark:70,dark:1,cancel:24,grace:15,expire:30,fund:0,plus:175,annual:1000,event:25};
+const RULES0={cap:8,credit:20,fee:100,lead:4,reveal:30,win:48,strikes:3,spark:70,dark:1,cancel:24,grace:15,expire:30,fund:0,plus:175,annual:1000,event:25};
 const restRow=o=>({id:o.id,n:o.n,c:o.c,area:o.area,addr:o.addr,kw:o.kw,on:true,leads:o.seed,tags:[...o.tags],play:o.play||0,perk:PERK0[o.id]||''});
 
 /* ---------- state ---------- */
@@ -910,7 +910,7 @@ const ciText=d=>`ROYALTY MATCHMAKING CHECK-IN\n${S.me.name} + ${P[d.mid].n}\n${r
 /* ---------- views: onboarding ---------- */
 function welcome(){
  const ids=S.me.seek==='m'?['marcus','daniel','theo']:['isabella','sofia','amara'];
- return `<div class="ob w9"><div class="hero"><i></i></div><span class="ver" aria-label="Version 0.9">V0.9</span>
+ return `<div class="ob w9"><div class="hero"><i></i></div><span class="ver" aria-label="Version ${VER.slice(1)}">${VER}</span>
  <div class="brand9">${CROWN9}<b>ROYALTY</b><small>MATCHMAKING</small></div><div class="spacer"></div>
  <h1>Dating, <em>with intention.</em></h1>
  <p class="lead">Verified members. No ghosting. Real dinners, planned for you.</p>
@@ -1020,15 +1020,6 @@ function chat(m){
  return `<div class="chd"><button class="ib" data-a="chat-back" aria-label="Back">${ic('back')}</button>${av(m.id)}<div class="g" style="flex:1"><b>${p.n}</b> <span class="gold">${ic('shield','style="width:15px;height:15px;vertical-align:-2px"')}</span><div class="sm">${livePeer(m.id)?`<span class="live">Live on another device</span>`:`${dk?'After Dark · ':''}${money(m.mine+m.theirs)} credit between you${aiOn()?'<span class="aib">AI</span>':''}`}</div></div><button class="ib" data-a="menu:${m.id}" aria-label="Options">${ic('more')}</button></div>
  ${win}<div class="msgs" id="msgs">${msgs}</div>
  ${open&&m.wait?`<div class="comp" style="justify-content:center"><span class="sm">${ic('heart','style="width:15px;height:15px;vertical-align:-3px;color:var(--g)"')} ${p.n} is writing the first message…</span></div>`:open?`${tray}<form class="comp" id="f-msg"><input id="msg" maxlength="400" placeholder="Message ${p.n}…" autocomplete="off" aria-label="Message">${DICT?`<button type="button" class="mic ${MIC?'on':''}" data-a="mic" aria-label="Dictate a message">${ic('mic')}</button>`:''}<button class="send" aria-label="Send">${ic('send')}</button></form>`:''}`}
-function tableArt(lit){
- return `<div class="table"><svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="cg" cx=".5" cy=".45" r=".5"><stop stop-color="#f7d58c" stop-opacity=".55"/><stop offset="1" stop-color="#f7d58c" stop-opacity="0"/></radialGradient></defs>
- <rect width="320" height="150" fill="#1a140e"/><path d="M0 0h320v60H0z" fill="#241b12"/>${[40,100,220,280].map(x=>`<path d="M${x} 0v52" stroke="#3a2c1c" stroke-width="10"/>`).join('')}
- <circle cx="160" cy="70" r="${lit?90:60}" fill="url(#cg)"/>
- <ellipse cx="160" cy="118" rx="140" ry="26" fill="#efe4cf"/><ellipse cx="160" cy="118" rx="140" ry="26" fill="#000" opacity=".06"/><path d="M20 118q0 18 140 30q140-12 140-30v20H20z" fill="#d9cdb4"/>
- <ellipse cx="110" cy="116" rx="26" ry="7" fill="#fff"/><ellipse cx="210" cy="116" rx="26" ry="7" fill="#fff"/><ellipse cx="110" cy="116" rx="17" ry="4.5" fill="#efe9dd"/><ellipse cx="210" cy="116" rx="17" ry="4.5" fill="#efe9dd"/>
- <rect x="155" y="84" width="10" height="28" rx="2" fill="#f5efe2"/><path d="M160 84q-5-10 0-18q5 8 0 18z" fill="#ffd27a"/>
- <path d="M134 112v-14l-5-14h12l-5 14v14" stroke="#e9dfcd" stroke-width="1.6" fill="#ffffff22"/><path d="M186 112v-14l-5-14h12l-5 14v14" stroke="#e9dfcd" stroke-width="1.6" fill="#7a1f2a88"/>
- ${lit?'':'<text x="160" y="40" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="22" fill="#d9b56c">?</text>'}</svg></div>`}
 function dates(){
  const dk=dark(),list=S.dates.filter(d=>d.st!=='cancelled'&&isPlay(d.mid)===dk).slice().sort((a,b)=>a.time-b.time);
  return `<span class="k">Beyond the screen</span><h1>Your <em>dates</em></h1><p class="mu mt1">The concierge handles the details. You just show up.</p>
@@ -1056,7 +1047,7 @@ function wallet(){
  return `<span class="k">Member benefits</span><h1>Royal <em>credit</em></h1>
  <div class="wcard mt"><svg class="wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">${IC.crown}</svg><div class="row sp"><span class="k">Date credit</span><span class="sm">${esc(S.me.name)}</span></div><div><div class="big">${money(available())}</div><p class="sm">Spend only at partner restaurants · not cash</p></div></div>
  <div class="kpi mt"><div class="kp"><b>${money(held)}</b><span class="sm">Matched credit from partners</span></div><div class="kp"><b>${money(red)}</b><span class="sm">Redeemed at dinners</span></div></div>
- ${S.bank?`<div class="card mt row"><span class="g" style="flex:1"><b>Carried credit</b><span class="sm" style="display:block">From someone who ghosted or didn’t show. Used automatically at your next check-in. Expires after ${R().expire} days.</span></span><b class="gold" style="font-size:22px">${money(S.bank)}</b></div>`:''}
+ ${S.bank?`<div class="card mt row"><span class="g" style="flex:1"><b>Carried credit</b><span class="sm" style="display:block">From someone who ghosted or didn’t show. Used automatically at your next check-in. ${lots().map(l=>`${money(l.amt)} expires ${sd(lotExp(l))}`).join(' · ')}.</span></span><b class="gold" style="font-size:22px">${money(S.bank)}</b></div>`:''}
  <div class="card mt"><div class="row sp"><h3>Account standing</h3><div class="strikes">${Array.from({length:R().strikes},(_,i)=>`<i class="${i<S.strikes?'on':''}"></i>`).join('')}</div></div><p class="sm mt1">${S.strikes} of ${R().strikes} ghosting strikes. Ending things kindly, blocking or reporting never counts.</p>${S.strikes?`<button class="btn s mt1" data-a="appeal">${openAppeal()?'Appeal under review':'Appeal a strike'}</button>`:''}</div>
  ${billing()}
  <h3 class="mt2">How credit works</h3><div class="steps mt">
@@ -1094,7 +1085,7 @@ function profile(){
  <div class="tog"><span style="color:var(--g)">${ic('bell')}</span><span class="g" style="flex:1"><b>Notifications</b><span class="sm" style="display:block">Replies, invitations and safety check-ins</span></span><button class="btn sm s" data-a="notes-demo">Preview</button></div>
  <div class="tog"><span style="color:var(--g)">${ic('mic')}</span><span class="g" style="flex:1"><b>Voice typing</b><span class="sm" style="display:block">${DICT?'Tap the mic in any chat':'Available in Chrome and the Claude desktop app'}</span></span></div></div>
  <div class="stack mt"><button class="btn s only-narrow" data-a="crm-open">${ic('console','style="width:18px;height:18px"')}Open founder console</button><button class="btn d" data-a="reset">${ic('reset','style="width:18px;height:18px"')}Reset demo</button></div>
- <p class="sm ctr mt">Royalty Matchmaking · prototype V0.9</p>`}
+ <p class="sm ctr mt">Royalty Matchmaking · prototype ${VER}</p>`}
 
 /* ---------- sheets ---------- */
 function sheet(){
@@ -1110,7 +1101,7 @@ function sheet(){
    b=`${close}${head}<h1 class="mt1">Set the <em>mood</em></h1><p class="mu mt1">Pick up to four. ${p.n} picks too, and the concierge finds where your tastes overlap.</p>
    <div class="their mt">${av(id)}<span class="g"><b>${p.n} picked</b><span class="chips mt1">${pv.map(x=>`<span class="chip hi">${x}</span>`).join('')}</span></span></div>
    ${moodTags(id).map(([g,ts])=>`<h3 class="mt">${g}</h3><div class="chips mt1">${ts.map(x=>`<button class="chip tg ${sel.includes(x)?'on':''} ${pv.includes(x)?'their':''}" data-a="mtag:${x}" aria-pressed="${sel.includes(x)}">${x}</button>`).join('')}</div>`).join('')}
-   <p class="sm mt2"><b class="gold">${sel.length||pv.length?fits:rk.length}</b> of ${rk.length} partner ${dk?'venues':'restaurants'} fit your picks</p>
+   <p class="sm mt2"><b class="gold">${sel.length||pv.length?fits:rk.length}</b> of ${rk.length} partner ${dk?'venues':'restaurants'} fit your picks</p>${RANKX.diet.length?`<p class="sm mt1">${ic('shield','style="width:14px;height:14px;vertical-align:-2px;color:var(--g)"')} <b>${RANKX.diet.join(' + ')}</b> ${RANKX.diet.length>1?'are musts':'is a must'}. ${rk.length?'Venues without it are never offered.':'<span style="color:var(--red)">No partner venue offers it yet.</span>'}</p>`:''}
    <button class="btn mt1" data-a="plan-go">${sel.length?'Find our table':'Surprise us'}</button>`}
   if(step===0){const done=z.ai!=='thinking'&&(z.n||0)>=(z.signals||[]).length,c=done&&z.rk?z.rk[z.ci||0]:null;
    b=`${head}<h1 class="mt1">${c?'We found your table':'Reading the room…'}</h1>${z.ai?`<p class="sm mt1">Claude is weighing your chat and both your picks <span class="aib">AI</span></p>`:''}${z.ai==='thinking'?'<div class="typing"><i></i><i></i><i></i></div>':''}
@@ -1177,7 +1168,7 @@ function sheet(){
  <button class="btn">Save</button></form>`}
  if(t==='together'){const p=P[id];b=`<div class="ctr" id="burst" style="position:relative"><span class="k">A royal success</span><div class="pair">${av('me')}${av(id)}</div><h1><em>Congratulations.</em></h1><p class="mu mt1">You and ${p.n} are off the market. Your membership is paused at no charge.</p><p class="mt">This is the whole point. We don’t win when you keep swiping.</p><button class="btn mt" data-a="close">Thank you</button></div>`}
  if(t==='reset')b=`${close}<h1>Reset the demo?</h1><p class="mu mt1">Clears matches, messages, dates, strikes, console changes and your profile.</p><div class="stack mt"><button class="btn d" data-a="reset-yes">Reset everything</button><button class="btn s" data-a="close">Cancel</button></div>`;
- b=b||sheetGeo(z)||sheet7(z,close)||sheet5(z,close)||sheet6(z,close);
+ b=b||SHEETS.reduce((a,f)=>a||f(z,close),'');
  return `<div class="shade" data-a="${['scan','wait','nudge'].includes(t)||(t==='idv'&&(z.n||0)<IDV.length)||(t==='plan'&&(z.step===0||z.step===2||z.step===3))?'noop':'close'}"></div><section class="sheet ${t==='play'?'adsheet':''} ${MOM[t]||''}" role="dialog" aria-modal="true"><div class="grab"></div>${b}</section>`}
 
 /* ---------- CRM ---------- */
@@ -1198,7 +1189,7 @@ function crm(){
  <div class="kp"><b>${S.matches.filter(m=>m.sparked).length+23}</b><span class="sm">Chats that reached spark</span></div><div class="kp"><b>${r.dark?38+(S.play.on?1:0):'Off'}</b><span class="sm">After Dark members</span></div>
  <div class="kp"><b>${(()=>{const fe=S.dates.filter(d=>d.felt!=null);return Math.round((96*40+fe.reduce((a,d)=>a+(d.felt?100:0),0))/(40+fe.length))})()}%</b><span class="sm">Felt safe on their date</span></div><div class="kp"><b>${41+S.rsvp.length}</b><span class="sm">Event RSVPs this month · ${money(18*r.event+S.rsvp.reduce((a,x)=>a+x.amt,0))} tickets</span></div><div class="kp"><b>${(()=>{const ok=sum('dat')+live.dat,ns=3+S.dates.filter(d=>d.st==='noshow').length;return Math.round(100*ok/(ok+ns))})()}%</b><span class="sm">Show-up rate</span></div></div>
  <div class="card mt row sp" style="flex-wrap:wrap;gap:10px"><span class="g" style="flex:1;min-width:180px"><b>Investor materials</b><span class="sm" style="display:block">Built from the live numbers on this page. Save either as a PDF.</span></span><button class="btn sm" data-a="deck-open">Investor deck</button><button class="btn sm s" data-a="one-open">Restaurant one-pager</button></div>
- ${fairMap()}<div class="cgrid">${ue()}<div class="card"><div class="row sp"><h3>Demo checklist</h3><b class="gold">${CK().filter(c=>c[1]).length}/${CK().length}</b></div><p class="sm">Walk an investor through every feature. Ticks itself as you go.</p><div class="ckl mt1">${CK().map(([l,on])=>`<div class="${on?'on':''}"><span class="dotc">${on?ic('check','style="width:13px;height:13px;stroke-width:3"'):''}</span>${l}</div>`).join('')}</div></div>
+ ${fairMap()}${ledgerCard()}<div class="cgrid">${ue()}<div class="card"><div class="row sp"><h3>Demo checklist</h3><b class="gold">${CK().filter(c=>c[1]).length}/${CK().length}</b></div><p class="sm">Walk an investor through every feature. Ticks itself as you go.</p><div class="ckl mt1">${CK().map(([l,on])=>`<div class="${on?'on':''}"><span class="dotc">${on?ic('check','style="width:13px;height:13px;stroke-width:3"'):''}</span>${l}</div>`).join('')}</div></div>
  <div class="card"><h3>Relationship pipeline</h3><p class="sm">Success is measured in couples, not swipes.</p>${funnel.map(([l,v])=>`<div class="hb"><span>${l}</span><span class="t"><i style="width:${v/fmax*100}%"></i></span><b>${v}</b></div>`).join('')}</div>
  <div class="card"><h3>Live activity</h3><div class="feed mt1">${S.log.slice(0,9).map(l=>`<div><time>${tm(l.t)}</time><span>${esc(l.x)}</span></div>`).join('')}</div></div></div>`;
  if(S.crmTab==='members'){const q=S.q.toLowerCase();const rows=[{id:'me',n:S.me.name+' (you)',st:suspended()?'suspended':S.me.member,ver:S.me.verified,str:S.strikes,mat:S.matches.length,dat:live.dat,joined:S.me.joined||Date.now(),me:1},...S.members].filter(m=>!q||m.n.toLowerCase().includes(q));
@@ -1209,9 +1200,9 @@ function crm(){
   <p class="sm mt">Sample members plus your live demo account. Three strikes suspends automatically.</p>`}
   if(S.crmTab==='rest'){const f=S.rtag,rows=S.rest.filter(x=>!f||x.tags.includes(f)),dem=tagDemand(),cov=t=>S.rest.filter(x=>x.on&&x.tags.includes(t)).length,top=Object.entries(dem).sort((a,b)=>b[1]-a[1]).slice(0,8),mx=Math.max(1,...top.map(x=>x[1]));
  body=`<div class="cgrid" style="margin-top:0"><div class="card"><h3>What members ask for</h3><p class="sm">Mood tags picked in the concierge, and how many active venues carry each one.</p>${top.map(([t,v])=>{const c=cov(t);return `<div class="hb"><span>${t}</span><span class="t"><i style="width:${v/mx*100}%"></i></span><b>${v}</b></div><p class="sm" style="margin:-6px 0 4px 120px">${c} venue${c===1?'':'s'}${c<2?' · <span style="color:var(--red)">add more</span>':''}</p>`}).join('')}</div>
- <div class="card"><h3>Filter by tag</h3><p class="sm">Every active venue carries tags. The concierge only offers a venue when its tags fit the couple’s picks.</p><div class="chips mt1"><button class="chip ${!f?'on':''}" data-a="rtag:">All</button>${ALLTAGS.map(t=>`<button class="chip ${f===t?'on':''}" data-a="rtag:${t}">${t}</button>`).join('')}</div></div></div>
- <div class="tw mt"><table class="stk"><thead><tr><th>Venue</th><th>Tags</th><th>Mode</th><th>Leads</th><th>Lead fees</th><th>Concierge</th></tr></thead><tbody>
- ${rows.map(x=>`<tr><td><b>${esc(x.n)}</b><div class="sm">${esc(x.c)} · ${esc(x.area)}</div></td><td><div class="chips">${x.tags.map(t=>`<button class="chip xs" data-a="r-untag:${x.id}:${t}" aria-label="Remove tag ${t} from ${esc(x.n)}">${t} ×</button>`).join('')}<select class="addtag" data-rtag="${x.id}" aria-label="Add a tag to ${esc(x.n)}"><option value="">+ tag</option>${ALLTAGS.filter(t=>!x.tags.includes(t)).map(t=>`<option>${t}</option>`).join('')}</select></div></td><td><button class="btn sm s" data-a="r-mode:${x.id}">${['Dinner','After Dark','Both'][x.play||0]}</button></td><td>${x.leads}</td><td>${money(x.leads*r.lead)}</td><td><button class="btn sm ${x.on?'':'s'}" data-a="r-tog:${x.id}">${x.on?'Active':'Paused'}</button></td></tr>`).join('')||'<tr><td>No venues with this tag yet</td></tr>'}</tbody></table></div>
+ <div class="card"><h3>Filter by tag</h3><p class="sm">Every active venue carries tags. Dietary tags (Vegan-friendly, Gluten-free, Halal) are hard rules; the rest are preferences. Venues hosting a Royalty event, or with every Royalty table booked, are skipped that night.</p><div class="chips mt1"><button class="chip ${!f?'on':''}" data-a="rtag:">All</button>${ALLTAGS.map(t=>`<button class="chip ${f===t?'on':''}" data-a="rtag:${t}">${t}</button>`).join('')}</div></div></div>
+ <div class="tw mt"><table class="stk"><thead><tr><th>Venue</th><th>Tags</th><th>Mode</th><th>Tables</th><th>Leads</th><th>Lead fees</th><th>Concierge</th></tr></thead><tbody>
+ ${rows.map(x=>`<tr><td><b>${esc(x.n)}</b><div class="sm">${esc(x.c)} · ${esc(x.area)}</div></td><td><div class="chips">${x.tags.map(t=>`<button class="chip xs" data-a="r-untag:${x.id}:${t}" aria-label="Remove tag ${t} from ${esc(x.n)}">${t} ×</button>`).join('')}<select class="addtag" data-rtag="${x.id}" aria-label="Add a tag to ${esc(x.n)}"><option value="">+ tag</option>${ALLTAGS.filter(t=>!x.tags.includes(t)).map(t=>`<option>${t}</option>`).join('')}</select></div></td><td><button class="btn sm s" data-a="r-mode:${x.id}">${['Dinner','After Dark','Both'][x.play||0]}</button></td><td><button class="btn sm s" data-a="r-tbl:${x.id}" aria-label="Change Royalty tables a night at ${esc(x.n)}">${tbl(x)} a night</button><div class="sm">${evOn(x,now())?'Event tonight':`${tablesLeft(x,now())} left tonight`}</div></td><td>${x.leads}</td><td>${money(x.leads*r.lead)}</td><td><button class="btn sm ${x.on?'':'s'}" data-a="r-tog:${x.id}">${x.on?'Active':'Paused'}</button></td></tr>`).join('')||'<tr><td>No venues with this tag yet</td></tr>'}</tbody></table></div>
  <div class="card mt"><h3>Add a partner venue</h3><form id="f-rest" class="stack mt1"><div class="rulegrid"><label class="f">Name<input id="nr-name" name="n" maxlength="40" required></label><label class="f">Type<input id="nr-c" name="c" maxlength="24" required placeholder="e.g. Mexican"></label><label class="f">Area<input id="nr-area" name="area" maxlength="30" required></label></div>
  <span class="sm">Tags</span><div class="chips">${ALLTAGS.map((t,i)=>`<label class="chip tgc"><input type="checkbox" name="tags" value="${t}" id="nt-${i}"><span>${t}</span></label>`).join('')}</div><button class="btn" style="max-width:260px">Add venue</button></form></div>
  <p class="sm mt">Venues pay ${money(r.lead)} per confirmed check-in; diners arrive with ${money(r.credit*2)} credit. Sample figures.</p>`}
@@ -1221,7 +1212,7 @@ function crm(){
   ${appealsCard()}<div class="cgrid"><div class="card"><h3>Safety reports</h3>${S.reports.length?S.reports.map((x,i)=>`<div class="li" style="min-height:0"><span class="g" style="flex:1"><b>${esc(P[x.id].n)}</b> · ${esc(x.why)}<span class="sm" style="display:block">${dl(x.t)}${x.note?' · '+esc(x.note):''}</span></span>${x.done?'<span class="pill ok">Resolved</span>':`<button class="btn sm" data-a="rep-done:${i}">Resolve</button><button class="btn sm s" data-a="rep-sus:${i}">Suspend</button>`}</div>`).join(''):'<p class="sm mt1">No reports yet. Try reporting a match from a chat’s options menu.</p>'}</div>
   <div class="card"><h3>Ghosting & strikes</h3>${gh.length?gh.map(l=>`<div class="feed"><div><time>${tm(l.t)}</time><span>${esc(l.x)}</span></div></div>`).join(''):'<p class="sm mt1">No events.</p>'}</div></div>
   <div class="note mt">Policy: safety exits (ending kindly, blocking, reporting) are always exempt from strikes and credit loss. After Dark matches require overlapping boundaries, and explicit messages are reportable.</div>`}
- if(S.crmTab==='rules'){const f=[['spark','Spark needed to unlock the concierge','%',10,100],['credit','Match credit per person','$',5,100],['win','Reply window','hours',12,168],['strikes','Strikes before suspension','',1,10],['reveal','Venue reveal before date','minutes',10,120],['lead','Restaurant lead fee','$',1,20],['fee','Royal membership (monthly)','$',0,500],['plus','Royal+ membership (monthly)','$',0,1000],['annual','Royal Annual (yearly)','$',0,6000],['event','Event ticket on Royal','$',0,200],['cancel','Free cancellation until','hours before',1,72],['grace','No-show grace period','minutes',5,60],['expire','Carried credit expires after','days',7,180]];
+ if(S.crmTab==='rules'){const f=[['spark','Spark needed to unlock the concierge','%',10,100],['credit','Match credit per person','$',5,100],['win','Reply window','hours',12,168],['strikes','Strikes before suspension','',1,10],['reveal','Venue reveal before date','minutes',10,120],['lead','Restaurant lead fee','$',1,20],['fee','Royal membership (monthly)','$',0,500],['plus','Royal+ membership (monthly)','$',0,1000],['annual','Royal Annual (yearly)','$',0,6000],['event','Event ticket on Royal','$',0,200],['cancel','Free cancellation until','hours before',1,72],['grace','No-show grace period','minutes',5,60],['expire','Carried credit expires after','days',7,180],['cap','Credited matches per member','a month',1,30]];
   body=`<p class="mu">The founder’s numbers aren’t final, so every rule is adjustable. Changes apply to the app instantly.</p><div class="rulegrid mt">${f.map(([k,l,u,mn,mx])=>`<label class="f card">${l}<div class="row"><input id="rule-${k}" data-rule="${k}" type="number" min="${mn}" max="${mx}" value="${r[k]}"><span class="sm" style="flex:none">${u}</span></div></label>`).join('')}</div>
   <div class="card mt row adcard"><span class="g" style="flex:1"><b>After Dark</b><span class="sm" style="display:block">Casual-dating mode for verified adults. Turning it off hides it for every member.</span></span><button class="btn sm ${r.dark?'':'s'}" data-a="dark-tog">${r.dark?'Enabled':'Disabled'}</button></div>
   <div class="card mt" style="max-width:420px"><label class="f">Who funds date credit?<select id="rule-fund">${['Royalty pays','Restaurants pay','Split 50/50'].map((l,i)=>`<option value="${i}" ${(r.fund||0)===i?'selected':''}>${l}</option>`).join('')}</select></label></div>
@@ -1259,7 +1250,7 @@ function like(){
  const dk=isPlay(id),sh=dk?shared(id):[];
  if(dk&&!sh.length){render();toast(`No shared boundaries with ${p.n}. No match, and nobody is told.`);log('After Dark consent check: no overlap, no match','safety');return}
  const t=now(),c=R().credit,me1=!dk&&S.me.gender==='w'&&S.me.first,wf=!dk&&!me1&&p.wf;
- S.matches.push({id,at:t,mine:c,theirs:c,st:'open',turn:wf?'them':'me',since:t,last:t,unread:1,shared:sh,wait:wf?1:0,msgs:[{f:'sys',x:dk?`It’s mutual · you both said <b>${sh.map(esc).join(' · ')}</b>`:`You matched · <b>$${c} each</b>, ${money(c*2)} together`,t},...(wf?[{f:'sys',x:`${p.n} likes to send the first message.`,t}]:me1?[{f:'sys',x:'You chose to message first. They can reply once you do.',t}]:[{f:'them',x:p.open,t}])]});if(wf)hello(id);
+ S.matches.push({id,at:t,mine:(G10=grant()),theirs:c,st:'open',turn:wf?'them':'me',since:t,last:t,unread:1,shared:sh,wait:wf?1:0,msgs:[{f:'sys',x:dk?`It’s mutual · you both said <b>${sh.map(esc).join(' · ')}</b>`:(G10?`You matched · <b>$${c} each</b>, ${money(c*2)} together`:`You matched · <b>$${c}</b> from ${P[id].n}. You’ve used this month’s ${R().cap} credited matches`),t},...(wf?[{f:'sys',x:`${p.n} likes to send the first message.`,t}]:me1?[{f:'sys',x:'You chose to message first. They can reply once you do.',t}]:[{f:'them',x:p.open,t}])]});if(wf)hello(id);
  led(`${dk?'After Dark match':'Match'} with ${p.n}`,c);log(`${S.me.name} matched with ${p.n}${dk?' on After Dark':''} · ${money(c*2)} credit issued`,'match');
  const mem=S.members.find(m=>m.id===id);if(mem)mem.mat++;
  S.sheet={t:'match',id};buzz([30,60,30]);render()}
@@ -1287,7 +1278,7 @@ function reply(id,text){
 function send(text,force){const m=M(S.chat);if(!m||m.st!=='open'||!text.trim()||m.wait)return;if(!force&&RUDE.test(text)){S.sheet={t:'nudge',id:m.id,x:text.trim()};render();return false}const t=now();m.msgs.push({f:'me',x:text.trim(),t});m.turn='them';m.since=t;m.last=t;m.unread=0;render();reply(m.id,text)}
 function ghost(id,who){const m=M(id),p=P[id],c=R().credit;if(!m||m.st!=='open')return;m.st='ghosted';m.by=who;m.typing=0;
  if(who==='me'){const n=m.mine;m.mine=0;m.theirs+=n;S.strikes++;led(`Left ${p.n} on read: credit transferred`,-n);m.msgs.push({f:'sys',x:`${R().win} hours passed without your reply`,t:now()});log(`${S.me.name} ghosted ${p.n}: ${money(n)} transferred, strike ${S.strikes}/${R().strikes}`,'strike');if(suspended())log(`${S.me.name} suspended at ${R().strikes} strikes`,'strike')}
- else{const n=m.theirs;m.theirs=0;S.bank=(S.bank||0)+n+m.mine;m.mine=0;led(`${p.n} went silent: their credit is yours`,n);m.msgs.push({f:'sys',x:`${p.n} didn’t reply within ${R().win} hours`,t:now()});log(`${p.n} ghosted ${S.me.name}: ${money(n)} transferred, strike added`,'ghost');const mem=S.members.find(x=>x.id===id);if(mem){mem.str++;if(mem.str>=R().strikes)mem.st='suspended'}}
+ else{const n=m.theirs;m.theirs=0;carry(n+m.mine,`${p.n} went silent`);m.mine=0;led(`${p.n} went silent: their credit is yours`,n);m.msgs.push({f:'sys',x:`${p.n} didn’t reply within ${R().win} hours`,t:now()});log(`${p.n} ghosted ${S.me.name}: ${money(n)} transferred, strike added`,'ghost');const mem=S.members.find(x=>x.id===id);if(mem){mem.str++;if(mem.str>=R().strikes)mem.st='suspended'}}
  S.off+=R().win*HR;S.sheet={t:'ghost',id,who};render()}
 function closeMatch(id,why,extra){const m=M(id),p=P[id];if(!m)return;m.st='closed';m.typing=0;const d=Dm(id);if(d&&d.st==='set')d.st='cancelled';
  if(m.mine)led(`Connection with ${p.n} closed: unused credit released`,-m.mine);m.mine=0;m.theirs=0;
@@ -1295,7 +1286,7 @@ function closeMatch(id,why,extra){const m=M(id),p=P[id];if(!m)return;m.st='close
  m.msgs.push({f:'sys',x:why==='end'?'You ended this connection kindly. No penalty.':why==='block'?`You blocked ${p.n}. No penalty.`:'Reported and unmatched. No penalty.',t:now()});
  log(why==='report'?`Safety report filed against ${p.n}`:`${S.me.name} ${why==='end'?'ended a connection with':'blocked'} ${p.n} (exempt)`,'safety');
  S.sheet=null;S.chat=null;render();toast(why==='report'?'Report received · no strike':why==='block'?'Blocked · no strike':'Ended kindly · no strike')}
-function checkin(id){const d=D(id),m=M(d.mid),r=rest(d.rid);d.st='checked';d.at=now();d.onTime=d.at<=d.time+10*MIN;d.bank=S.bank||0;S.bank=0;d.redeemed=m.mine+m.theirs+d.bank;d.perk=r.perk||'';d.code='RYL-'+(hash(d.id)%9000+1000);
+function checkin(id){const d=D(id),m=M(d.mid),r=rest(d.rid);d.st='checked';d.at=now();d.onTime=d.at<=d.time+10*MIN;d.bank=take();d.redeemed=m.mine+m.theirs+d.bank;d.perk=r.perk||'';d.code='RYL-'+(hash(d.id)%9000+1000);
  if(m.mine+d.bank)led(`Dinner at ${r.n}`,-(m.mine+d.bank));m.mine=0;m.theirs=0;if(!d.dn)m.st='dated';r.leads++;
  m.msgs.push({f:'sys',x:`Checked in together at <b>${esc(r.n)}</b>`,t:now()});
  log(`${S.me.name} and ${P[d.mid].n} checked in at ${r.n} · lead fee ${money(R().lead)}`,'date');S.sheet={t:'checked',id};render()}
@@ -1308,7 +1299,7 @@ function memberAct(k,id){const r=R();
  if(k==='m-ver'){m.ver=true;log(`Console: ${m.n} verified`)}render()}
 
 function act(a,el){
- const [k,id,x]=a.split(':');if(actGeo(k)||actFX(k)||act7(k,id,x)||act5(k,id,x,el)||act6(k,id,x))return;
+ const [k,id,x]=a.split(':');if(ACTS.some(f=>f(k,id,x,el)))return;
  switch(k){
  case'noop':break;
  case'mic':if(!DICT)break;if(MIC){DICT.stop().catch(()=>{})}else{micBase=($('msg')&&$('msg').value)||'';DICT.start().catch(e=>{if(e&&e.code==='not_granted'){DICT=null;softRender()}})}break;
@@ -1496,17 +1487,17 @@ const relia=id=>{const h=hash(id);return {show:h%3?100:94+h%6,reply:8+h%40}};
 const shared=id=>(P[id].tags||[]).filter(t=>S.play.bounds.includes(t));
 const venues=play=>S.rest.filter(r=>r.on&&(play?r.play>=1:r.play!==1));
 function moodTags(id){const have=new Set(venues(isPlay(id)).flatMap(r=>r.tags));return Object.entries(TAGS).map(([g,ts])=>[g,ts.filter(t=>have.has(t))]).filter(x=>x[1].length)}
-function rank(id,mine){const m=M(id),p=P[id],txt=m.msgs.filter(x=>x.f!=='sys').map(x=>x.x).join(' ').toLowerCase(),theirs=(p.vibe||[]).filter(t=>ALLTAGS.includes(t));
+function rank(id,mine,night){const m=M(id),p=P[id],txt=m.msgs.filter(x=>x.f!=='sys').map(x=>x.x).join(' ').toLowerCase(),theirs=(p.vibe||[]).filter(t=>ALLTAGS.includes(t)),diet=DIET.filter(t=>mine.includes(t)||theirs.includes(t)),out=[];RANKX={id,diet,out,night:night||0};
  const W={};mine.forEach(t=>W[t]=(W[t]||0)+1);theirs.forEach(t=>W[t]=(W[t]||0)+1);const tot=Object.values(W).reduce((a,b)=>a+b,0);
- return venues(isPlay(id)).filter(r=>!m.second||!S.dates.some(d=>d.mid===id&&d.st==='checked'&&d.rid===r.id)).map(r=>{let hits=0;try{hits=Math.min(2,(txt.match(new RegExp(r.kw,'g'))||[]).length)}catch(e){}const got=r.tags.filter(t=>W[t]),w=got.reduce((a,t)=>a+W[t],0);
+ return venues(isPlay(id)).filter(r=>!m.second||!S.dates.some(d=>d.mid===id&&d.st==='checked'&&d.rid===r.id)).filter(r=>{const w=blockWhy(r,diet,night);if(w)out.push({r,why:w});return !w}).map(r=>{let hits=0;try{hits=Math.min(2,(txt.match(new RegExp(r.kw,'g'))||[]).length)}catch(e){}const got=r.tags.filter(t=>W[t]),w=got.reduce((a,t)=>a+W[t],0);
   const f=fair(r.id,id),s=w*2+hits*1.5+(r.c===p.fav?1:0)-f.diff*.12-Math.max(0,f.mx-18)*.08+(hash(r.id+id)%10)/100;
   const fit=Math.min(99,Math.round(58+41*(tot?Math.min(1,(w+hits*.5)/(tot*.9)):(hits?.6:.3))));
   return {r,s,fit,got,hits,f}}).map((x,_,L)=>{const lim=Math.max(6,Math.min(...L.map(y=>y.f.diff))+3);if(x.f.diff>lim)x.s-=100;return x}).sort((a,b)=>b.s-a.s)}
 function startPlan(id){const m=M(id),p=P[id],z0=S.sheet||{},mine=(z0.tags||[]).slice();
- const rk=rank(id,mine);if(!rk.length){toast('No active partner venues. Turn one on in the console');return}
+ const rk=rank(id,mine);if(!rk.length){if(RANKX.out.length)noFit(id,mine);else toast('No active partner venues. Turn one on in the console');return}const ruled=RANKX.out.length?[outLine()]:[];
  const theirs=(p.vibe||[]).filter(x=>ALLTAGS.includes(x)),both=mine.filter(x=>theirs.includes(x));let words=[];
  try{words=[...new Set(m.msgs.filter(x=>x.f!=='sys').map(x=>x.x).join(' ').toLowerCase().match(new RegExp(rk.map(x=>x.r.kw).join('|'),'g'))||[])].slice(0,3)}catch(e){}
- const signals=[`Read ${m.msgs.filter(x=>x.f!=='sys').length} messages · spark ${spark(m).v}%`,both.length?`You both picked ${both.join(' + ')}`:mine.length?`Your mood: ${mine.slice(0,3).join(', ')}`:`${p.n}’s mood: ${theirs.join(', ')}`,words.length?`Mentioned in chat: ${words.map(w=>'“'+w+'”').join(', ')}`:`${p.n} loves ${p.fav}`,`Found your halfway point · weighed ${rk.length} venues near it`];
+ const signals=[`Read ${m.msgs.filter(x=>x.f!=='sys').length} messages · spark ${spark(m).v}%`,both.length?`You both picked ${both.join(' + ')}`:mine.length?`Your mood: ${mine.slice(0,3).join(', ')}`:`${p.n}’s mood: ${theirs.join(', ')}`,words.length?`Mentioned in chat: ${words.map(w=>'“'+w+'”').join(', ')}`:`${p.n} loves ${p.fav}`,`Found your halfway point · weighed ${rk.length} venue${rk.length===1?'':'s'} near it`,...ruled];
  const ok=()=>S.sheet&&S.sheet.t==='plan'&&S.sheet.id===id&&S.sheet.step===0;
  const animate=()=>S.sheet.signals.forEach((_,i)=>setTimeout(()=>{if(ok()){S.sheet.n=i+1;renderSheet()}},450+i*600));
  S.sheet={t:'plan',id,step:0,tags:mine,rk,ci:0,signals:aiOn()?[]:signals,n:0,ai:aiOn()?'thinking':null};renderSheet();
@@ -1634,12 +1625,12 @@ function renderPitch(){const e=$('pitch');if(!e)return;if(PB==null){e.className=
 function noshow(id,who,keep){const d=D(id);if(!d||d.st!=='set')return;const m=M(d.mid),p=P[d.mid],r=rest(d.rid);if(!keep)S.off=Math.max(S.off,d.time+(R().grace+(d.late||0))*MIN-Date.now()+1000);
  d.st='noshow';d.who=who;m.st='ghosted';m.by=who;m.ns=1;m.typing=0;
  if(who==='me'){const n=m.mine||R().credit;d.amt=n;m.mine=0;m.theirs+=n;S.strikes++;led(`Missed the date with ${p.n}`,-n);log(`No-show: ${S.me.name} missed ${r.n} · ${money(n)} to ${p.n}, strike ${S.strikes}/${R().strikes}`,'strike');if(suspended())log(`${S.me.name} suspended at ${R().strikes} strikes`,'strike')}
- else{const n=m.theirs||R().credit;d.amt=n;m.theirs=0;S.bank=(S.bank||0)+n+m.mine;m.mine=0;led(`${p.n} didn’t show: their credit is yours`,n);log(`No-show: ${p.n} missed ${r.n} · ${money(n)} to ${S.me.name}, strike added`,'strike');const mem=S.members.find(x=>x.id===d.mid);if(mem){mem.str++;if(mem.str>=R().strikes)mem.st='suspended'}}
+ else{const n=m.theirs||R().credit;d.amt=n;m.theirs=0;carry(n+m.mine,`${p.n} didn’t show`);m.mine=0;led(`${p.n} didn’t show: their credit is yours`,n);log(`No-show: ${p.n} missed ${r.n} · ${money(n)} to ${S.me.name}, strike added`,'strike');const mem=S.members.find(x=>x.id===d.mid);if(mem){mem.str++;if(mem.str>=R().strikes)mem.st='suspended'}}
  m.msgs.push({f:'sys',x:who==='me'?`You missed the date at ${esc(r.n)}. Your $${d.amt} moved to ${p.n}.`:`${p.n} didn’t show up at ${esc(r.n)}. Their $${d.amt} is yours.`,t:now()});
  S.sheet={t:'ghost',id:d.mid,who,ns:1,v:r.n,late:keep?1:0};render()}
-function mkDate(z,time,area){const id=z.id,m=M(id),p=P[id],c=z.rk[z.ci||0],dk=isPlay(id),did='d'+Date.now().toString(36);
+function mkDate(z,time,area){const v=vetPick(z,time);if(!v)return;const id=z.id,m=M(id),p=P[id],c=v.c,dk=isPlay(id),did='d'+Date.now().toString(36);
  const dn=m.st==='together'?1:0;S.dates.push({id:did,mid:id,time,area:area||S.me.area,rid:c.r.id,st:'set',fit:c.fit,tags:c.got.length?c.got:c.r.tags.slice(0,3),picks:(z.tags||[]).slice(),kind:dk?'drinks':'dinner',dn});
- m.msgs.push({f:'sys',x:`<b>${dn?'Date night':dk?'Drinks':m.second?'Second date':'Dinner'} confirmed</b> · ${dl(time)}. Venue revealed ${R().reveal} min before.`,t:now()});m.last=now();
+ m.msgs.push({f:'sys',x:`<b>${dn?'Date night':dk?'Drinks':m.second?'Second date':'Dinner'} confirmed</b> · ${dl(time)}. Venue revealed ${R().reveal} min before.${v.note}`,t:now()});m.last=now();
  log(`${dk?'Drinks':'Date'} planned: ${S.me.name} and ${p.n}, ${dl(time)} · ${c.fit}% fit${c.f?` · ${c.f.a} vs ${c.f.b} min, near halfway`:''} (venue hidden)`,'date');S.sheet=null;S.tab='dates';S.chat=null;render();toast(dn?`Date night booked. Sealed until ${R().reveal} minutes before`:`${p.n} accepted. It’s a date`)}
 const times=(dk,from)=>{const base=new Date(from||now());return dk?[0,1,2,3].map(dd=>{const x=new Date(base);x.setDate(x.getDate()+dd);x.setHours(21,30,0,0);return x.getTime()}).filter(t=>t>now()+HR).slice(0,3):[1,2,3].map(dd=>{const x=new Date(base);x.setDate(x.getDate()+dd);x.setHours(19+(dd===3?1:0),dd===2?30:0,0,0);return x.getTime()})};
 
@@ -1751,7 +1742,7 @@ function nextNote(){const e=$('notif'),n=NQ.shift();if(!e||!n){NT=0;if(e)e.class
  e.classList.add('on');buzz(8);sfx('notify');NT=setTimeout(()=>{e.classList.remove('on');NT=setTimeout(nextNote,450)},4800)}
 function hideNote(){const e=$('notif');if(e)e.classList.remove('on');clearTimeout(NT);NT=setTimeout(nextNote,450)}
 addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#notif'))setTimeout(hideNote,0)},true);
-function tick6(){if(S.stage!=='app')return;
+function tick6(){if(S.stage!=='app')return;tickLedger();
  S.dates.forEach(d=>{if(d.st==='set'&&!d.nr&&!d.opened&&now()>=d.time-R().reveal*MIN){d.nr=1;notify('Your invitation has arrived',`Break the seal to see where you’re meeting ${P[d.mid].n}.`,'tab:dates')}});
  if(S.me.member==='paused'&&S.me.until&&now()>=S.me.until){S.me.member='active';S.me.until=0;log(`${S.me.name}’s pause ended · membership active`);render();notify('Welcome back','Your pause is over. New members joined while you were away.','tab:discover')}}
 /* events */
@@ -1778,7 +1769,7 @@ function billing(){const t=tierOf(S.me.tier),b=S.bills;return `<div class="card 
 /* investor deck + one-pager */
 function deckSlides(){const r=R(),dpm=1.5,cr=r.credit*dpm,fund=[cr,0,cr/2][r.fund||0],lead=r.lead*dpm/2,net=r.fee+lead-fund,who=['Royalty','partner restaurants','a 50/50 split'][r.fund||0];
  const T=(k,h,b)=>`<section class="sl"><span class="sk">${k}</span><h2>${h}</h2>${b}</section>`;
- return [`<section class="sl cover"><svg class="i crown" viewBox="0 0 24 24">${IC.crown}</svg><div class="lg">ROYALTY<small>MATCHMAKING</small></div><h2>Dating with intention.</h2><p>The premium dating app where every match ends at a real table.</p><span class="sk">Investor overview · prototype V0.6</span></section>`,
+ return [`<section class="sl cover"><svg class="i crown" viewBox="0 0 24 24">${IC.crown}</svg><div class="lg">ROYALTY<small>MATCHMAKING</small></div><h2>Dating with intention.</h2><p>The premium dating app where every match ends at a real table.</p><span class="sk">Investor overview · prototype ${VER}</span></section>`,
  T('The problem','Dating apps are built to keep you swiping.',`<div class="g4">${[['Misaligned','Apps earn more when members stay single.'],['Ghosting is free','Disappearing on someone costs nothing.'],['Endless chat','Matches rarely turn into real dates.'],['Unsafe first meets','Strangers plan meetings with no safety net.']].map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('')}</div>`),
  T('Our answer','Commitment, built into the product.',`<div class="g4">${[['Verified and values-first','Face and ID checks, then matching on what matters.'],['Money on the table',`$${r.credit} credit each per match. Ghost or no-show and it goes to the other person.`],['A real table, booked by AI','The concierge picks a partner venue and reveals it 30 minutes before.'],['Safety built in','Rescue calls, live location, check-ins and post-date safety ratings.']].map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('')}</div>`),
  T('How it works','From match to table in six steps.',`<ol class="flow">${['Match: both get $'+r.credit+' credit','Talk until the spark meter unlocks the concierge','Both pick a mood: Romantic, Healthy, Rooftop…','The AI picks a venue. It stays sealed','The invitation opens '+r.reveal+' minutes before','Both scan a QR code at the table. Credit comes off the bill'].map(x=>`<li>${x}</li>`).join('')}</ol>`),
@@ -1940,7 +1931,7 @@ const HAP={sel:5,light:8,med:14,heavy:24,success:[12,60,18],warn:[28,50,28],matc
 function iosTap(n){if(!/iP(hone|ad|od)/.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)))return;try{
  if(!FX.sw){const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-300px;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none';l.append(i);document.body.append(l);FX.sw=l}
  const ae=document.activeElement;FX.sw.click();for(let k=1;k<n;k++)setTimeout(()=>FX.sw.click(),k*90);if(ae&&ae!==document.body&&document.activeElement!==ae)ae.focus({preventScroll:true})}catch(e){}}
-function hap(k){if(!fxOn())return;const p=typeof k==='string'?(HAP[k]??8):k;try{if(navigator.vibrate){navigator.vibrate(p);return}}catch(e){}iosTap(Array.isArray(p)?Math.ceil(p.length/2):1)}
+function hap(k){if(!fxOn())return;const p=typeof k==='string'?(HAP[k]??8):k;try{if(navigator.vibrate){if(!navigator.userActivation||navigator.userActivation.hasBeenActive)navigator.vibrate(p);return}}catch(e){}iosTap(Array.isArray(p)?Math.ceil(p.length/2):1)}
 // big moments get their own sound and haptic
 function countUp(root){if(!root||RM())return;root.querySelectorAll('[data-up]').forEach(el=>{const v=+el.dataset.up,pre=el.textContent.trim().startsWith('+')?'+':'',d0=+(el.dataset.dl||0);el.textContent=pre+money(0);
  setTimeout(()=>{const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=pre+money(Math.round(v*e));if(k<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)},d0)})}
@@ -1958,7 +1949,7 @@ function matchMoment(id){const p=P[id],dk=isPlay(id),mm=M(id),c=R().credit;
  <div class="mx-cards"><div class="mx-c l">${S.me.photo?`<img src="${esc(S.me.photo)}" alt="Your photo">`:S.me.name==='Alex'?portrait(meLook9(),'full'):`<span class="mx-mono">${esc((S.me.name||'A')[0].toUpperCase())}</span>`}</div><div class="mx-c r">${portrait(p.look,'full')}</div><div class="mx-seal">${ic('crown')}</div></div>
  <h1 class="mx-h">${dk?'It’s <em>mutual.</em>':'It’s a <em>match.</em>'}</h1>
  <p class="mu mt1 mx-p">${dk?`You both said yes, and your boundaries overlap: <b class="gold">${esc((mm&&mm.shared||[]).join(' · '))}</b>. Photos are unlocked.`:`You and ${p.n} both said yes.`}</p>
- <div class="mx-credit"><span class="k">${dk?'Drinks':'Date'} credit together</span><b data-up="${c*2}" data-dl="700">${money(c*2)}</b><span class="sm">$${c} from you, $${c} from ${p.n}. Reply within ${R().win} hours to keep yours.</span></div>
+ <div class="mx-credit"><span class="k">${dk?'Drinks':'Date'} credit together</span><b data-up="${(mm?mm.mine:c)+c}" data-dl="700">${money((mm?mm.mine:c)+c)}</b><span class="sm">${mm&&!mm.mine?`You’ve used this month’s ${R().cap} credited matches. $${c} from ${p.n}.`:`$${c} from you, $${c} from ${p.n}.`} Reply within ${R().win} hours to keep yours.</span></div>
  <div class="stack mt mx-b"><button class="btn" data-a="chat:${id}">Say hello</button><button class="btn s" data-a="close">Keep discovering</button></div></div>`}
 function actFX(k){if(k!=='fx-tog')return 0;S.fx=fxOn()?0:1;if(fxOn()){sfx('like');hap('light')}render();toast(fxOn()?'Sound and haptics on':'Sound and haptics off');return 1}
 // wrap core actions
@@ -2054,6 +2045,57 @@ const meLook9=()=>({...ME_LOOK(),pid:'alex'+(S.me.gender==='w'?'w':'m')});
  return _pt(L,mode,sc)}}
 const CROWN9=`<svg class="cr9" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9.5 34 6 15.5l9.2 7.8L24 9.5l8.8 13.8 9.2-7.8L38.5 34z"/><path d="M11 34h26M9.5 39h29"/><circle cx="6" cy="13" r="1.9" fill="currentColor"/><circle cx="24" cy="6.6" r="2.1" fill="currentColor"/><circle cx="42" cy="13" r="1.9" fill="currentColor"/><path d="M24 23.6l2.6 3.6-2.6 3.6-2.6-3.6z" fill="currentColor"/><circle cx="15.6" cy="29.6" r="1.1"/><circle cx="32.4" cy="29.6" r="1.1"/></svg>`;
 function tableArt(lit){return `<div class="table t9 ${lit?'lit':''}" aria-hidden="true"><div class="ph"></div>${lit?'<span class="fl9"><i></i>Your table is set</span>':''}</div>`}
+
+/* ---------- V0.10 engine: hard venue rules, credit ledger, registries ---------- */
+const VER='V0.10';
+const DIET=['Vegan-friendly','Gluten-free','Halal'];
+const dayKey=t=>new Date(t).toDateString();
+const sd=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const tbl=r=>r.tables||(2+hash(r.id)%4);
+function tablesLeft(r,t){const k=dayKey(t),ours=S.dates.filter(d=>d.rid===r.id&&d.st!=='cancelled'&&dayKey(d.time)===k).length;return Math.max(0,tbl(r)-hash(r.id+k)%tbl(r)-ours)}
+const evOn=(r,t)=>EVENTS.find(e=>e.rid===r.id&&dayKey(evTime(e))===dayKey(t));
+function blockWhy(r,diet,t){const miss=diet.filter(x=>!r.tags.includes(x));if(miss.length)return 'Not '+miss.join(' or ');
+ if(t){const e=evOn(r,t);if(e)return `Hosting ${e.n} that night`;if(!tablesLeft(r,t))return 'Every Royalty table is booked that night'}return ''}
+let RANKX={out:[],diet:[]};
+function outLine(){const c={};RANKX.out.forEach(o=>{const k=o.why.startsWith('Not ')?o.why.toLowerCase():o.why.startsWith('Hosting')?'hosting an event':'fully booked';c[k]=(c[k]||0)+1});
+ return `Ruled out ${RANKX.out.length}: ${Object.entries(c).map(([k,n])=>`${n} ${k}`).join(' · ')}`}
+function noFit(id,tags,night,prev){const p=P[id];S.sheet={t:'nofit',id,tags:(tags||[]).slice(),diet:RANKX.diet.slice(),out:RANKX.out.map(o=>({n:o.r.n,why:o.why})),night:night||0,prev:prev||null};
+ if(RANKX.diet.length)log(`Venue gap: no ${RANKX.diet.join(' + ')} partner venue for ${S.me.name} and ${p.n}`,'rest');render();sfx('warn')}
+function vetPick(z,time){const c=z.rk[z.ci||0],diet=DIET.filter(t=>(z.tags||[]).includes(t)||((P[z.id].vibe||[]).includes(t)));
+ const why=blockWhy(c.r,diet,time);if(!why)return {c,note:''};
+ const alt=rank(z.id,z.tags||[],time)[0];if(!alt){noFit(z.id,z.tags,time,{...z});return null}
+ return {c:alt,note:` Your first-choice venue is ${why.startsWith('Hosting')?'hosting a Royalty event':'fully booked'} that night, so the concierge picked the next best fit.`}}
+function sheetEng(z,close){if(z.t!=='nofit')return '';const p=P[z.id],mineDiet=z.diet.filter(t=>z.tags.includes(t));
+ return `${close}<span class="k">Royal concierge</span><h1 class="mt1">No venue fits <em>everything</em></h1>
+ <p class="mu mt1">${z.night?`On ${dl(z.night)}, every`:'Every'} partner venue misses at least one must-have. We never bend these rules: dietary needs, nights with a Royalty event, and full tables.</p>
+ <div class="stack mt">${z.night&&z.prev?`<button class="btn" data-a="nf-night">Pick another night</button>`:''}${mineDiet.map(t=>`<button class="btn ${z.night?'s':''}" data-a="nf-drop:${t}">Plan without ${t}</button>`).join('')}<button class="btn s" data-a="nf-chat">Talk it over with ${esc(p.n)}</button></div>
+ <h3 class="mt2">Why each venue was ruled out</h3> <div class="card mt1">${z.out.map(o=>`<div class="li" style="min-height:0"><span class="g"><b>${esc(o.n)}</b><span class="sm" style="display:block">${esc(o.why)}</span></span></div>`).join('')}</div>
+ ${z.diet.length?`<p class="sm mt">The founder has been told members want more ${z.diet.join(' + ')} venues.</p>`:''}`}
+/* credit ledger: escrow lives on each match; carried credit lives in dated lots */
+function lots(){if(!Array.isArray(S.lots))S.lots=S.bank>0?[{amt:S.bank,at:now(),why:'Carried credit'}]:[];return S.lots}
+const lotExp=l=>l.at+R().expire*DAY;
+function syncBank(){S.bank=lots().reduce((a,l)=>a+l.amt,0)}
+function carry(n,why){if(n>0){lots().push({amt:n,at:now(),why:why||'Carried credit'});syncBank()}}
+function take(){const n=lots().reduce((a,l)=>a+l.amt,0);S.lots=[];S.bank=0;return n}
+function tickLedger(){const L=lots(),gone=L.filter(l=>now()>=lotExp(l));if(!gone.length)return;
+ S.lots=L.filter(l=>now()<lotExp(l));syncBank();const n=gone.reduce((a,l)=>a+l.amt,0);S.expired=(S.expired||0)+n;
+ led(`Carried credit expired after ${R().expire} days`,-n);log(`${money(n)} of ${S.me.name}’s carried credit expired`,'rest');notify('Carried credit expired',`${money(n)} passed the ${R().expire}-day limit and went back to Royalty.`,'tab:wallet')}
+const monthKey=()=>{const d=new Date(now());return d.getFullYear()+'-'+d.getMonth()};
+const capUsed=()=>(S.grants||{})[monthKey()]||0;
+let G10=0;
+function grant(){S.grants=S.grants||{};const k=monthKey();if(capUsed()>=R().cap)return 0;S.grants[k]=capUsed()+1;return R().credit}
+function ledgerCard(){const op=S.matches.filter(m=>m.st==='open'||m.st==='dated'),hold=op.reduce((a,m)=>a+m.mine+m.theirs,0),L=lots(),nx=L.length?Math.min(...L.map(lotExp)):0;
+ return `<div class="card mt"><h3>Credit ledger</h3><p class="sm">Every dollar of date credit in one place: held in escrow while a match is open, carried when someone ghosts, expired after ${R().expire} days.</p>
+ <div class="kgrid mt1"><div class="kp"><b>${money(hold)}</b><span class="sm">In escrow · ${op.length} open match${op.length===1?'':'es'}</span></div><div class="kp"><b>${money(S.bank||0)}</b><span class="sm">Carried${nx?` · next expiry ${sd(nx)}`:''}</span></div><div class="kp"><b>${capUsed()} of ${R().cap}</b><span class="sm">Credited matches this month (${esc(S.me.name)})</span></div><div class="kp"><b>${money(S.expired||0)}</b><span class="sm">Expired, back to Royalty</span></div></div></div>`}
+function actEng(k,id){const z=S.sheet;
+ if(k==='nf-drop'&&z&&z.t==='nofit'){S.sheet={t:'plan',id:z.id,step:'mood',tags:z.tags.filter(t=>t!==id)};render();return 1}
+ if(k==='nf-night'&&z&&z.t==='nofit'&&z.prev){S.sheet={...z.prev,step:1};render();return 1}
+ if(k==='nf-chat'&&z&&z.t==='nofit'){S.sheet=null;S.tab='matches';S.chat=z.id;render();return 1}
+ if(k==='r-tbl'){const r=rest(id);if(r){r.tables=tbl(r)%8+1;render();toast(`${r.n}: ${r.tables} Royalty table${r.tables===1?'':'s'} a night`)}return 1}
+ return 0}
+const ACTS=[actEng,actGeo,actFX,act7,act5,act6];
+const SHEETS=[sheetEng,sheetGeo,sheet7,sheet5,sheet6];
+setTimeout(()=>{if(S&&S.stage==='app'&&lots().some(l=>now()>=lotExp(l))){tickLedger();render()}},300);
 
 /* ---------- boot ---------- */
 function start(d){let saved=d&&d.v===1?d:null;if(!saved){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1)saved=j}catch(e){}}
